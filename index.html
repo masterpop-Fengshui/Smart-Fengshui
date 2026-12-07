@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>ผูกดวงจีน &amp; วัดองศาแดด อ.ป๊อบ</title>
+<meta name="description" content="โปรแกรมผูกดวงจีน ปาจื้อ ทิศร้ายของกาลเวลา และวัดองศาแดดฮวงจุ้ย โดย อ.ป๊อบ (Smart-Fengshui)">
+<meta name="theme-color" content="#ec4899">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ดวงจีน อ.ป๊อบ">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--ui-zoom:1;--a4-font-zoom:1}
+body{font-family:'Noto Sans Thai',system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#fdf2f8 0%,#e0f2fe 50%,#fef3c7 100%);min-height:100vh;padding:12px 14px calc(28px + env(safe-area-inset-bottom));color:#334155;user-select:none}
+.brush-font,.pillar-cn-char,.luck-char,.a4-cn-char,.a4-mini-brush-char{font-family:'LXGW WenKai TC','Kaiti TC','STKaiti','DFKai-SB','KaiTi','Noto Serif TC',serif!important;font-weight:700!important}
+.bazi-app-container{max-width:500px;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding-bottom:24px;zoom:var(--ui-zoom)}
+.font-scaler-bar{background:rgba(255,255,255,.96);border:2px solid #f472b6;border-radius:16px;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px;box-shadow:0 4px 14px rgba(236,72,153,.15);position:sticky;top:6px;z-index:1000;flex-wrap:wrap}
+.font-scaler-group{display:flex;align-items:center;gap:4px}
+.font-scaler-label{font-size:11.5px;font-weight:800;color:#be185d;margin-right:2px}
+.font-btn{background:#fdf2f8;color:#db2777;border:1.5px solid #f472b6;border-radius:9px;padding:4px 8px;font-size:11.5px;font-weight:800;cursor:pointer;font-family:inherit}
+.font-btn:hover,.font-btn.active{background:#ec4899;color:#fff;border-color:#ec4899}
+.tengod-mode-btn{background:#f3e8ff;color:#7e22ce;border:1.5px solid #c084fc;border-radius:9px;padding:4px 8px;font-size:11.5px;font-weight:800;cursor:pointer;font-family:inherit}
+.tengod-mode-btn.active{background:#7e22ce;color:#fff;border-color:#7e22ce;box-shadow:0 2px 6px rgba(126,34,206,.3)}
+.install-pwa-btn{background:linear-gradient(135deg,#10b981,#0284c7);color:#fff;border:none;border-radius:9px;padding:5px 9px;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 2px 6px rgba(16,185,129,.3)}
+.header{text-align:center;padding-top:2px}
+.badge-top{display:inline-block;padding:5px 14px;background:#fce7f3;color:#db2777;border-radius:9999px;font-size:12px;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.title-gradient{font-size:24px;font-weight:800;background:linear-gradient(to right,#ec4899,#9333ea);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-top:6px}
+.main-nav-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:rgba(255,255,255,.92);padding:6px;border-radius:20px;border:1.5px solid #f1f5f9;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.nav-tab-btn{padding:11px 4px;border-radius:14px;border:none;font-size:12.2px;font-weight:800;cursor:pointer;font-family:inherit;transition:all .2s;background:transparent;color:#64748b;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.nav-tab-btn:hover{background:#f8fafc}
+.nav-tab-btn.active-bazi{background:linear-gradient(135deg,#ec4899,#a855f7);color:#fff;box-shadow:0 4px 14px rgba(236,72,153,.3)}
+.nav-tab-btn.active-time{background:linear-gradient(135deg,#0284c7,#7c3aed);color:#fff;box-shadow:0 4px 14px rgba(2,132,199,.3)}
+.nav-tab-btn.active-solar{background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;box-shadow:0 4px 14px rgba(245,158,11,.32)}
+.page-section{display:flex;flex-direction:column;gap:16px}
+.liquid-glass,.zone-time-glass,.zone-solar-glass{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(0,0,0,.05);border-radius:24px;padding:18px}
+.liquid-glass{background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.95)}
+.zone-time-glass{background:rgba(240,249,255,.92);border:1px solid rgba(186,230,253,.95)}
+.zone-solar-glass{background:rgba(255,251,235,.92);border:1px solid rgba(253,230,138,.95)}
+.form-stack{display:flex;flex-direction:column;gap:12px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+.label{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:#475569;margin-left:4px;margin-bottom:5px}
+.be-year-pill{background:#fce7f3;color:#be185d;padding:1px 8px;border-radius:99px;font-size:11.5px;font-weight:800;border:1px solid #fbcfe8}
+.be-year-pill-blue{background:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:99px;font-size:11.5px;font-weight:800;border:1px solid #bae6fd}
+.input-field{width:100%;min-height:46px!important;height:46px!important;line-height:1.4!important;background:#fff!important;border:1.5px solid #fbcfe8!important;border-radius:14px!important;padding:8px 12px!important;font-size:13.5px!important;font-weight:700!important;color:#334155!important;outline:none!important;font-family:inherit!important}
+select.input-field{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23db2777' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 10px center!important;background-size:15px!important;padding-right:28px!important}
+.input-field-blue{border-color:#bae6fd!important}
+.input-field-amber{border-color:#fcd34d!important}
+.input-field:focus{border-color:#ec4899!important;box-shadow:0 0 0 3px rgba(244,114,182,.2)!important}
+.text-purple{color:#7e22ce!important}.text-pink{color:#db2777!important}.text-sky{color:#0284c7!important}.text-amber{color:#b45309!important}
+.confirm-bar{background:rgba(253,242,248,.95);border:1px solid #fbcfe8;border-radius:14px;padding:10px 12px;text-align:center;font-size:12.8px;font-weight:700;color:#be185d;line-height:1.45}
+.confirm-bar-blue{background:rgba(224,242,254,.95);border-color:#bae6fd;color:#0369a1}
+.confirm-bar-amber{background:rgba(254,243,199,.95);border-color:#fcd34d;color:#92400e}
+.btn-row{display:flex;gap:8px;padding-top:4px;flex-wrap:wrap}
+.liquid-btn{flex:1;background:linear-gradient(135deg,#ec4899,#a855f7);color:#fff;font-weight:700;padding:13px;border-radius:16px;font-size:14px;border:none;box-shadow:0 6px 18px rgba(236,72,153,.28);cursor:pointer;font-family:inherit}
+.liquid-btn-blue{background:linear-gradient(135deg,#0284c7,#7c3aed);box-shadow:0 6px 18px rgba(2,132,199,.28)}
+.btn-secondary{padding:11px 13px;background:#fff;color:#db2777;border:1.5px solid #fbcfe8;font-weight:700;border-radius:16px;font-size:13px;cursor:pointer;font-family:inherit}
+.btn-secondary-blue{color:#0284c7;border-color:#bae6fd}
+.action-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-emerald{width:100%;background:#10b981;color:#fff;font-weight:700;padding:13px 10px;border-radius:16px;font-size:13px;border:none;box-shadow:0 6px 16px rgba(16,185,129,.25);cursor:pointer;font-family:inherit}
+.btn-report{width:100%;background:linear-gradient(135deg,#4f46e5,#db2777);color:#fff;font-weight:700;padding:13px 10px;border-radius:16px;font-size:13px;border:none;box-shadow:0 6px 16px rgba(79,70,229,.28);cursor:pointer;font-family:inherit}
+.btn-save-device{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;font-weight:800;padding:0 14px;border-radius:14px;font-size:13px;border:none;cursor:pointer;font-family:inherit;white-space:nowrap;height:46px}
+.copy-alert{text-align:center;font-size:13px;color:#059669;font-weight:700;background:#ecfdf5;padding:10px;border-radius:12px;border:1px solid #a7f3d0;display:none}
+.saved-profiles-box{background:#fffbeb;border:1.5px solid #fde68a;border-radius:18px;padding:12px;margin-bottom:14px}
+.saved-list-scroll{max-height:210px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.saved-item-row{background:#fff;border:1px solid #fef3c7;border-radius:12px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.saved-item-info{flex:1;cursor:pointer;min-width:0}
+.saved-item-name{font-size:13px;font-weight:800;color:#92400e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.saved-item-meta{font-size:11px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.saved-item-memo{font-size:11px;color:#047857;background:#ecfdf5;border-left:2.5px solid #10b981;padding:2px 6px;margin-top:3px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.saved-item-actions{display:flex;gap:4px;flex-shrink:0}
+.btn-load-item{background:#fef3c7;color:#b45309;border:1px solid #fde68a;padding:4px 9px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit}
+.btn-del-item{background:#fff1f2;color:#e11d48;border:1px solid #fecdd3;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px}
+.section-title{font-size:14px;font-weight:800;color:#334155}
+.section-sub{font-size:11px;color:#94a3b8;margin-top:2px}
+.badge-dm{font-size:12px;padding:4px 10px;border-radius:9999px;font-weight:700;border:1px solid;white-space:nowrap}
+.glass-card{background:rgba(255,255,255,.95);border:1px solid #f1f5f9;border-radius:18px;padding:8px 4px;box-shadow:0 2px 8px rgba(0,0,0,.03);display:flex;flex-direction:column;align-items:center}
+.pillar-label{font-size:12px;font-weight:800;color:#475569;margin-bottom:4px}
+.step-row{display:flex;justify-content:space-between;width:100%;padding:0 2px;margin-bottom:4px}
+.step-btn{font-size:10px;background:#fdf2f8;color:#db2777;border:1px solid #fbcfe8;border-radius:8px;padding:2px 8px;font-weight:700;cursor:pointer}
+.snap-wheel{scroll-snap-type:y mandatory;overflow-y:scroll;-ms-overflow-style:none;scrollbar-width:none;height:192px;width:100%;border-radius:16px;background:rgba(248,250,252,.9);border:1px solid #fbcfe8;position:relative}
+.snap-wheel::-webkit-scrollbar{display:none}
+.snap-item{scroll-snap-align:start;scroll-snap-stop:always;height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;cursor:pointer}
+.pair-box{width:100%;height:100%;border-radius:13px;background:#fff;border:1px solid #e2e8f0;padding:5px 3px;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.pillar-half-block{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pillar-divider-line{width:82%;height:1px;background:#f1f5f9;margin:2px 0}
+.pillar-cn-char{font-size:40px;line-height:1.02}
+.pillar-sub-zodiac{font-size:9px;font-weight:700;color:#475569;line-height:1.15;margin-top:1px;white-space:nowrap}
+.pillar-sub-elem{font-size:8.6px;font-weight:800;line-height:1.15;margin-top:1px;white-space:nowrap}
+.pillar-sub-tengod{font-size:8.8px;font-weight:800;color:#7e22ce!important;line-height:1.15;min-height:11px;margin-top:1px;white-space:nowrap}
+.txt-wood{color:#059669!important}.txt-fire{color:#e11d48!important}.txt-earth{color:#d97706!important}.txt-metal{color:#4f46e5!important}.txt-water{color:#0284c7!important}
+.elem-wood{color:#059669!important;background:#ecfdf5!important;border-color:#6ee7b7!important}
+.elem-fire{color:#e11d48!important;background:#fff1f2!important;border-color:#fda4af!important}
+.elem-earth{color:#d97706!important;background:#fffbeb!important;border-color:#fcd34d!important}
+.elem-metal{color:#4f46e5!important;background:#eef2ff!important;border-color:#a5b4fc!important}
+.elem-water{color:#0284c7!important;background:#f0f9ff!important;border-color:#7dd3fc!important}
+.elem-special{color:#7e22ce!important;background:#f3e8ff!important;border-color:#d8b4fe!important}
+.luck-tengod{font-size:9px;font-weight:800;color:#7e22ce!important;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:5px;padding:1px 4px;line-height:1.15;text-align:center;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.footer-card{background:linear-gradient(135deg,rgba(253,242,248,.9),rgba(243,232,255,.9));border-color:#fbcfe8}
+.summary-text{font-size:13px;color:#334155;line-height:1.65}
+.tag-pill{display:inline-block;padding:3px 9px;background:#fff;border:1px solid #fbcfe8;border-radius:8px;font-size:12px;font-weight:700;color:#db2777;margin:0 5px 5px 0}
+.structure-box{background:rgba(253,242,248,.7);border:1px dashed #f472b6;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:12.5px;color:#831843}
+.override-box{width:100%;margin-bottom:10px;background:#fdf2f8;padding:10px 12px;border-radius:14px;border:1.5px solid #f472b6}
+.yongshen-check-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.yong-chip{display:inline-flex;align-items:center;padding:5px 10px;border-radius:99px;background:#fff;border:1.5px solid #cbd5e1;font-size:12px;font-weight:800;color:#475569;cursor:pointer}
+.yong-chip.selected{background:#ec4899;color:#fff;border-color:#ec4899}
+.compass-container{position:relative;width:100%;max-width:360px;margin:6px auto 0;aspect-ratio:1/1}
+.compass-container svg{width:100%;height:100%;display:block}
+.bad-dir-summary{background:#fff;border:1px solid #bae6fd;border-radius:14px;padding:10px 12px;font-size:12.5px;color:#0c4a6e;line-height:1.6}
+.luck-section-block{background:rgba(255,255,255,.92);border:1px solid #fbcfe8;border-radius:18px;padding:12px 10px;margin-bottom:12px}
+.rtl-scroll-wrapper{overflow-x:auto;direction:rtl;padding-bottom:6px;scrollbar-width:thin;scrollbar-color:#f472b6 #fdf2f8}
+.rtl-row-12{display:inline-grid;grid-template-columns:repeat(12,70px);gap:6px;direction:rtl;min-width:100%}
+.rtl-row-6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;direction:rtl;width:100%}
+.luck-col{direction:ltr;background:#fff;border:1.5px solid #f1f5f9;border-radius:14px;padding:6px 3px;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.luck-col.active-col{border-color:#ec4899;background:#fdf2f8;box-shadow:0 3px 10px rgba(236,72,153,.18)}
+.luck-top-label{font-size:10px;font-weight:800;color:#334155;text-align:center;line-height:1.15;white-space:nowrap}
+.luck-sub-label{font-size:8.6px;font-weight:700;color:#db2777;line-height:1.15;white-space:nowrap}
+.luck-date-hint{font-size:8px;font-weight:600;color:#64748b;margin-bottom:3px;white-space:nowrap}
+.bazi-bar-chart{width:100%;height:76px;background:rgba(248,250,252,.9);border:1px solid #e2e8f0;border-radius:10px;position:relative;margin-bottom:4px;overflow:hidden}
+.chart-zero-line{position:absolute;top:50%;left:0;right:0;height:1.5px;background:#94a3b8;z-index:2}
+.chart-grid-quarter-top{position:absolute;top:25%;left:0;right:0;border-top:1px dashed rgba(148,163,184,.35);z-index:1}
+.chart-grid-quarter-bottom{position:absolute;top:75%;left:0;right:0;border-top:1px dashed rgba(148,163,184,.35);z-index:1}
+.chart-half-up{position:absolute;top:0;left:0;right:0;height:50%;display:flex;align-items:flex-end;justify-content:center;padding:0 8px}
+.chart-half-down{position:absolute;top:50%;left:0;right:0;height:50%;display:flex;align-items:flex-start;justify-content:center;padding:0 8px}
+.bar-green-pastel{width:100%;max-width:24px;background:rgba(16,185,129,.45);border:1.5px solid rgba(5,150,105,.85);border-bottom:none;border-radius:5px 5px 0 0;position:relative;z-index:3}
+.bar-red-pastel{width:100%;max-width:24px;background:rgba(244,63,94,.45);border:1.5px solid rgba(225,29,72,.85);border-top:none;border-radius:0 0 5px 5px;position:relative;z-index:3}
+.luck-char-stack{display:flex;flex-direction:column;gap:2px;width:100%;align-items:center}
+.luck-char{font-size:20px;padding:1px 0;border-radius:8px;border:1px solid #e2e8f0;background:#fff!important;text-align:center;line-height:1.18;width:100%}
+.luck-thai-name{font-size:8.8px;font-weight:700;color:#64748b;margin-top:2px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+.mini-toggle-btn{font-size:11px;padding:4px 10px;border-radius:99px;border:1px solid #fbcfe8;background:#fff;color:#db2777;font-weight:700;cursor:pointer;font-family:inherit}
+.mini-toggle-btn.active{background:#ec4899;color:#fff;border-color:#ec4899}
+.mini-toggle-btn-amber{border-color:#fcd34d;color:#b45309}
+.mini-toggle-btn-amber.active{background:#f59e0b;color:#fff;border-color:#f59e0b}
+
+/* แผนที่ดาวเทียมจริง Leaflet (กำหนดความสูงชัดเจนและป้องกัน CSS zoom ทำให้จุดคลิกคลาดเคลื่อน) */
+.solar-map-shell{position:relative;width:100%;border-radius:16px;overflow:hidden;border:1.5px solid #fbcfe8;background:#e0f2fe}
+#solarLiveMap{width:100%;height:320px;z-index:1;zoom:calc(1 / var(--ui-zoom))}
+.solar-map-shell.is-fullscreen{position:fixed;inset:10px;z-index:9990;border-radius:18px;border:2px solid #ec4899;box-shadow:0 20px 50px rgba(15,23,42,.5);display:flex;flex-direction:column;background:#fff}
+.solar-map-shell.is-fullscreen #solarLiveMap{height:100%!important;flex:1}
+.solar-map-fs-close{display:none;position:absolute;top:10px;right:10px;z-index:9995;background:#e11d48;color:#fff;border:2px solid #fff;border-radius:99px;padding:6px 14px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.solar-map-shell.is-fullscreen .solar-map-fs-close{display:block}
+.map-legend-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;font-size:11px;font-weight:800;margin-top:8px;background:#f8fafc;padding:6px 8px;border-radius:10px;border:1px solid #e2e8f0}
+
+.solar-shadow-box{background:linear-gradient(135deg,rgba(255,241,242,.85),rgba(254,243,199,.7));border:1.5px solid #fbcfe8;border-radius:14px;padding:8px 6px;text-align:center}
+.solar-shadow-box label{display:block;font-size:11.5px;font-weight:800;color:#9d174d;margin-bottom:4px}
+.solar-shadow-box input{text-align:center!important;font-size:16px!important;font-weight:800!important;color:#be185d!important;min-height:42px!important;height:42px!important;padding:4px!important}
+.solar-avg-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#ecfdf5,#e0f2fe);border:1.5px solid #a7f3d0}
+.solar-res-card{border-radius:16px;padding:11px 8px;border:1.5px solid #fff;text-align:center}
+.solar-res-facing{background:linear-gradient(135deg,#ffe4e6,#fce7f3);border-color:#fda4af}
+.solar-res-sitting{background:linear-gradient(135deg,#e0f2fe,#eef2ff);border-color:#93c5fd}
+.solar-warning-box{width:100%;margin-top:8px;padding:9px 12px;border-radius:12px;background:#fef3c7;border:1.5px solid #f59e0b;color:#92400e;font-size:12px;font-weight:700;display:none}
+.solar-astro-bar{width:100%;margin-top:8px;padding:9px 12px;border-radius:13px;background:#fff;border:1px solid #fde68a;font-size:11.5px;color:#475569;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-weight:600}
+
+/* Modal แนะนำติดตั้งแอปลงมือถือ (PWA Guide) */
+.pwa-modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.75);backdrop-filter:blur(6px);z-index:9998;display:none;align-items:center;justify-content:center;padding:16px}
+.pwa-modal-card{width:100%;max-width:420px;background:#fff;border-radius:22px;padding:18px;border:2px solid #fbcfe8;box-shadow:0 20px 45px rgba(15,23,42,.35)}
+.pwa-step{background:#fdf2f8;border:1px solid #fbcfe8;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55;margin-bottom:8px;color:#334155}
+
+/* A4 Report Modal */
+.report-modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.85);backdrop-filter:blur(8px);z-index:9999;display:none;flex-direction:column;align-items:center;padding:16px 10px 40px;overflow-y:auto}
+.report-toolbar{width:100%;max-width:794px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;background:rgba(255,255,255,.96);padding:10px 16px;border-radius:16px;flex-wrap:wrap}
+.toolbar-btn{padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:700;border:none;cursor:pointer;font-family:inherit}
+.report-scroll-viewport{width:100%;overflow-x:auto;display:flex;justify-content:center;padding-bottom:20px}
+.a4-infographic-sheet{width:794px;min-width:794px;min-height:1123px;background:#fff;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.45);position:relative;overflow:hidden;padding:18px 22px;display:flex;flex-direction:column;justify-content:space-between;color:#0f172a}
+.a4-bg-layer{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.a4-content-layer{position:relative;z-index:2;display:flex;flex-direction:column;gap:9px;height:100%}
+.a4-header-banner{border-radius:18px;padding:11px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;border:1.5px solid rgba(255,255,255,.95)}
+.a4-dm-art-box{width:84px;height:84px;border-radius:20px;background:#fff;border:2.5px solid #fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.a4-4pillars-wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;align-items:stretch}
+.a4-4pillars-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:rgba(255,255,255,.94);padding:8px 10px;border-radius:16px;border:1.5px solid rgba(203,213,225,.85)}
+.a4-pillar-col{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:5px 4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.a4-pillar-col.dm-highlight{border:2px solid #ec4899;background:#fdf2f8}
+.a4-pillar-head{font-size:calc(10.5px * var(--a4-font-zoom));font-weight:800;color:#334155;margin-bottom:2px}
+.a4-cn-char{font-size:calc(38px * var(--a4-font-zoom));line-height:1.02}
+.a4-sub-zodiac{font-size:calc(8.2px * var(--a4-font-zoom));font-weight:700;color:#475569;line-height:1.15}
+.a4-sub-elem{font-size:calc(8.2px * var(--a4-font-zoom));font-weight:800;line-height:1.15}
+.a4-sub-tengod{font-size:calc(8.4px * var(--a4-font-zoom));font-weight:800;color:#7e22ce!important;line-height:1.15;min-height:10px}
+.a4-yongshen-panel{background:rgba(255,255,255,.94);border:1.5px solid rgba(203,213,225,.85);border-radius:16px;padding:9px 13px;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.a4-12charts-container{background:rgba(255,255,255,.94);border:1.5px solid rgba(203,213,225,.85);border-radius:16px;padding:7px 10px;display:flex;flex-direction:column;gap:5px}
+.a4-chart-row-block{display:flex;flex-direction:column;gap:2px}
+.a4-chart-row-title{font-size:calc(10.5px * var(--a4-font-zoom));font-weight:800;color:#1e293b;display:flex;justify-content:space-between;align-items:center}
+.a4-12grid-rtl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;direction:rtl}
+.a4-mini-col{direction:ltr;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:2px;display:flex;flex-direction:column;align-items:center}
+.a4-mini-col.current-mark{border:1.5px solid #ec4899;background:#fdf2f8}
+.a4-mini-top{font-size:calc(8px * var(--a4-font-zoom));font-weight:800;color:#334155;line-height:1.1;white-space:nowrap}
+.a4-mini-sub{font-size:calc(7px * var(--a4-font-zoom));font-weight:700;color:#db2777;line-height:1.1;white-space:nowrap}
+.a4-mini-date{font-size:calc(6.5px * var(--a4-font-zoom));font-weight:600;color:#64748b;line-height:1.1;white-space:nowrap}
+.a4-mini-bar-box{width:100%;height:28px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:5px;position:relative;margin:2px 0;overflow:hidden}
+.a4-mini-zero{position:absolute;top:50%;left:0;right:0;height:1px;background:#94a3b8}
+.a4-mini-up{position:absolute;top:0;left:0;right:0;height:50%;display:flex;align-items:flex-end;justify-content:center;padding:0 5px}
+.a4-mini-down{position:absolute;top:50%;left:0;right:0;height:50%;display:flex;align-items:flex-start;justify-content:center;padding:0 5px}
+.a4-mini-brush-stack{display:flex;flex-direction:column;gap:1px;width:100%;align-items:center}
+.a4-mini-tengod{font-size:calc(6.8px * var(--a4-font-zoom));font-weight:800;color:#6d28d9!important;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.a4-mini-brush-char{font-size:calc(15px * var(--a4-font-zoom));line-height:1.12;width:92%;text-align:center;border-radius:4px;border:1px solid #e2e8f0;background:#fff!important;padding:1px 0}
+.a4-mini-thai{font-size:calc(7px * var(--a4-font-zoom));font-weight:700;color:#475569;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.a4-predictions-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.a4-pred-card{background:rgba(255,255,255,.95);border:1.5px solid rgba(203,213,225,.9);border-radius:14px;padding:7px 10px;display:flex;gap:8px;align-items:flex-start}
+.a4-pred-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.a4-pred-title{font-size:calc(11px * var(--a4-font-zoom));font-weight:800;color:#0f172a;margin-bottom:2px}
+.a4-pred-desc{font-size:calc(9.8px * var(--a4-font-zoom));color:#1e293b;line-height:1.38}
+.a4-footer-sign{text-align:center;font-size:10px;font-weight:700;color:#334155;padding-top:3px;border-top:1px dashed rgba(148,163,184,.6);display:flex;justify-content:space-between;align-items:center}
+@media print{body *{visibility:hidden}#reportModalOverlay,#reportModalOverlay *{visibility:visible}#reportModalOverlay{position:absolute;left:0;top:0;background:none;padding:0}.report-toolbar{display:none!important}.a4-infographic-sheet{box-shadow:none;border-radius:0;margin:0}}
+</style>
+</head>
+<body>
+<div class="bazi-app-container">
+
+    <div class="font-scaler-bar">
+        <div class="font-scaler-group">
+            <span class="font-scaler-label">• นิยาม:</span>
+            <button type="button" class="tengod-mode-btn" id="btnModeE" onclick="setTenGodMode('E')">E</button>
+            <button type="button" class="tengod-mode-btn active" id="btnModeC" onclick="setTenGodMode('C')">C</button>
+            <button type="button" class="tengod-mode-btn" id="btnModeT" onclick="setTenGodMode('T')">T</button>
+        </div>
+        <div class="font-scaler-group">
+            <span class="font-scaler-label">• ฟอนต์:</span>
+            <button type="button" class="font-btn" onclick="adjustAppZoom(-0.08)">ก-</button>
+            <button type="button" class="font-btn" id="zoomStatusBtn" onclick="resetAppZoom()">100%</button>
+            <button type="button" class="font-btn" onclick="adjustAppZoom(0.08)">ก+</button>
+            <button type="button" class="install-pwa-btn" id="btnInstallPwa" onclick="handlePwaInstallClick()">+ ติดตั้งแอป</button>
+        </div>
+    </div>
+
+    <div class="header">
+        <span class="badge-top">&#9775; Smart-Fengshui • อ.ป๊อบ &#9775;</span>
+        <h1 class="title-gradient">ผูกดวงจีน กับ อ.ป๊อบ</h1>
+    </div>
+
+    <div class="main-nav-tabs">
+        <button type="button" id="tabBtnBazi" class="nav-tab-btn active-bazi" onclick="switchZonePage('bazi')">&#9775; ผูกดวงจีน</button>
+        <button type="button" id="tabBtnTime" class="nav-tab-btn" onclick="switchZonePage('time')">&#9737; ทิศร้าย</button>
+        <button type="button" id="tabBtnSolar" class="nav-tab-btn" onclick="switchZonePage('solar')">&#9728; วัดองศาแดด</button>
+    </div>
+
+    <!-- ==================== หน้า 1: ผูกดวงจีน ==================== -->
+    <div id="pageZoneBazi" class="page-section">
+        <div class="liquid-glass">
+            <div class="section-head" style="border-bottom:2px solid #fce7f3;padding-bottom:8px;margin-bottom:12px">
+                <span class="section-title text-pink">• ผูกดวง &amp; ทำนายดวงชะตา</span>
+                <button type="button" class="mini-toggle-btn" onclick="toggleSavedListPanel()" id="btnToggleSaved">&#9775; รายชื่อดวงในเครื่องนี้ (0)</button>
+            </div>
+            <div id="savedProfilesPanel" class="saved-profiles-box" style="display:none">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+                    <span style="font-size:12px;font-weight:800;color:#92400e">&#9775; รายชื่อดวงในอุปกรณ์นี้ (ทับชื่อซ้ำและคงชื่อที่ไม่ซ้ำ)</span>
+                    <div style="display:flex;gap:4px">
+                        <button type="button" class="btn-load-item" onclick="exportSavedProfiles()">ส่งออกไฟล์</button>
+                        <button type="button" class="btn-load-item" onclick="document.getElementById('importFileInput').click()">นำเข้าไฟล์</button>
+                        <input type="file" id="importFileInput" accept=".json" style="display:none" onchange="importSavedProfiles(event)">
+                    </div>
+                </div>
+                <input type="text" id="searchSavedInput" oninput="renderSavedProfilesList()" placeholder="• ค้นหาชื่อ หรือข้อความในโน้ต Memo..." class="input-field" style="min-height:38px!important;height:38px!important;font-size:13px!important;border-color:#fde68a!important">
+                <div id="savedProfilesList" class="saved-list-scroll"></div>
+            </div>
+
+            <form id="baziForm" class="form-stack">
+                <div>
+                    <label class="label">• ชื่อเจ้าของดวงชะตา (กดบันทึกเก็บไว้ในเครื่องนี้ได้)</label>
+                    <div style="display:flex;gap:8px">
+                        <input type="text" id="personName" placeholder="ระบุชื่อเจ้าของดวง (เช่น สมชาย, น้องวิน)" class="input-field" style="flex:1">
+                        <button type="button" onclick="saveCurrentProfileToDevice()" class="btn-save-device">&#9775; บันทึกดวงนี้</button>
+                    </div>
+                </div>
+                <div>
+                    <label class="label">• โน้ตจำเตือนสั้น ๆ (Memo ประจำดวงนี้)</label>
+                    <input type="text" id="personMemo" placeholder="จดบันทึกสำคัญ (เช่น ดูฤกษ์ขึ้นบ้านใหม่, เพื่อนแนะนำมา)" class="input-field">
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <label class="label"><span>• ระบุวันเกิด</span><span id="beYearHint" class="be-year-pill">ค.ศ. (พ.ศ.)</span></label>
+                        <input type="date" id="birthDate" required class="input-field">
+                    </div>
+                    <div>
+                        <label class="label">• ระบุเวลาเกิด (xx.01–xx.00)</label>
+                        <input type="time" id="birthTime" required class="input-field">
+                    </div>
+                </div>
+                <div id="dateConfirm" class="confirm-bar">พร้อมคำนวณดวงชะตา</div>
+                <div class="grid-3">
+                    <div><label class="label">• เพศ</label><select id="gender" class="input-field text-purple"><option value="male">ชาย</option><option value="female">หญิง</option></select></div>
+                    <div><label class="label">• เกณฑ์ตัดวัน</label><select id="dayCutoff" class="input-field text-pink"><option value="2301" selected>ตัดวัน 23.01 น.</option><option value="0001">ตัดวัน 00.01 น.</option></select></div>
+                    <div><label class="label">• เกณฑ์ตัดปี</label><select id="yearCutoff" class="input-field text-purple"><option value="dongzhi" selected>วันตงจื้อ (~22 ธ.ค.)</option><option value="lichun">วันลี่ชุน (~4 ก.พ.)</option><option value="jan1">1 ม.ค. (สากล)</option></select></div>
+                </div>
+                <div>
+                    <label class="label">• ปีจรที่ต้องการดู</label>
+                    <select id="targetYear" class="input-field text-pink">
+                        <option value="2024">2024 (2567) - กะ-มะโรง 甲辰</option>
+                        <option value="2025">2025 (2568) - อิก-มะเส็ง 乙巳</option>
+                        <option value="2026" selected>2026 (2569) - เปี้ย-มะเมีย 丙午</option>
+                        <option value="2027">2027 (2570) - เต็ง-มะแม 丁未</option>
+                        <option value="2028">2028 (2571) - โบ่ว-วอก 戊申</option>
+                        <option value="2029">2029 (2572) - กี้-ระกา 己酉</option>
+                        <option value="2030">2030 (2573) - แก-จอ 庚戌</option>
+                        <option value="2031">2031 (2574) - ซิง-กุน 辛亥</option>
+                        <option value="2032">2032 (2575) - ยิ้ม-ชวด 壬子</option>
+                    </select>
+                </div>
+                <div class="btn-row">
+                    <button type="submit" class="liquid-btn">• คำนวณดวงชะตา &amp; สร้างกราฟเสาจร</button>
+                    <button type="button" onclick="setBirthToNow()" class="btn-secondary">เวลาปัจจุบัน</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="action-grid-2">
+            <button type="button" onclick="copyTextSummary()" class="btn-emerald">• คัดลอกสรุปส่ง LINE</button>
+            <button type="button" onclick="openInfographicReport()" class="btn-report">• สร้าง Report ดวงชะตา (A4)</button>
+        </div>
+        <div id="copyAlert" class="copy-alert">คัดลอกสรุปดวงลงคลิปบอร์ดเรียบร้อยแล้ว!</div>
+
+        <div class="liquid-glass">
+            <div class="section-head">
+                <div><h2 class="section-title">• 4 เสาหลักดวงชะตา</h2><p class="section-sub" id="fourPillarsSubHint">เรียงจากขวาไปซ้าย (ยาม ⬅ วัน ⬅ เดือน ⬅ ปี) • เกณฑ์ตัดวัน 23.01 น.</p></div>
+                <span id="dmBadge" class="badge-dm elem-wood">ดิถี</span>
+            </div>
+            <div id="pillarsGrid" class="grid-4"></div>
+        </div>
+
+        <div class="liquid-glass">
+            <div class="section-head" style="margin-bottom:8px"><span class="section-title">• โครงสร้างดวงชะตา &amp; ธาตุเสริมดวง</span><span id="strengthBadge" class="badge-top" style="background:#fdf2f8">กำลังคำนวณ...</span></div>
+            <div class="override-box">
+                <label class="label" style="color:#be185d;margin-bottom:4px">• 1. ปรับเปลี่ยนประเภทโครงสร้างดวง (เลือกเองได้):</label>
+                <select id="manualStructureOverride" onchange="onStructureOverrideChange()" class="input-field text-pink">
+                    <option value="auto" selected>• คำนวณอัตโนมัติตามระบบ</option>
+                    <option value="normal_strong">• ปรับเป็น: ดวงดิถีแข็งแรง (ดิถีมีกำลัง)</option>
+                    <option value="normal_weak">• ปรับเป็น: ดวงดิถีอ่อนแอ (ดิถีอ่อน)</option>
+                    <option value="normal_balanced">• ปรับเป็น: ดวงสมดุลปานกลาง</option>
+                    <option value="dominant_new">• ปรับเป็น: ดวงกระแสธาตุดิถีแข็งแรง</option>
+                    <option value="two_elements">• ปรับเป็น: ดวง 2 ธาตุเกื้อหนุน</option>
+                    <option value="follow_wealth_power">• ปรับเป็น: ดวงสละดิถี (ตามโชคลาภ/อำนาจ)</option>
+                    <option value="follow_output">• ปรับเป็น: ดวงสละดิถี (ตามปัญญา/ผลงาน)</option>
+                </select>
+                <label class="label" style="color:#be185d;margin-top:10px;margin-bottom:2px">• 2. กำหนดธาตุเสริมดวง (แตะเลือกเพื่อปรับกราฟเสาจรได้ทันที):</label>
+                <div class="yongshen-check-row" id="customYongShenBar">
+                    <span class="yong-chip" data-elem="ไม้" onclick="toggleCustomYongShen('ไม้')">ธาตุไม้</span>
+                    <span class="yong-chip" data-elem="ไฟ" onclick="toggleCustomYongShen('ไฟ')">ธาตุไฟ</span>
+                    <span class="yong-chip" data-elem="ดิน" onclick="toggleCustomYongShen('ดิน')">ธาตุดิน</span>
+                    <span class="yong-chip" data-elem="ทอง" onclick="toggleCustomYongShen('ทอง')">ธาตุทอง</span>
+                    <span class="yong-chip" data-elem="น้ำ" onclick="toggleCustomYongShen('น้ำ')">ธาตุน้ำ</span>
+                </div>
+            </div>
+            <div id="strengthContent" class="summary-text">กำลังวิเคราะห์โครงสร้าง...</div>
+        </div>
+
+        <div class="liquid-glass">
+            <div class="section-head" style="margin-bottom:10px">
+                <div><h2 class="section-title text-pink">• กราฟพลังงานเสาจร (เรียงจากขวาไปซ้าย)</h2><p class="section-sub" id="dayunDirectionInfo">คำนวณวันเปลี่ยนวัยจรตามสาร์ทเดือน</p></div>
+            </div>
+            <div class="luck-section-block">
+                <div class="section-head" style="margin-bottom:6px"><span class="section-title" style="font-size:13px" id="dayun12Header">• เสาวัยจร 12 เสา</span><span class="section-sub">แตะที่เสาเพื่อเลือกดู</span></div>
+                <div class="rtl-scroll-wrapper"><div id="dayun12Grid" class="rtl-row-12"></div></div>
+            </div>
+            <div class="luck-section-block">
+                <div class="section-head" style="margin-bottom:6px">
+                    <span class="section-title" style="font-size:13px" id="liunian6Header">• เสาปีจร 6 เสา</span>
+                    <div style="display:flex;gap:4px">
+                        <button type="button" class="mini-toggle-btn" onclick="shiftLiunianPage(6)">&lt;&lt; 6 ปีถัดไป</button>
+                        <button type="button" class="mini-toggle-btn" onclick="resetLiunianPage()">ปัจจุบัน</button>
+                        <button type="button" class="mini-toggle-btn" onclick="shiftLiunianPage(-6)">6 ปีก่อน &gt;&gt;</button>
+                    </div>
+                </div>
+                <div id="liunian6Grid" class="rtl-row-6"></div>
+            </div>
+            <div class="luck-section-block" style="margin-bottom:0">
+                <div class="section-head" style="margin-bottom:6px">
+                    <span class="section-title" style="font-size:13px" id="liuyue6Header">• เสาเดือนจร 6 เสา</span>
+                    <div style="display:flex;gap:4px">
+                        <button type="button" id="btnHalfYear2" class="mini-toggle-btn" onclick="setMonthHalf(1)">ครึ่งปีหลัง (7–12)</button>
+                        <button type="button" id="btnHalfYear1" class="mini-toggle-btn active" onclick="setMonthHalf(0)">ครึ่งปีแรก (1–6)</button>
+                    </div>
+                </div>
+                <div id="liuyue6Grid" class="rtl-row-6"></div>
+            </div>
+        </div>
+
+        <div class="liquid-glass footer-card" style="display:flex;flex-direction:column;gap:14px">
+            <div><div class="section-head" style="margin-bottom:6px"><span class="section-title" id="dayunTitle">• วัยจรที่เลือก</span><span id="dayunBadge" class="badge-top" style="background:#fff;border:1px solid #fbcfe8">วัยจร</span></div><p id="dayunSummary" class="summary-text"></p></div>
+            <hr style="border:0;border-top:1px solid rgba(244,114,182,.35)">
+            <div><div class="section-head" style="margin-bottom:6px"><span class="section-title" id="liunianTitle">• ปีจรที่เลือกดู</span><span id="liunianBadge" class="badge-top" style="background:#fff;border:1px solid #fbcfe8">ปีจร</span></div><p id="liunianSummary" class="summary-text"></p></div>
+            <hr style="border:0;border-top:1px solid rgba(244,114,182,.35)">
+            <div><div class="section-head" style="margin-bottom:6px"><span class="section-title" id="liuyueTitle">• เดือนจรที่เลือกดู</span><span id="liuyueBadge" class="badge-top" style="background:#fff;border:1px solid #fbcfe8">เดือนจร</span></div><p id="liuyueSummary" class="summary-text"></p></div>
+        </div>
+    </div>
+
+    <!-- ==================== หน้า 2: ทิศร้ายของกาลเวลา ==================== -->
+    <div id="pageZoneTime" class="page-section" style="display:none">
+        <div class="zone-time-glass" style="display:flex;flex-direction:column;gap:14px">
+            <div class="section-head" style="border-bottom:2px solid #bae6fd;padding-bottom:8px;margin-bottom:4px"><span class="section-title text-sky">&#9737; โซนคำนวณทิศร้ายของกาลเวลา</span></div>
+            <div class="form-stack">
+                <div class="grid-2">
+                    <div><label class="label"><span>• ระบุวัน</span><span id="nowBeYearHint" class="be-year-pill-blue">ค.ศ. (พ.ศ.)</span></label><input type="date" id="nowDate" class="input-field input-field-blue"></div>
+                    <div><label class="label">• ระบุเวลา (xx.01–xx.00)</label><input type="time" id="nowTime" class="input-field input-field-blue"></div>
+                </div>
+                <div>
+                    <label class="label">• เกณฑ์ตัดวัน (กาลเวลา)</label>
+                    <select id="nowDayCutoff" class="input-field input-field-blue text-sky">
+                        <option value="2301" selected>ตัดวัน 23.01 น. (ยามชวดขึ้นวันใหม่)</option>
+                        <option value="0001">ตัดวัน 00.01 น. (ยามชวดปลาย 23.01–00.00 / ยามชวดต้น 00.01–01.00)</option>
+                    </select>
+                </div>
+                <div id="nowDateConfirm" class="confirm-bar confirm-bar-blue">เวลาปัจจุบัน</div>
+                <div class="btn-row">
+                    <button type="button" onclick="calculateTimeEnergy()" class="liquid-btn liquid-btn-blue" style="flex:2">• คำนวณทิศร้ายกาลเวลา</button>
+                    <button type="button" onclick="setToCurrentRealTime()" class="btn-secondary btn-secondary-blue" style="flex:1">เวลาปัจจุบัน</button>
+                </div>
+            </div>
+            <div class="glass-card" style="background:rgba(255,255,255,.96);padding:12px 8px">
+                <div class="section-head" style="width:100%;margin-bottom:8px;padding:0 4px"><h2 class="section-title" style="font-size:13px">• 4 เสาหลักกาลเวลา</h2><span id="nowDmBadge" class="badge-dm elem-wood" style="font-size:11px;padding:3px 9px">ดิถี</span></div>
+                <div id="nowPillarsGrid" class="grid-4" style="width:100%"></div>
+            </div>
+            <div class="compass-container">
+                <svg viewBox="0 0 400 400" id="compassSvg">
+                    <circle cx="200" cy="200" r="192" fill="#fff" stroke="#d97706" stroke-width="1.5"/>
+                    <circle cx="200" cy="200" r="172" fill="#fff" stroke="#94a3b8" stroke-width="1"/>
+                    <circle cx="200" cy="200" r="150" fill="none" stroke="#e11d48" stroke-width="2"/>
+                    <circle cx="200" cy="200" r="118" fill="none" stroke="#e11d48" stroke-width="2"/>
+                    <g id="nowHighlightLayer"></g><g id="nowDegreeTicks"></g><g id="nowGridLinesLayer"></g><g id="nowLabelsLayer"></g>
+                    <circle cx="200" cy="200" r="22" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+                    <circle cx="200" cy="200" r="15" fill="none" stroke="#2563eb" stroke-width="1"/>
+                    <circle cx="200" cy="200" r="5" fill="#e11d48"/>
+                </svg>
+            </div>
+            <div id="badDirSummaryBox" class="bad-dir-summary">กำลังคำนวณทิศร้าย...</div>
+        </div>
+    </div>
+
+    <!-- ==================== หน้า 3: วัดองศาแดด + แผนที่ดาวเทียมจริง Real-time ==================== -->
+    <div id="pageZoneSolar" class="page-section" style="display:none">
+        <div class="zone-solar-glass">
+            <div class="section-head" style="border-bottom:2px solid #fde68a;padding-bottom:8px;margin-bottom:10px">
+                <span class="section-title text-amber">&#9728; วัดองศาแดด (4 เสาดวงจีนเรียลไทม์)</span>
+                <div style="display:flex;gap:4px;flex-wrap:wrap">
+                    <button type="button" id="solarBtnDayCut" class="mini-toggle-btn mini-toggle-btn-amber" onclick="toggleSolarDayCut()">ตัดวัน: 23.01 น.</button>
+                    <button type="button" id="solarBtnTimeMode" class="mini-toggle-btn mini-toggle-btn-amber active" onclick="toggleSolarCustomTime()">เวลาจริง</button>
+                </div>
+            </div>
+            <div class="confirm-bar confirm-bar-amber" style="margin-bottom:10px">
+                <div id="solarDisplayDateTime">กำลังโหลดวันเวลา...</div>
+                <div style="font-size:11.5px;color:#78350f;margin-top:3px">สารทจีนปัจจุบัน: <span id="solarDisplayTerm" style="background:#fff;padding:1px 8px;border-radius:99px;border:1px solid #fcd34d">-</span></div>
+                <div id="solarCustomTimeBox" style="display:none;margin-top:8px">
+                    <input type="datetime-local" id="solarCustomDateTimeInput" onchange="onSolarCustomTimeChange()" class="input-field input-field-amber" style="min-height:40px!important;height:40px!important;font-size:13px!important">
+                </div>
+            </div>
+            <div id="solarPillarsGrid" class="grid-4"></div>
+        </div>
+
+        <div class="liquid-glass">
+            <div class="section-head" style="border-bottom:2px solid #fce7f3;padding-bottom:8px;margin-bottom:10px">
+                <span class="section-title text-pink">• แผนที่ดาวเทียมจริง &amp; พิกัดวัดแดด</span>
+                <div style="display:flex;gap:4px;flex-wrap:wrap">
+                    <button type="button" class="mini-toggle-btn" style="border-color:#bae6fd;color:#0284c7" onclick="detectSolarGPS()">ดึง GPS</button>
+                    <button type="button" class="mini-toggle-btn mini-toggle-btn-amber" id="btnToggleMapLines" onclick="toggleSolarMapRays()">ซ่อนเส้น</button>
+                    <button type="button" class="mini-toggle-btn" style="border-color:#c084fc;color:#7e22ce" onclick="toggleSolarMapFullscreen()">ขยายเต็มจอ</button>
+                </div>
+            </div>
+
+            <div style="display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap;justify-content:space-between;align-items:center">
+                <div style="display:flex;gap:4px">
+                    <button type="button" id="btnLayerHybrid" class="mini-toggle-btn active" onclick="setSolarMapLayer('hybrid')">ดาวเทียม+ถนน</button>
+                    <button type="button" id="btnLayerSat" class="mini-toggle-btn" onclick="setSolarMapLayer('sat')">ดาวเทียมล้วน</button>
+                    <button type="button" id="btnLayerStreet" class="mini-toggle-btn" onclick="setSolarMapLayer('street')">แผนที่ถนน</button>
+                </div>
+                <button type="button" class="mini-toggle-btn" style="border-color:#a7f3d0;color:#059669" onclick="openExternalGoogleMaps()">Google Maps &#8599;</button>
+            </div>
+
+            <div class="solar-map-shell" id="solarMapShell">
+                <button type="button" class="solar-map-fs-close" onclick="toggleSolarMapFullscreen()">ย่อแผนที่ X</button>
+                <div id="solarLiveMap"></div>
+            </div>
+            <div class="map-legend-row">
+                <span style="color:#d97706">--- ทิศดวงอาทิตย์</span>
+                <span style="color:#64748b">--- ทิศเงาแดด</span>
+                <span style="color:#e11d48">━ หน้าบ้าน (向)</span>
+                <span style="color:#2563eb">━ หลังบ้าน (坐)</span>
+            </div>
+
+            <div class="confirm-bar confirm-bar-blue" id="solarLocationStatus" style="margin:10px 0;font-size:12px">แตะหรือลากหมุดบนแผนที่เพื่อปักจุดหลังคาบ้านได้ทันที</div>
+
+            <div style="margin-bottom:10px">
+                <label class="label" style="font-size:12px">• วางพิกัด หรือลิงก์จาก Google Maps (เช่น 13.6772, 100.4846)</label>
+                <div style="display:flex;gap:6px">
+                    <input type="text" id="solarGmapsPaste" placeholder="วางพิกัด lat, lng หรือลิงก์ Google Maps..." class="input-field" style="flex:1;min-height:40px!important;height:40px!important;font-size:12.5px!important">
+                    <button type="button" onclick="parseGoogleMapsInput()" class="btn-save-device" style="height:40px;font-size:12px;padding:0 12px">ไปพิกัดนี้</button>
+                </div>
+            </div>
+
+            <div class="form-stack">
+                <div class="grid-3">
+                    <div><label class="label" style="font-size:12px">• ประเทศ</label><select id="solarSelCountry" onchange="onSolarCountryChange()" class="input-field" style="font-size:12px!important"></select></div>
+                    <div><label class="label" style="font-size:12px">• จังหวัด/เมือง</label><select id="solarSelProvince" onchange="onSolarProvinceChange()" class="input-field" style="font-size:12px!important"></select></div>
+                    <div><label class="label" style="font-size:12px">• อำเภอ/เขต</label><select id="solarSelDistrict" onchange="onSolarDistrictChange()" class="input-field" style="font-size:12px!important"></select></div>
+                </div>
+                <div class="grid-2">
+                    <div><label class="label" style="font-size:12px">• Latitude (ละติจูด)</label><input type="number" id="solarInpLat" step="0.00001" value="13.6772" onchange="syncMapFromCoords()" oninput="recalculateSolar()" class="input-field"></div>
+                    <div><label class="label" style="font-size:12px">• Longitude (ลองจิจูด)</label><input type="number" id="solarInpLon" step="0.00001" value="100.4846" onchange="syncMapFromCoords()" oninput="recalculateSolar()" class="input-field"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="liquid-glass">
+            <div class="section-head" style="border-bottom:2px solid #fce7f3;padding-bottom:8px;margin-bottom:10px">
+                <span class="section-title text-pink">• ค่าองศาของเงาแดด (วัด 3 ครั้ง)</span>
+                <button type="button" class="mini-toggle-btn" onclick="resetSolarMeasurements()">&#8635; เริ่มใหม่</button>
+            </div>
+            <div class="form-stack">
+                <div>
+                    <label class="label">• รูปแบบการวางจานวัดองศาแดด</label>
+                    <select id="solarSelPlateMode" onchange="recalculateSolar()" class="input-field text-purple">
+                        <option value="facing_zero">วาง 0° ของจาน หันออกทาง "หน้าบ้าน (向)" — มาตรฐาน</option>
+                        <option value="sitting_zero">วาง 0° ของจาน หันเข้าทาง "หลังบ้าน (坐)"</option>
+                        <option value="direct_shadow">อ่านค่าองศาทิศเงาแดดโดยตรง (0° = เหนือของจาน)</option>
+                    </select>
+                </div>
+                <div class="grid-3">
+                    <div class="solar-shadow-box"><label for="solarDeg1">ครั้งที่ 1 (°)</label><input type="number" id="solarDeg1" min="0" max="360" step="0.1" placeholder="0–360" value="45" oninput="recalculateSolar()" class="input-field"></div>
+                    <div class="solar-shadow-box"><label for="solarDeg2">ครั้งที่ 2 (°)</label><input type="number" id="solarDeg2" min="0" max="360" step="0.1" placeholder="0–360" value="45.5" oninput="recalculateSolar()" class="input-field"></div>
+                    <div class="solar-shadow-box"><label for="solarDeg3">ครั้งที่ 3 (°)</label><input type="number" id="solarDeg3" min="0" max="360" step="0.1" placeholder="0–360" value="44.5" oninput="recalculateSolar()" class="input-field"></div>
+                </div>
+                <div class="solar-avg-banner">
+                    <div><div style="font-size:12.5px;font-weight:800;color:#065f46">• ค่าเฉลี่ยองศาเงาแดด (Circular Mean)</div><div style="font-size:11px;color:#475569" id="solarAvgNote">คำนวณเฉลี่ยจาก 3 ค่าที่กรอก</div></div>
+                    <div style="font-size:22px;font-weight:800;color:#047857" id="solarAvgDisplay">45.0°</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="liquid-glass">
+            <div class="section-head" style="border-bottom:2px solid #fce7f3;padding-bottom:8px;margin-bottom:8px">
+                <span class="section-title text-purple">• ผังองศาวงกลม 24 ภูเขา (0° ด้านบนสุด)</span>
+                <span class="badge-top" style="font-size:11px;padding:3px 10px">True North 0°</span>
+            </div>
+            <div class="compass-container" id="solarCompassContainer"></div>
+            <div class="grid-2" style="margin-top:10px">
+                <div class="solar-res-card solar-res-facing">
+                    <div style="font-size:11.5px;font-weight:800;color:#be123c">• หน้าบ้าน (向 • Facing)</div>
+                    <div style="font-size:24px;font-weight:800;color:#9f1239;line-height:1.2" id="solarResFacingDeg">-</div>
+                    <div style="font-size:12.5px;font-weight:800;color:#881337;margin-top:2px" id="solarResFacingMtn">-</div>
+                    <div style="font-size:11px;font-weight:600;color:#475569;margin-top:2px" id="solarResFacingDir">-</div>
+                </div>
+                <div class="solar-res-card solar-res-sitting">
+                    <div style="font-size:11.5px;font-weight:800;color:#1d4ed8">• หลังบ้าน (坐 • Sitting)</div>
+                    <div style="font-size:24px;font-weight:800;color:#1e3a8a;line-height:1.2" id="solarResSittingDeg">-</div>
+                    <div style="font-size:12.5px;font-weight:800;color:#1e40af;margin-top:2px" id="solarResSittingMtn">-</div>
+                    <div style="font-size:11px;font-weight:600;color:#475569;margin-top:2px" id="solarResSittingDir">-</div>
+                </div>
+            </div>
+            <div class="solar-warning-box" id="solarWarningBox"></div>
+            <div class="solar-astro-bar">
+                <span>&#9728; ทิศดวงอาทิตย์: <strong id="solarSunAz">-</strong></span>
+                <span>• มุมเงาแดดจริง: <strong id="solarShadowAz">-</strong></span>
+                <span>• มุมสูง: <strong id="solarSunAlt">-</strong></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal แนะนำวิธีติดตั้งแอปลงมือถือ -->
+<div id="pwaModalOverlay" class="pwa-modal-overlay" onclick="if(event.target.id==='pwaModalOverlay') closePwaModal()">
+    <div class="pwa-modal-card">
+        <div class="section-head" style="border-bottom:2px solid #fce7f3;padding-bottom:8px;margin-bottom:10px">
+            <span class="section-title text-pink">&#9775; วิธีติดตั้งแอปลงหน้าจอมือถือ</span>
+            <button type="button" class="mini-toggle-btn" onclick="closePwaModal()">ปิด X</button>
+        </div>
+        <div class="pwa-step">
+            <b>• สำหรับ Android (Google Chrome / Samsung Internet):</b><br>
+            1. แตะปุ่มเมนู <b>&#8942; (จุด 3 จุด)</b> มุมขวาบนของเบราว์เซอร์<br>
+            2. เลือก <b>"ติดตั้งแอป"</b> หรือ <b>"เพิ่มลงในหน้าจอหลัก"</b><br>
+            3. กดยืนยัน <b>"ติดตั้ง"</b> ไอคอนแอปจะปรากฏบนหน้าจอทันที
+        </div>
+        <div class="pwa-step">
+            <b>• สำหรับ iPhone / iPad (Safari):</b><br>
+            1. เปิดหน้าเว็บนี้ด้วยเบราว์เซอร์ <b>Safari</b><br>
+            2. แตะปุ่ม <b>"แชร์" (สี่เหลี่ยมมีลูกศรชี้ขึ้น)</b> ด้านล่างหน้าจอ<br>
+            3. เลื่อนลงแล้วแตะ <b>"เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)</b> แล้วกด <b>"เพิ่ม"</b>
+        </div>
+        <div style="font-size:11px;color:#64748b;text-align:center;margin-top:4px">หมายเหตุ: ต้องเปิดผ่านลิงก์เว็บ <b>https://</b> ที่มีไฟล์ <code>manifest.json</code> และ <code>sw.js</code> อยู่ในโฟลเดอร์เดียวกัน</div>
+    </div>
+</div>
+
+<!-- Modal A4 Report -->
+<div id="reportModalOverlay" class="report-modal-overlay">
+    <div class="report-toolbar">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <span style="font-size:12px;font-weight:800;color:#7e22ce">นิยาม:</span>
+            <button type="button" class="tengod-mode-btn" id="a4BtnModeE" onclick="setTenGodMode('E')">E</button>
+            <button type="button" class="tengod-mode-btn active" id="a4BtnModeC" onclick="setTenGodMode('C')">C</button>
+            <button type="button" class="tengod-mode-btn" id="a4BtnModeT" onclick="setTenGodMode('T')">T</button>
+            <span style="font-size:12px;font-weight:800;color:#be185d;margin-left:4px">ฟอนต์:</span>
+            <button type="button" onclick="adjustA4FontZoom(-0.08)" class="font-btn">ก-</button>
+            <button type="button" onclick="resetA4FontZoom()" id="a4ZoomStatusBtn" class="font-btn">100%</button>
+            <button type="button" onclick="adjustA4FontZoom(0.08)" class="font-btn">ก+</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" onclick="downloadReportAsPNG()" id="btnDownloadPng" class="toolbar-btn" style="background:#10b981;color:#fff">• บันทึกรูปภาพ (PNG)</button>
+            <button type="button" onclick="window.print()" class="toolbar-btn" style="background:#0284c7;color:#fff">• พิมพ์ / PDF</button>
+            <button type="button" onclick="closeInfographicReport()" class="toolbar-btn" style="background:#f1f5f9;color:#475569;border:1px solid #cbd5e1">ปิด X</button>
+        </div>
+    </div>
+    <div class="report-scroll-viewport">
+        <div id="a4ReportSheet" class="a4-infographic-sheet">
+            <div id="a4BgLayer" class="a4-bg-layer"></div>
+            <div id="a4ContentLayer" class="a4-content-layer"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+const LOCAL_STORAGE_KEY='master_pop_bazi_saved_profiles_v1';
+const THAI_SHORT_MONTHS=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const THAI_FULL_MONTHS=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const THAI_DAYS=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+
+let currentAppZoom=1.0,currentA4FontZoom=1.0,currentTenGodMode='C',activeZonePage='bazi';
+let deferredPwaPrompt=null;
+
+// ==================== PWA Registration & Install Handler ====================
+if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')){
+    window.addEventListener('load',()=>{ navigator.serviceWorker.register('./sw.js').catch(()=>{}); });
+}
+window.addEventListener('beforeinstallprompt',(e)=>{
+    e.preventDefault();
+    deferredPwaPrompt=e;
+    const btn=document.getElementById('btnInstallPwa');
+    if(btn) btn.style.display='inline-block';
+});
+window.addEventListener('appinstalled',()=>{
+    deferredPwaPrompt=null;
+    const btn=document.getElementById('btnInstallPwa');
+    if(btn) btn.style.display='none';
+});
+function handlePwaInstallClick(){
+    if(deferredPwaPrompt){
+        deferredPwaPrompt.prompt();
+        deferredPwaPrompt.userChoice.then(()=>{ deferredPwaPrompt=null; });
+    }else{
+        document.getElementById('pwaModalOverlay').style.display='flex';
+    }
+}
+function closePwaModal(){ document.getElementById('pwaModalOverlay').style.display='none'; }
+
+const TEN_GOD_LABELS={
+    DM:{E:'DM',C:'ดิถี',T:'ตัวตน'},FR:{E:'FR',C:'ปี่เกย',T:'เพื่อน'},RW:{E:'RW',C:'เกียบไช้',T:'คู่แข่ง'},
+    EG:{E:'EG',C:'เจี๊ยะซิ้ง',T:'ถ่ายเท'},HO:{E:'HO',C:'เซียกัว',T:'กลยุทธ'},DW:{E:'DW',C:'เจียไช้',T:'ลาภหลัก'},
+    IW:{E:'IW',C:'เพียงไช้',T:'ลาภลอย'},DO:{E:'DO',C:'เจียกัว',T:'อำนาจ'},'7K':{E:'7K',C:'ฉิกสัวะ',T:'พิฆาต'},
+    DR:{E:'DR',C:'เจียอิ่ง',T:'ความรู้'},IR:{E:'IR',C:'เพียงอิ่ง',T:'ไหวพริบ'}
+};
+const TIANGAN_DATA={
+    '甲':{name:'กะ',elem:'ไม้+',polarity:'+',cls:'elem-wood',txtCls:'txt-wood',desc:'ต้นไม้ใหญ่ผู้มั่นคงและเปี่ยมเมตตา'},
+    '乙':{name:'อิก',elem:'ไม้-',polarity:'-',cls:'elem-wood',txtCls:'txt-wood',desc:'เถาวัลย์และพฤกษาผู้ยืดหยุ่นอ่อนโยน'},
+    '丙':{name:'เปี้ย',elem:'ไฟ+',polarity:'+',cls:'elem-fire',txtCls:'txt-fire',desc:'ดวงตะวันผู้เจิดจรัสและอบอุ่น'},
+    '丁':{name:'เต็ง',elem:'ไฟ-',polarity:'-',cls:'elem-fire',txtCls:'txt-fire',desc:'เปลวเทียนและดวงดาวผู้ส่องสว่างทางปัญญา'},
+    '戊':{name:'โบ่ว',elem:'ดิน+',polarity:'+',cls:'elem-earth',txtCls:'txt-earth',desc:'ขุนเขาและกำแพงเมืองผู้หนักแน่นน่าเชื่อถือ'},
+    '己':{name:'กี้',elem:'ดิน-',polarity:'-',cls:'elem-earth',txtCls:'txt-earth',desc:'ผืนดินอุดมสมบูรณ์ผู้โอบอุ้มและรอบคอบ'},
+    '庚':{name:'แก',elem:'ทอง+',polarity:'+',cls:'elem-metal',txtCls:'txt-metal',desc:'ศาสตราวุธเหล็กกล้าผู้เด็ดเดี่ยวและยุติธรรม'},
+    '辛':{name:'ซิง',elem:'ทอง-',polarity:'-',cls:'elem-metal',txtCls:'txt-metal',desc:'อัญมณีเลอค่าผู้ประณีตและมีรสนิยม'},
+    '壬':{name:'ยิ้ม',elem:'น้ำ+',polarity:'+',cls:'elem-water',txtCls:'txt-water',desc:'คลื่นมหาสมุทรผู้ปราดเปรื่องและมองการณ์ไกล'},
+    '癸':{name:'กุ่ย',elem:'น้ำ-',polarity:'-',cls:'elem-water',txtCls:'txt-water',desc:'เกล็ดหิมะและหยดน้ำค้างผู้ลึกซึ้งอ่อนโยน'}
+};
+const DIZHI_DATA={
+    '子':{name:'ชวด',elem:'น้ำ',elemDisplay:'น้ำ+(-)',polarity:'-',cls:'elem-water',txtCls:'txt-water',hidden:['癸']},
+    '丑':{name:'ฉลู',elem:'ดิน',elemDisplay:'ดิน-',polarity:'-',cls:'elem-earth',txtCls:'txt-earth',hidden:['己','癸','辛']},
+    '寅':{name:'ขาล',elem:'ไม้',elemDisplay:'ไม้+',polarity:'+',cls:'elem-wood',txtCls:'txt-wood',hidden:['甲','丙','戊']},
+    '卯':{name:'เถาะ',elem:'ไม้',elemDisplay:'ไม้-',polarity:'-',cls:'elem-wood',txtCls:'txt-wood',hidden:['乙']},
+    '辰':{name:'มะโรง',elem:'ดิน',elemDisplay:'ดิน+',polarity:'+',cls:'elem-earth',txtCls:'txt-earth',hidden:['戊','乙','癸']},
+    '巳':{name:'มะเส็ง',elem:'ไฟ',elemDisplay:'ไฟ-(+)',polarity:'+',cls:'elem-fire',txtCls:'txt-fire',hidden:['丙','戊','庚']},
+    '午':{name:'มะเมีย',elem:'ไฟ',elemDisplay:'ไฟ+(-)',polarity:'-',cls:'elem-fire',txtCls:'txt-fire',hidden:['丁','己']},
+    '未':{name:'มะแม',elem:'ดิน',elemDisplay:'ดิน-',polarity:'-',cls:'elem-earth',txtCls:'txt-earth',hidden:['己','丁','乙']},
+    '申':{name:'วอก',elem:'ทอง',elemDisplay:'ทอง+',polarity:'+',cls:'elem-metal',txtCls:'txt-metal',hidden:['庚','壬','戊']},
+    '酉':{name:'ระกา',elem:'ทอง',elemDisplay:'ทอง-',polarity:'-',cls:'elem-metal',txtCls:'txt-metal',hidden:['辛']},
+    '戌':{name:'จอ',elem:'ดิน',elemDisplay:'ดิน+',polarity:'+',cls:'elem-earth',txtCls:'txt-earth',hidden:['戊','辛','丁']},
+    '亥':{name:'กุน',elem:'น้ำ',elemDisplay:'น้ำ-(+)',polarity:'+',cls:'elem-water',txtCls:'txt-water',hidden:['壬','甲']}
+};
+const ELEMENT_COLOR_GUIDE={'ไม้':'สีเขียวทุกเฉด, สีเขียวมรกต, ลายไม้ธรรมชาติ','ไฟ':'สีแดง, สีชมพู, สีส้ม, สีม่วง','ดิน':'สีเหลือง, สีครีม, สีน้ำตาล, สีเอิร์ธโทน','ทอง':'สีขาว, สีเงิน, สีทอง, สีเมทัลลิกแวววาว','น้ำ':'สีฟ้า, สีน้ำเงิน, สีกรมท่า, สีดำ'};
+const CLASH_MAP={'子':'午','午':'子','丑':'未','未':'丑','寅':'申','申':'寅','卯':'酉','酉':'卯','辰':'戌','戌':'辰','巳':'亥','亥':'巳'};
+const LIUHE_TRANSFORM_MAP={'子':{partner:'丑',elem:'ดิน',label:'สมพงศ์คู่แปรธาตุดิน'},'丑':{partner:'子',elem:'ดิน',label:'สมพงศ์คู่แปรธาตุดิน'},'寅':{partner:'亥',elem:'ไม้',label:'สมพงศ์คู่แปรธาตุไม้'},'亥':{partner:'寅',elem:'ไม้',label:'สมพงศ์คู่แปรธาตุไม้'},'卯':{partner:'戌',elem:'ไฟ',label:'สมพงศ์คู่แปรธาตุไฟ'},'戌':{partner:'卯',elem:'ไฟ',label:'สมพงศ์คู่แปรธาตุไฟ'},'辰':{partner:'酉',elem:'ทอง',label:'สมพงศ์คู่แปรธาตุทอง'},'酉':{partner:'辰',elem:'ทอง',label:'สมพงศ์คู่แปรธาตุทอง'},'巳':{partner:'申',elem:'น้ำ',label:'สมพงศ์คู่แปรธาตุน้ำ'},'申':{partner:'巳',elem:'น้ำ',label:'สมพงศ์คู่แปรธาตุน้ำ'},'午':{partner:'未',elem:'ไฟ',label:'สมพงศ์คู่แปรธาตุไฟ'},'未':{partner:'午',elem:'ไฟ',label:'สมพงศ์คู่แปรธาตุไฟ'}};
+const SANHE_GROUPS=[{branches:['申','子','辰'],elem:'น้ำ',name:'สมพงศ์ไตรภาคีธาตุน้ำ'},{branches:['亥','卯','未'],elem:'ไม้',name:'สมพงศ์ไตรภาคีธาตุไม้'},{branches:['寅','午','戌'],elem:'ไฟ',name:'สมพงศ์ไตรภาคีธาตุไฟ'},{branches:['巳','酉','丑'],elem:'ทอง',name:'สมพงศ์ไตรภาคีธาตุทอง'}];
+const SANHUI_GROUPS=[{branches:['寅','卯','辰'],elem:'ไม้',name:'สมพงศ์ไตรทิศธาตุไม้'},{branches:['巳','午','未'],elem:'ไฟ',name:'สมพงศ์ไตรทิศธาตุไฟ'},{branches:['申','酉','戌'],elem:'ทอง',name:'สมพงศ์ไตรทิศธาตุทอง'},{branches:['亥','子','丑'],elem:'น้ำ',name:'สมพงศ์ไตรทิศธาตุน้ำ'}];
+const ZODIAC_DEGREES={'子':{name:'ชวด',start:345,end:15,color:'#1d4ed8',dir:'N',dirColor:'#1d4ed8'},'丑':{name:'ฉลู',start:15,end:45,color:'#b45309'},'寅':{name:'ขาล',start:45,end:75,color:'#15803d'},'卯':{name:'เถาะ',start:75,end:105,color:'#15803d',dir:'E',dirColor:'#15803d'},'辰':{name:'มะโรง',start:105,end:135,color:'#b45309'},'巳':{name:'มะเส็ง',start:135,end:165,color:'#be123c'},'午':{name:'มะเมีย',start:165,end:195,color:'#be123c',dir:'S',dirColor:'#be123c'},'未':{name:'มะแม',start:195,end:225,color:'#b45309'},'申':{name:'วอก',start:225,end:255,color:'#1e293b'},'酉':{name:'ระกา',start:255,end:285,color:'#1e293b',dir:'W',dirColor:'#1e293b'},'戌':{name:'จอ',start:285,end:315,color:'#b45309'},'亥':{name:'กุน',start:315,end:345,color:'#1d4ed8'}};
+const PRODUCES_MAP={'ไม้':'ไฟ','ไฟ':'ดิน','ดิน':'ทอง','ทอง':'น้ำ','น้ำ':'ไม้'};
+const PRODUCED_BY_MAP={'ไม้':'น้ำ','ไฟ':'ไม้','ดิน':'ไฟ','ทอง':'ดิน','น้ำ':'ทอง'};
+const CONTROLS_MAP={'ไม้':'ดิน','ดิน':'น้ำ','น้ำ':'ไฟ','ไฟ':'ทอง','ทอง':'ไม้'};
+const CONTROLLED_BY_MAP={'ไม้':'ทอง','ไฟ':'น้ำ','ดิน':'ไม้','ทอง':'ไฟ','น้ำ':'ดิน'};
+const TIANGAN_KEYS=Object.keys(TIANGAN_DATA),DIZHI_KEYS=Object.keys(DIZHI_DATA);
+const JIAZI_60=[];for(let i=0;i<60;i++)JIAZI_60.push({index:i,gan:TIANGAN_KEYS[i%10],zhi:DIZHI_KEYS[i%12]});
+
+let mainPillars={year:42,month:34,day:20,time:30},nowPillars={year:42,month:34,day:20,time:30};
+let mainBirthSunLong=225.0,isProgrammaticScroll=false,selectedDaYunStep=null,liunianStartYear=2024,selectedMonthHalf=0,selectedMonthIndex=0,customYongShenOverride=null;
+
+function toRad(d){return d*Math.PI/180}
+function toDeg(r){return r*180/Math.PI}
+function norm360(d){return((d%360)+360)%360}
+function baseElem(s){return(s||'').replace(/[+-]/g,'').replace(/\([+-]\)/g,'')}
+function cleanText(s){if(!s)return'';try{const t=document.createElement('textarea');t.innerHTML=s;return t.value.replace(/&#x[0-9A-Fa-f]+;?/g,'').replace(/&#\d+;?/g,'').trim()}catch(e){return s.trim()}}
+function formatBirthDateWithBE(ds){if(!ds||!ds.includes('-'))return ds||'-';const p=ds.split('-');if(p.length!==3)return ds;let y=parseInt(p[0],10);if(y>2400)y-=543;return`${p[2]}/${p[1]}/${y} (${y+543})`}
+
+function switchZonePage(z){
+    activeZonePage=z;
+    document.getElementById('pageZoneBazi').style.display=z==='bazi'?'flex':'none';
+    document.getElementById('pageZoneTime').style.display=z==='time'?'flex':'none';
+    document.getElementById('pageZoneSolar').style.display=z==='solar'?'flex':'none';
+    document.getElementById('tabBtnBazi').className=z==='bazi'?'nav-tab-btn active-bazi':'nav-tab-btn';
+    document.getElementById('tabBtnTime').className=z==='time'?'nav-tab-btn active-time':'nav-tab-btn';
+    document.getElementById('tabBtnSolar').className=z==='solar'?'nav-tab-btn active-solar':'nav-tab-btn';
+    if(z==='bazi')requestAnimationFrame(()=>['year','month','day','time'].forEach(k=>{const w=document.getElementById('main-wheel-'+k),t=document.getElementById('main-item-'+k+'-'+mainPillars[k]);if(w&&t)w.scrollTop=t.offsetTop}));
+    else if(z==='time')requestAnimationFrame(()=>{['year','month','day','time'].forEach(k=>{const w=document.getElementById('now-wheel-'+k),t=document.getElementById('now-item-'+k+'-'+nowPillars[k]);if(w&&t)w.scrollTop=t.offsetTop});updateTimeEnergyAnalysis()});
+    else if(z==='solar'){
+        initSolarLiveMap();
+        setTimeout(()=>{if(solarMap)solarMap.invalidateSize();recalculateSolar()},120);
+    }
+}
+function setTenGodMode(mode){
+    currentTenGodMode=mode;
+    ['E','C','T'].forEach(m=>{
+        const b1=document.getElementById('btnMode'+m),b2=document.getElementById('a4BtnMode'+m);
+        if(b1)b1.className=m===mode?'tengod-mode-btn active':'tengod-mode-btn';
+        if(b2)b2.className=m===mode?'tengod-mode-btn active':'tengod-mode-btn';
+    });
+    updateMainAnalysis();updateTimeEnergyAnalysis();recalculateSolar();
+    if(document.getElementById('reportModalOverlay').style.display==='flex')openInfographicReport();
+}
+function getTenGodCode(dmGan,targetChar,isDM=false){
+    if(isDM)return'DM';const dm=TIANGAN_DATA[dmGan];if(!dm)return'DM';
+    const dmP=baseElem(dm.elem),dmPol=dm.polarity;let tP='',tPol='+';
+    if(TIANGAN_DATA[targetChar]){tP=baseElem(TIANGAN_DATA[targetChar].elem);tPol=TIANGAN_DATA[targetChar].polarity}
+    else if(DIZHI_DATA[targetChar]){const h=DIZHI_DATA[targetChar].hidden[0];tP=baseElem((TIANGAN_DATA[h]||DIZHI_DATA[targetChar]).elem);tPol=(TIANGAN_DATA[h]||DIZHI_DATA[targetChar]).polarity}
+    const same=dmPol===tPol;
+    if(dmP===tP)return same?'FR':'RW';
+    if(PRODUCES_MAP[dmP]===tP)return same?'EG':'HO';
+    if(CONTROLS_MAP[dmP]===tP)return same?'IW':'DW';
+    if(CONTROLLED_BY_MAP[dmP]===tP)return same?'7K':'DO';
+    if(PRODUCED_BY_MAP[dmP]===tP)return same?'IR':'DR';
+    return'FR';
+}
+function getTenGodDisplayLabel(dmGan,targetChar,isDM=false){return isDM?'':(TEN_GOD_LABELS[getTenGodCode(dmGan,targetChar,false)][currentTenGodMode]||'')}
+function adjustAppZoom(d){currentAppZoom=Math.min(1.35,Math.max(.8,+(currentAppZoom+d).toFixed(2)));document.documentElement.style.setProperty('--ui-zoom',currentAppZoom);document.getElementById('zoomStatusBtn').innerText=Math.round(currentAppZoom*100)+'%';if(solarMap)setTimeout(()=>solarMap.invalidateSize(),100)}
+function resetAppZoom(){currentAppZoom=1;document.documentElement.style.setProperty('--ui-zoom',1);document.getElementById('zoomStatusBtn').innerText='100%';if(solarMap)setTimeout(()=>solarMap.invalidateSize(),100)}
+function adjustA4FontZoom(d){currentA4FontZoom=Math.min(1.3,Math.max(.8,+(currentA4FontZoom+d).toFixed(2)));document.documentElement.style.setProperty('--a4-font-zoom',currentA4FontZoom);document.getElementById('a4ZoomStatusBtn').innerText=Math.round(currentA4FontZoom*100)+'%'}
+function resetA4FontZoom(){currentA4FontZoom=1;document.documentElement.style.setProperty('--a4-font-zoom',1);document.getElementById('a4ZoomStatusBtn').innerText='100%'}
+
+// Local Storage
+function getSavedProfilesFromDevice(){try{const r=localStorage.getItem(LOCAL_STORAGE_KEY),p=r?JSON.parse(r):[];return Array.isArray(p)?p:[]}catch(e){return[]}}
+function setSavedProfilesToDevice(l){try{localStorage.setItem(LOCAL_STORAGE_KEY,JSON.stringify(l))}catch(e){alert('หน่วยความจำเบราว์เซอร์เต็มหรือไม่สามารถบันทึกได้')}}
+function toggleSavedListPanel(){const p=document.getElementById('savedProfilesPanel');p.style.display=p.style.display==='none'?'block':'none';if(p.style.display==='block')renderSavedProfilesList()}
+function saveCurrentProfileToDevice(){
+    let name=document.getElementById('personName').value.trim();
+    if(!name){const ask=prompt('กรุณาตั้งชื่อเจ้าของดวงเพื่อบันทึกไว้ในเครื่องนี้:','ดวงที่ '+(getSavedProfilesFromDevice().length+1));if(!ask)return;name=ask.trim();document.getElementById('personName').value=name}
+    const memo=(document.getElementById('personMemo')?.value||'').trim(),ys=document.getElementById('yongShenDisplayBox')?.getAttribute('data-yongshen')||'',yl=ys?ys.split(' , ').map(s=>s.trim()):[],dP=JIAZI_60[mainPillars.day]||JIAZI_60[0];
+    const obj={id:'bazi_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),name,memo,birthDate:document.getElementById('birthDate').value,birthTime:document.getElementById('birthTime').value,gender:document.getElementById('gender').value,dayCutoff:document.getElementById('dayCutoff').value,yearCutoff:document.getElementById('yearCutoff').value,mainPillars:{...mainPillars},mainBirthSunLong,manualStructureOverride:document.getElementById('manualStructureOverride').value,customYongShenOverride:customYongShenOverride?[...customYongShenOverride]:[...yl],dmLabel:dP.gan+' ('+TIANGAN_DATA[dP.gan].elem+')',savedAt:new Date().toLocaleDateString('th-TH')};
+    let list=getSavedProfilesFromDevice(),idx=list.findIndex(i=>(i.name||'').trim().toLowerCase()===name.toLowerCase());
+    if(idx>=0)list[idx]=obj;else list.unshift(obj);
+    setSavedProfilesToDevice(list);renderSavedProfilesList();document.getElementById('savedProfilesPanel').style.display='block';
+    const a=document.getElementById('copyAlert');a.innerText='บันทึกดวง "'+name+'" ไว้ในอุปกรณ์นี้เรียบร้อยแล้ว!';a.style.display='block';
+    setTimeout(()=>{a.style.display='none';a.innerText='คัดลอกสรุปดวงลงคลิปบอร์ดเรียบร้อยแล้ว!'},3000);
+}
+function loadSavedProfileFromDevice(id){
+    const it=getSavedProfilesFromDevice().find(p=>p.id===id);if(!it)return;
+    document.getElementById('personName').value=it.name||'';
+    if(document.getElementById('personMemo'))document.getElementById('personMemo').value=it.memo||'';
+    if(it.birthDate)document.getElementById('birthDate').value=it.birthDate;
+    if(it.birthTime)document.getElementById('birthTime').value=it.birthTime;
+    if(it.gender)document.getElementById('gender').value=it.gender;
+    if(it.dayCutoff)document.getElementById('dayCutoff').value=it.dayCutoff;
+    if(it.yearCutoff)document.getElementById('yearCutoff').value=it.yearCutoff;
+    document.getElementById('manualStructureOverride').value=it.manualStructureOverride||'auto';
+    customYongShenOverride=Array.isArray(it.customYongShenOverride)&&it.customYongShenOverride.length?[...it.customYongShenOverride]:null;
+    if(it.birthDate&&it.birthTime){
+        const[ry,m,d]=it.birthDate.split('-').map(Number),[hr,min]=it.birthTime.split(':').map(Number),dc=it.dayCutoff||'2301';
+        const c=calculateStandaloneBazi(ry,m,d,hr,min,it.yearCutoff||'dongzhi',dc);mainBirthSunLong=c.sunLong;
+        updateThaiDateDisplay('dateConfirm',c.year,m,d,hr,min,'วันเกิด ('+it.name+')',buildTimeCutoffStatusText(c,dc));
+        document.getElementById('beYearHint').innerText=c.year+' ('+(c.year+543)+')';
+    }
+    if(it.mainPillars){mainPillars={...it.mainPillars};selectedDaYunStep=null;requestAnimationFrame(()=>['year','month','day','time'].forEach(k=>scrollWheel('main',k,mainPillars[k],false)))}else calculateMainBazi();
+}
+function deleteSavedProfileFromDevice(id){let l=getSavedProfilesFromDevice(),t=l.find(p=>p.id===id);if(!t||!confirm('ต้องการลบดวง "'+t.name+'" ออกจากเครื่องนี้ใช่หรือไม่?'))return;setSavedProfilesToDevice(l.filter(p=>p.id!==id));renderSavedProfilesList()}
+function renderSavedProfilesList(){
+    const l=getSavedProfilesFromDevice();document.getElementById('btnToggleSaved').innerHTML='&#9775; รายชื่อดวงในเครื่องนี้ ('+l.length+')';
+    const kw=(document.getElementById('searchSavedInput')?.value||'').trim().toLowerCase();
+    const fl=kw?l.filter(p=>(p.name||'').toLowerCase().includes(kw)||(p.memo||'').toLowerCase().includes(kw)||(p.birthDate||'').includes(kw)):l;
+    const c=document.getElementById('savedProfilesList');
+    if(!fl.length){c.innerHTML='<div style="text-align:center;font-size:12px;color:#94a3b8;padding:10px">ยังไม่มีรายชื่อดวงที่บันทึกไว้ในอุปกรณ์นี้</div>';return}
+    c.innerHTML=fl.map(i=>`<div class="saved-item-row"><div class="saved-item-info" onclick="loadSavedProfileFromDevice('${i.id}')"><div class="saved-item-name">&#9775; ${i.name} <span style="font-size:11px;color:#db2777">[${i.dmLabel||''}]</span></div><div class="saved-item-meta">เพศ${i.gender==='male'?'ชาย':'หญิง'} • เกิด ${formatBirthDateWithBE(i.birthDate)} เวลา ${i.birthTime||'-'}</div>${i.memo?'<div class="saved-item-memo">โน้ต: '+i.memo+'</div>':''}</div><div class="saved-item-actions"><button type="button" class="btn-load-item" onclick="loadSavedProfileFromDevice('${i.id}')">เปิดดู</button><button type="button" class="btn-del-item" onclick="deleteSavedProfileFromDevice('${i.id}')">ลบ</button></div></div>`).join('');
+}
+function exportSavedProfiles(){const l=getSavedProfilesFromDevice();if(!l.length){alert('ยังไม่มีข้อมูลดวงในเครื่องนี้ให้ส่งออกครับ');return}const u=URL.createObjectURL(new Blob([JSON.stringify(l,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='Bazi-Saved-Profiles-Backup.json';a.click();URL.revokeObjectURL(u)}
+function importSavedProfiles(ev){
+    const f=ev.target.files[0];if(!f)return;const rd=new FileReader();
+    rd.onload=e=>{try{const imp=JSON.parse(e.target.result);if(!Array.isArray(imp))throw 0;const m=new Map();getSavedProfilesFromDevice().forEach(i=>{if(i&&i.name)m.set(i.name.trim().toLowerCase(),i)});let ov=0,ad=0;imp.forEach((i,ix)=>{if(i&&i.name){const cn=i.name.trim(),k=cn.toLowerCase();if(m.has(k))ov++;else ad++;m.set(k,{...i,name:cn,memo:i.memo||'',id:i.id||('bazi_'+Date.now()+'_'+ix)})}});const fin=Array.from(m.values());setSavedProfilesToDevice(fin);renderSavedProfilesList();alert(`นำเข้าและผสานข้อมูลดวงสำเร็จ!\n• เพิ่มใหม่: ${ad} ดวง\n• ทับชื่อซ้ำ: ${ov} ดวง\n• รวมทั้งหมดในเครื่องนี้: ${fin.length} ดวง`)}catch(err){alert('ไฟล์ไม่ถูกต้อง กรุณาเลือกไฟล์ .json ที่ส่งออกจากโปรแกรมนี้ครับ')}ev.target.value=''};
+    rd.readAsText(f);
+}
+
+function onStructureOverrideChange(){customYongShenOverride=null;updateMainAnalysis()}
+function toggleCustomYongShen(el){
+    if(!customYongShenOverride){const s=document.getElementById('yongShenDisplayBox')?.getAttribute('data-yongshen')||'';customYongShenOverride=s?s.split(' , ').map(x=>x.trim()):[]}
+    const i=customYongShenOverride.indexOf(el);if(i>=0){if(customYongShenOverride.length>1)customYongShenOverride.splice(i,1)}else customYongShenOverride.push(el);
+    updateMainAnalysis();
+}
+function syncCustomYongShenChips(l){document.querySelectorAll('#customYongShenBar .yong-chip').forEach(c=>c.classList.toggle('selected',l.includes(c.getAttribute('data-elem'))))}
+
+function getDayMasterArtworkSVG(dmChar){
+    const m={
+        '甲':'<svg viewBox="0 0 100 100" width="80" height="80"><rect width="100" height="100" rx="18" fill="#ecfdf5"/><ellipse cx="50" cy="88" rx="34" ry="8" fill="#a7f3d0"/><path d="M43,88 C45,70 46,56 46,52 L54,52 C54,56 55,70 57,88 Z" fill="#78350f"/><circle cx="34" cy="46" r="18" fill="#059669"/><circle cx="66" cy="46" r="18" fill="#059669"/><circle cx="50" cy="30" r="24" fill="#10b981"/></svg>',
+        '乙':'<svg viewBox="0 0 100 100" width="80" height="80"><rect width="100" height="100" rx="18" fill="#fdf2f8"/><path d="M22,85 Q42,60 38,42 T70,18" fill="none" stroke="#059669" stroke-width="4" stroke-linecap="round"/><ellipse cx="30" cy="52" rx="11" ry="5.5" transform="rotate(-30 30 52)" fill="#10b981"/><ellipse cx="55" cy="35" rx="11" ry="5.5" transform="rotate(25 55 35)" fill="#34d399"/><circle cx="70" cy="22" r="12" fill="#ec4899"/><circle cx="70" cy="22" r="4.5" fill="#fef08a"/></svg>',
+        '丙':'<svg viewBox="0 0 100 100" width="80" height="80"><rect width="100" height="100" rx="18" fill="#fff1f2"/><circle cx="50" cy="50" r="34" fill="#fda4af" opacity="0.3"/><circle cx="50" cy="50" r="22" fill="#f97316"/><circle cx="50" cy="50" r="12" fill="#fef08a"/></svg>',
+        '丁':'<svg viewBox="0 0 100 100" width="80" height="80"><rect width="100" height="100" rx="18" fill="#4c0519"/><rect x="41" y="64" width="18" height="24" rx="4" fill="#fce7f3"/><path d="M50,18 C66,38 63,57 50,60 C37,57 34,38 50,18 Z" fill="#fde047"/><circle cx="24" cy="26" r="2.5" fill="#fef08a"/><circle cx="76" cy="30" r="3" fill="#fef08a"/></svg>',
+        '戊':'<svg viewBox="0 0 100 100" width="80" height="80"><rect width="100" height="100" rx="18" fill="#fef3c7"/><polygon points="8,86 42,24 76,86" fill="#b45309"/><polygon points="40,86 68,36 92,86" fill="#d97706"/><polygon points="42,24 33,40 42,36 51,40" fill="#fef3c7"/></svg>',
+        '己':'<svg viewBox="0 0 100 100" width="80" height="80"><rect width="100" height="100" rx="18" fill="#fffbeb"/><path d="M8,68 Q35,54 62,66 T92,62 L92,90 L8,90 Z" fill="#d97706"/><path d="M50,66 L50,32" stroke="#059669" stroke-width="4" stroke-linecap="round"/><ellipse cx="39" cy="44" rx="11" ry="5.5" transform="rotate(-25 39 44)" fill="#10b981"/><ellipse cx="61" cy="38" rx="11" ry="5.5" transform="rotate(25 61 38)" fill="#34d399"/></svg>',
+        '庚':'<svg viewBox="0 0 100 100" width="80" height="80"><rect width="100" height="100" rx="18" fill="#f1f5f9"/><polygon points="50,12 80,26 73,64 50,88 27,64 20,26" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><circle cx="50" cy="46" r="9" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/></svg>',
+        '辛':'<svg viewBox="0 0 100 100" width="80" height="80"><rect width="100" height="100" rx="18" fill="#f8fafc"/><polygon points="30,24 70,24 86,44 50,86 14,44" fill="#a5b4fc" stroke="#4f46e5" stroke-width="2"/><polygon points="30,24 70,24 60,44 40,44" fill="#fff"/></svg>',
+        '壬':'<svg viewBox="0 0 100 100" width="80" height="80"><rect width="100" height="100" rx="18" fill="#f0f9ff"/><path d="M10,60 Q32,32 54,54 T90,46 L90,88 L10,88 Z" fill="#38bdf8"/><path d="M10,72 Q38,54 64,70 T90,66 L90,88 L10,88 Z" fill="#0369a1"/></svg>',
+        '癸':'<svg viewBox="0 0 100 100" width="80" height="80"><rect width="100" height="100" rx="18" fill="#e0f2fe"/><g stroke="#0284c7" stroke-width="3.2" stroke-linecap="round"><line x1="50" y1="14" x2="50" y2="86"/><line x1="19" y1="32" x2="81" y2="68"/><line x1="19" y1="68" x2="81" y2="32"/></g><circle cx="50" cy="50" r="8" fill="#fff" stroke="#0284c7" stroke-width="2.5"/></svg>'
+    };
+    return m[dmChar]||m['壬'];
+}
+function getReportThemeByYongShen(list){
+    const pm={'ทอง':{bg:'#f8fafc',primary:'#334155',accent:'#64748b',light:'#f1f5f9',border:'#cbd5e1',name:'สีขาว-เงิน-ทองเมทัลลิก (ธาตุทอง)'},'น้ำ':{bg:'#f0f9ff',primary:'#0369a1',accent:'#0284c7',light:'#e0f2fe',border:'#7dd3fc',name:'สีฟ้า-น้ำเงิน-คราม (ธาตุน้ำ)'},'ไม้':{bg:'#f0fdf4',primary:'#047857',accent:'#10b981',light:'#dcfce7',border:'#6ee7b7',name:'สีเขียวหยก-เขียวธรรมชาติ (ธาตุไม้)'},'ไฟ':{bg:'#fff1f2',primary:'#be123c',accent:'#f43f5e',light:'#ffe4e6',border:'#fda4af',name:'สีชมพู-แดง-ส้มมงคล (ธาตุไฟ)'},'ดิน':{bg:'#fffbeb',primary:'#b45309',accent:'#d97706',light:'#fef3c7',border:'#fcd34d',name:'สีเหลืองทอง-ครีม-เอิร์ธโทน (ธาตุดิน)'}};
+    const e1=list[0]||'น้ำ',e2=list[1]||e1;return{e1,e2,p1:pm[e1]||pm['น้ำ'],p2:pm[e2]||pm[e1]||pm['น้ำ']};
+}
+
+// Astronomy & BaZi Engine
+function getJulianDay(y,m,d,hr,min){if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+((hr+min/60)-7)/24+B-1524.5}
+function getSunLongitude(jd){
+    const T=(jd-2451545)/36525,L0=280.46646+36000.76983*T+.0003032*T*T,M=357.52911+35999.05029*T-.0001537*T*T,Mr=toRad(M);
+    const C=(1.914602-.004817*T-.000014*T*T)*Math.sin(Mr)+(.019993-.000101*T)*Math.sin(2*Mr)+.000289*Math.sin(3*Mr);
+    return norm360((L0+C)-.00569-.00478*Math.sin(toRad(125.04-1934.136*T)));
+}
+function findJieTransitionDayInMonth(yAD,gM,deg){for(let d=2;d<=9;d++){const sl=getSunLongitude(getJulianDay(yAD,gM,d,12,0));if(((sl-deg+540)%360-180)>=0)return d}return 5}
+function getSolarMonthDateRangesForYear(yAD){
+    const cfgs=[{g:2,o:0,d:315},{g:3,o:0,d:345},{g:4,o:0,d:15},{g:5,o:0,d:45},{g:6,o:0,d:75},{g:7,o:0,d:105},{g:8,o:0,d:135},{g:9,o:0,d:165},{g:10,o:0,d:195},{g:11,o:0,d:225},{g:12,o:0,d:255},{g:1,o:1,d:285},{g:2,o:1,d:315}];
+    const b=cfgs.map(c=>{const y=yAD+c.o,d=findJieTransitionDayInMonth(y,c.g,c.d),ms=THAI_SHORT_MONTHS[c.g-1];return{s:`${d} ${ms}`,f:`${d} ${ms} ${y} (${y+543})`}});
+    return Array.from({length:12},(_,m)=>({startShort:b[m].s,compactSpan:`${b[m].s}–${b[m+1].s}`,fullSpan:`${b[m].f} – ${b[m+1].f}`}));
+}
+function getJdnForCivilDate(y,m,d){const a=Math.floor((14-m)/12),yy=y+4800-a,mm=m+12*a-3;return d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045}
+
+function calculateStandaloneBazi(rawY,m,d,hr,min,cutoffMode,dayCutoffMode='2301'){
+    const y=rawY>2400?rawY-543:rawY,tot=hr*60+min,isLate=tot>=1381,isZero=tot===0;
+    let dpDate=new Date(y,m-1,d),hbDate=new Date(y,m-1,d),ratType='normal';
+    if(dayCutoffMode==='2301'){
+        if(isLate){dpDate=new Date(y,m-1,d+1);hbDate=new Date(y,m-1,d+1);ratType='early_rat'}
+        else if(tot<=60)ratType='early_rat';
+    }else{
+        if(isLate){hbDate=new Date(y,m-1,d+1);ratType='late_rat'}
+        else if(isZero){dpDate=new Date(y,m-1,d-1);ratType='late_rat'}
+        else if(tot>=1&&tot<=60)ratType='early_rat';
+    }
+    const eY=dpDate.getFullYear(),eM=dpDate.getMonth()+1,eD=dpDate.getDate();
+    const sunLong=getSunLongitude(getJulianDay(y,m,d,hr,min));
+    let bY=eY;
+    if(cutoffMode==='lichun'&&(eM===1||(eM===2&&sunLong<315&&sunLong>200)))bY=eY-1;
+    else if(cutoffMode==='dongzhi'&&eM===12&&sunLong>=270)bY=eY+1;
+    const yearIdx=((bY-1984)%60+60)%60;
+    let smY=eY;if(eM===1||(eM===2&&sunLong<315&&sunLong>200))smY=eY-1;
+    const mNum=Math.floor(norm360(sunLong-315)/30),mBr=(mNum+2)%12,mSt=((((((smY-1984)%10+10)%10)%5)*2+2)%10+mNum)%10;
+    const monthIdx=JIAZI_60.findIndex(p=>p.gan===TIANGAN_KEYS[mSt]&&p.zhi===DIZHI_KEYS[mBr]);
+    const dayIdx=((getJdnForCivilDate(eY,eM,eD)+49)%60+60)%60;
+    const hbIdx=((getJdnForCivilDate(hbDate.getFullYear(),hbDate.getMonth()+1,hbDate.getDate())+49)%60+60)%60;
+    const timeBranch=(isLate||tot<=60)?0:(Math.floor((tot-61)/120)+1);
+    const tSt=(((hbIdx%10)%5)*2+timeBranch)%10;
+    const timeIdx=JIAZI_60.findIndex(p=>p.gan===TIANGAN_KEYS[tSt]&&p.zhi===DIZHI_KEYS[timeBranch]);
+    return{year:y,baziYear:bY,yearIdx,monthIdx,dayIdx,timeIdx,sunLong,ratType,dayCutoffMode,effYear:eY,effMonth:eM,effDay:eD,timeBranch};
+}
+function buildTimeCutoffStatusText(r,dc){
+    const zn=DIZHI_DATA[DIZHI_KEYS[r.timeBranch]].name,db=`${r.effDay}/${r.effMonth}/${r.effYear}`;
+    if(r.ratType==='late_rat')return` • ยามชวดสุดท้ายของวัน (ใช้ดิถีวันที่ ${db} แต่เสายามอิงวันถัดไป)`;
+    if(r.ratType==='early_rat')return dc==='2301'?` • ยามชวด (ตัดวัน 23.01 น. ใช้ดิถีวันที่ ${db})`:` • ยามชวดแรกของวัน (ตัดวัน 00.01 น. ใช้ดิถีวันที่ ${db})`;
+    return` • ยาม${zn}`;
+}
+function calculateDaYunStartDetails(sl,gender,yGan,bStr){
+    const isFwd=(gender==='male'&&TIANGAN_DATA[yGan].polarity==='+')||(gender==='female'&&TIANGAN_DATA[yGan].polarity==='-'),dir=isFwd?1:-1;
+    const degInto=norm360((Number.isFinite(sl)?sl:225)-315)%30,days=(isFwd?(30-degInto):degInto)/.9856;
+    let bY=new Date().getFullYear(),bM=1,bD=1;
+    if(bStr&&bStr.includes('-')){const p=bStr.split('-').map(Number);bY=p[0]>2400?p[0]-543:p[0];bM=p[1];bD=p[2]}
+    const fd=new Date(new Date(bY,bM-1,bD,12,0,0).getTime()+(days/3)*365.2425*86400000);
+    return{dir,isForward:isFwd,startAge:Math.max(1,Math.min(10,fd.getFullYear()-bY)),firstStartYear:fd.getFullYear(),transDayMonthStr:`${fd.getDate()} ${THAI_SHORT_MONTHS[fd.getMonth()]}`};
+}
+function updateThaiDateDisplay(id,y,m,d,hr,min,pfx,ext=''){
+    const dn=THAI_DAYS[new Date(y,m-1,d).getDay()];
+    document.getElementById(id).innerText=`${pfx}: วัน${dn}ที่ ${d} ${THAI_FULL_MONTHS[m-1]} ${y} (${y+543}) เวลา ${String(hr).padStart(2,'0')}:${String(min).padStart(2,'0')} น.${ext}`;
+}
+
+// 4 Pillars Wheel Grid
+function createWheelGrid(prefix,cId,st,cb){
+    const ord=['time','day','month','year'],lbl={time:'ยาม',day:'วัน (ดิถี)',month:'เดือน',year:'ปี'};
+    document.getElementById(cId).innerHTML=ord.map(k=>{
+        const items=JIAZI_60.map((p,i)=>{const g=TIANGAN_DATA[p.gan],z=DIZHI_DATA[p.zhi];return`<div id="${prefix}-item-${k}-${i}" class="snap-item" onclick="scrollWheel('${prefix}','${k}',${i})"><div class="pair-box"><div class="pillar-half-block"><div class="pillar-cn-char ${g.txtCls}">${p.gan}</div><div class="pillar-sub-elem ${g.txtCls}">${g.elem}</div><div class="pillar-sub-tengod" data-role="top-god"></div></div><div class="pillar-divider-line"></div><div class="pillar-half-block"><div class="pillar-cn-char ${z.txtCls}">${p.zhi}</div><div class="pillar-sub-zodiac">${z.name}</div><div class="pillar-sub-elem ${z.txtCls}">${z.elemDisplay}</div><div class="pillar-sub-tengod" data-role="bot-god"></div></div></div></div>`}).join('');
+        return`<div class="glass-card"><div class="pillar-label">${lbl[k]}</div><div class="step-row"><button type="button" onclick="stepWheel('${prefix}','${k}',-1)" class="step-btn">▲</button><button type="button" onclick="stepWheel('${prefix}','${k}',1)" class="step-btn">▼</button></div><div id="${prefix}-wheel-${k}" class="snap-wheel">${items}</div></div>`;
+    }).join('');
+    ord.forEach(k=>{const w=document.getElementById(`${prefix}-wheel-${k}`);let t;w.addEventListener('scroll',()=>{if(isProgrammaticScroll)return;clearTimeout(t);t=setTimeout(()=>{if(w.clientHeight<=0)return;const ni=Math.round(w.scrollTop/w.clientHeight);if(ni>=0&&ni<60&&st[k]!==ni){st[k]=ni;if(prefix==='main')customYongShenOverride=null;cb()}},100)})});
+}
+function updateFourPillarsTenGodBadges(prefix,st){
+    const dm=(JIAZI_60[st.day]||JIAZI_60[0]).gan;
+    ['time','day','month','year'].forEach(k=>{const i=st[k],p=JIAZI_60[i]||JIAZI_60[0],el=document.getElementById(`${prefix}-item-${k}-${i}`);if(el){el.querySelector('[data-role="top-god"]').innerText=k==='day'?'':getTenGodDisplayLabel(dm,p.gan,false);el.querySelector('[data-role="bot-god"]').innerText=getTenGodDisplayLabel(dm,p.zhi,false)}});
+}
+function stepWheel(p,k,d){const st=p==='main'?mainPillars:nowPillars;if(p==='main')customYongShenOverride=null;scrollWheel(p,k,(st[k]+d+60)%60,true)}
+function scrollWheel(p,k,i,sm=true){
+    const st=p==='main'?mainPillars:nowPillars;st[k]=i;
+    const w=document.getElementById(`${p}-wheel-${k}`),ti=document.getElementById(`${p}-item-${k}-${i}`);if(!w||!ti)return;
+    isProgrammaticScroll=true;w.style.scrollBehavior=sm?'smooth':'auto';w.scrollTop=ti.offsetTop;
+    setTimeout(()=>{if(!sm)w.scrollTop=ti.offsetTop;isProgrammaticScroll=false},sm?400:120);
+    if(p==='main')updateMainAnalysis();else updateTimeEnergyAnalysis();
+}
+function setBirthToNow(){
+    const n=new Date();let y=n.getFullYear();if(y>2400)y-=543;
+    document.getElementById('birthDate').value=`${y}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
+    document.getElementById('birthTime').value=`${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`;
+    document.getElementById('manualStructureOverride').value='auto';customYongShenOverride=null;selectedDaYunStep=null;calculateMainBazi();
+}
+function setToCurrentRealTime(){
+    const n=new Date();let y=n.getFullYear();if(y>2400)y-=543;
+    document.getElementById('nowDate').value=`${y}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
+    document.getElementById('nowTime').value=`${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`;
+    calculateTimeEnergy();
+}
+function calculateMainBazi(){
+    const ds=document.getElementById('birthDate').value,ts=document.getElementById('birthTime').value;if(!ds||!ts)return;
+    const[ry,m,d]=ds.split('-').map(Number),[hr,min]=ts.split(':').map(Number),dc=document.getElementById('dayCutoff').value,yc=document.getElementById('yearCutoff').value;
+    const r=calculateStandaloneBazi(ry,m,d,hr,min,yc,dc);mainBirthSunLong=r.sunLong;
+    updateThaiDateDisplay('dateConfirm',r.year,m,d,hr,min,'วันเกิด',buildTimeCutoffStatusText(r,dc));
+    document.getElementById('fourPillarsSubHint').innerText=`เรียงจากขวาไปซ้าย (ยาม ⬅ วัน ⬅ เดือน ⬅ ปี) • เกณฑ์ตัดวัน ${dc==='2301'?'23.01 น.':'00.01 น.'}`;
+    document.getElementById('beYearHint').innerText=`${r.year} (${r.year+543})`;
+    mainPillars={year:r.yearIdx,month:r.monthIdx,day:r.dayIdx,time:r.timeIdx};
+    requestAnimationFrame(()=>['year','month','day','time'].forEach(k=>scrollWheel('main',k,mainPillars[k],false)));
+}
+function calculateTimeEnergy(){
+    const ds=document.getElementById('nowDate').value,ts=document.getElementById('nowTime').value;if(!ds||!ts)return;
+    const[ry,m,d]=ds.split('-').map(Number),[hr,min]=ts.split(':').map(Number),dc=document.getElementById('nowDayCutoff')?.value||'2301';
+    const r=calculateStandaloneBazi(ry,m,d,hr,min,'dongzhi',dc);
+    updateThaiDateDisplay('nowDateConfirm',r.year,m,d,hr,min,'กาลเวลา',buildTimeCutoffStatusText(r,dc));
+    document.getElementById('nowBeYearHint').innerText=`${r.year} (${r.year+543})`;
+    nowPillars={year:r.yearIdx,month:r.monthIdx,day:r.dayIdx,time:r.timeIdx};
+    requestAnimationFrame(()=>['year','month','day','time'].forEach(k=>scrollWheel('now',k,nowPillars[k],false)));
+}
+
+// Zone 2 Compass
+function compassAngleToCoords(deg,r){const a=toRad(deg-90);return{x:200+r*Math.cos(a),y:200+r*Math.sin(a)}}
+function createSectorPath(s,e,ri,ro){if(e<s)e+=360;const p1=compassAngleToCoords(s,ri),p2=compassAngleToCoords(e,ri),p3=compassAngleToCoords(e,ro),p4=compassAngleToCoords(s,ro),la=(e-s)>180?1:0;return`M ${p1.x} ${p1.y} L ${p4.x} ${p4.y} A ${ro} ${ro} 0 ${la} 1 ${p3.x} ${p3.y} L ${p2.x} ${p2.y} A ${ri} ${ri} 0 ${la} 0 ${p1.x} ${p1.y} Z`}
+function buildCompassSVGStructure(){
+    const tl=document.getElementById('nowDegreeTicks'),gl=document.getElementById('nowGridLinesLayer'),ll=document.getElementById('nowLabelsLayer');
+    tl.innerHTML='';gl.innerHTML='';ll.innerHTML='';
+    for(let deg=0;deg<360;deg+=2){
+        const m10=deg%10===0,p1=compassAngleToCoords(deg,172),p2=compassAngleToCoords(deg,m10?162:167);
+        tl.innerHTML+=`<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#334155" stroke-width="${m10?1.2:.6}"/>`;
+        if(m10){const tp=compassAngleToCoords(deg,182),m90=deg%90===0;ll.innerHTML+=`<text x="${tp.x}" y="${tp.y}" font-size="${m90?11:8}" font-weight="${m90?'bold':'normal'}" fill="#1e293b" text-anchor="middle" dominant-baseline="central" transform="rotate(${deg},${tp.x},${tp.y})">${deg}</text>`}
+    }
+    for(let z in ZODIAC_DEGREES){
+        const o=ZODIAC_DEGREES[z];let s=o.start,e=o.end;if(e<s)e+=360;const mid=norm360((s+e)/2),po=compassAngleToCoords(o.start,150),pi=compassAngleToCoords(o.start,22);
+        gl.innerHTML+=`<line x1="${po.x}" y1="${po.y}" x2="${pi.x}" y2="${pi.y}" stroke="#2563eb" stroke-width="1.3"/>`;
+        const tp=compassAngleToCoords(mid,134);ll.innerHTML+=`<text x="${tp.x}" y="${tp.y}" font-size="13" font-weight="bold" fill="${o.color}" text-anchor="middle" dominant-baseline="central" transform="rotate(${mid},${tp.x},${tp.y})">${o.name}</text>`;
+        if(o.dir){const dp=compassAngleToCoords(mid,156);ll.innerHTML+=`<text x="${dp.x}" y="${dp.y}" font-size="12" font-weight="bold" fill="${o.dirColor}" text-anchor="middle" dominant-baseline="central" transform="rotate(${mid},${dp.x},${dp.y})">${o.dir}</text>`}
+    }
+}
+function getBadDirectionsForBranch(z){return({'子':{sanSha:['巳','午','未'],suiPo:'午'},'丑':{sanSha:['寅','卯','辰'],suiPo:'未'},'寅':{sanSha:['亥','子','丑'],suiPo:'申'},'卯':{sanSha:['申','酉','戌'],suiPo:'酉'},'辰':{sanSha:['巳','午','未'],suiPo:'戌'},'巳':{sanSha:['寅','卯','辰'],suiPo:'亥'},'午':{sanSha:['亥','子','丑'],suiPo:'子'},'未':{sanSha:['申','酉','戌'],suiPo:'丑'},'申':{sanSha:['巳','午','未'],suiPo:'寅'},'酉':{sanSha:['寅','卯','辰'],suiPo:'卯'},'戌':{sanSha:['亥','子','丑'],suiPo:'辰'},'亥':{sanSha:['申','酉','戌'],suiPo:'巳'}})[z]||{sanSha:[],suiPo:''}}
+function updateTimeEnergyAnalysis(){
+    const yP=JIAZI_60[nowPillars.year]||JIAZI_60[0],mP=JIAZI_60[nowPillars.month]||JIAZI_60[0],dP=JIAZI_60[nowPillars.day]||JIAZI_60[0],tP=JIAZI_60[nowPillars.time]||JIAZI_60[0];
+    updateFourPillarsTenGodBadges('now',nowPillars);
+    const nb=document.getElementById('nowDmBadge');nb.className='badge-dm '+TIANGAN_DATA[dP.gan].cls;nb.innerText=`ดิถี: ${dP.gan} (${TIANGAN_DATA[dP.gan].name})`;
+    const yb=getBadDirectionsForBranch(yP.zhi),mb=getBadDirectionsForBranch(mP.zhi),db=getBadDirectionsForBranch(dP.zhi),tb=getBadDirectionsForBranch(tP.zhi);
+    const badSet=new Set([...yb.sanSha,yb.suiPo,...mb.sanSha,mb.suiPo,...db.sanSha,db.suiPo,...tb.sanSha,tb.suiPo]);
+    const hl=document.getElementById('nowHighlightLayer');hl.innerHTML='';
+    badSet.forEach(z=>{const o=ZODIAC_DEGREES[z];if(o)hl.innerHTML+=`<path d="${createSectorPath(o.start,o.end,22,150)}" fill="rgba(244,63,94,.32)" stroke="rgba(225,29,72,.5)" stroke-width=".8"/>`});
+    const fmt=a=>a.map(x=>DIZHI_DATA[x]?.name||x).join(', ');
+    document.getElementById('badDirSummaryBox').innerHTML=`<b>• สรุปทิศร้ายกาลเวลา (แถบสีแดงบนเข็มทิศ):</b><br>• <b>เสาปี (${DIZHI_DATA[yP.zhi].name}):</b> ซาสัวะ [${fmt(yb.sanSha)}] • แตกหัก [${DIZHI_DATA[yb.suiPo].name}]<br>• <b>เสาเดือน (${DIZHI_DATA[mP.zhi].name}):</b> ซาสัวะ [${fmt(mb.sanSha)}] • แตกหัก [${DIZHI_DATA[mb.suiPo].name}]<br>• <b>เสาวัน (${DIZHI_DATA[dP.zhi].name}):</b> ซาสัวะ [${fmt(db.sanSha)}] • แตกหัก [${DIZHI_DATA[db.suiPo].name}]<br>• <b>เสายาม (${DIZHI_DATA[tP.zhi].name}):</b> ซาสัวะ [${fmt(tb.sanSha)}] • แตกหัก [${DIZHI_DATA[tb.suiPo].name}]`;
+}
+
+// Zone 1 Analysis, Charts & Predictions
+function getTenGodRelation(dmR,tR){const dm=baseElem(dmR),t=baseElem(tR);if(dm===t)return'ด้านเพื่อน มิตรภาพ และสังคม';if(PRODUCES_MAP[dm]===t)return'ด้านความคิดสร้างสรรค์ ผลงาน และบริวาร';if(CONTROLS_MAP[dm]===t)return'ด้านโชคลาภ การเงิน และธุรกิจ';if(CONTROLS_MAP[t]===dm)return'ด้านหน้าที่การงาน ตำแหน่ง และความรับผิดชอบ';if(PRODUCES_MAP[t]===dm)return'ด้านผู้ใหญ่อุปถัมภ์ ความรู้ และความมั่นคง';return'พลังงานกลาง'}
+function checkBranchInteraction(z,nzs){const cb={'子':'丑','丑':'子','寅':'亥','亥':'寅','卯':'戌','戌':'卯','辰':'酉','酉':'辰','巳':'申','申':'巳','午':'未','未':'午'},nm=['เสาปีเกิด','เสาเดือนเกิด','เสาวันเกิด (คู่ครอง)','เสายามเกิด (บุตร/บริวาร)'],out=[];nzs.forEach((n,i)=>{if(CLASH_MAP[z]===n)out.push(`ปะทะ(ชง)กับ${nm[i]} (${DIZHI_DATA[n].name})`);else if(cb[z]===n)out.push(`สมพงศ์(ฮะ)กับ${nm[i]} (${DIZHI_DATA[n].name})`)});return out}
+function detectBranchHarmonyTransform(z,nzs){const s=new Set(nzs);for(const g of SANHUI_GROUPS)if(g.branches.includes(z)&&g.branches.filter(b=>b!==z&&s.has(b)).length>=2)return{transformed:true,elem:g.elem,desc:g.name};for(const g of SANHE_GROUPS)if(g.branches.includes(z)&&g.branches.filter(b=>b!==z&&s.has(b)).length>=2)return{transformed:true,elem:g.elem,desc:g.name};const lh=LIUHE_TRANSFORM_MAP[z];if(lh&&s.has(lh.partner))return{transformed:true,elem:lh.elem,desc:lh.label};return{transformed:false,elem:null,desc:''}}
+function calculatePillarBarMetrics(gCh,zCh,yl,ngs,nzs){
+    const gi=TIANGAN_DATA[gCh],zi=DIZHI_DATA[zCh],gp=baseElem(gi.elem),zp=baseElem(zi.elem),cy=yl.map(baseElem);
+    const sc=ngs.some(ng=>{const ni=TIANGAN_DATA[ng],np=baseElem(ni.elem);return ni.polarity===gi.polarity&&(CONTROLS_MAP[gp]===np||CONTROLS_MAP[np]===gp)});
+    let tg=cy.includes(gp)?(sc?2.5:5):0,tr=(!cy.includes(gp)&&sc)?2.5:0,cc=0;nzs.forEach(n=>{if(CLASH_MAP[zCh]===n)cc++});
+    const h=detectBranchHarmonyTransform(zCh,nzs),zf=cy.includes(zp),hf=h.transformed&&cy.includes(h.elem);
+    let bg=0,br=0;if(!cc){if(zf||hf)bg=5;else if(h.transformed&&!hf)br=2.5}else{if(hf)bg=2.5;else if(zf){bg=2.5;br=2.5}else br=5}
+    return{greenLevel:Math.min(10,tg+bg),redLevel:Math.min(10,tr+br),stemClashed:sc,clashCount:cc,harmonyNote:h.desc};
+}
+function buildSingleLuckColumnHtml(pair,dm,tL,sL,dH,m,act,js){
+    const g=TIANGAN_DATA[pair.gan],z=DIZHI_DATA[pair.zhi];
+    return`<div class="luck-col ${act?'active-col':''}" onclick="${js}"><div class="luck-top-label">${tL}</div><div class="luck-sub-label" style="${!dH?'margin-bottom:4px':''}">${sL}</div>${dH?`<div class="luck-date-hint">${dH}</div>`:''}<div class="bazi-bar-chart"><div class="chart-grid-quarter-top"></div><div class="chart-zero-line"></div><div class="chart-grid-quarter-bottom"></div><div class="chart-half-up"><div class="bar-green-pastel" style="height:${m.greenLevel*10}%;display:${m.greenLevel>0?'block':'none'}"></div></div><div class="chart-half-down"><div class="bar-red-pastel" style="height:${m.redLevel*10}%;display:${m.redLevel>0?'block':'none'}"></div></div></div><div class="luck-char-stack"><span class="luck-tengod">${getTenGodDisplayLabel(dm,pair.gan,false)}</span><span class="luck-char ${g.txtCls}">${pair.gan}</span><span class="luck-char ${z.txtCls}">${pair.zhi}</span><span class="luck-tengod">${getTenGodDisplayLabel(dm,pair.zhi,false)}</span></div><div class="luck-thai-name">${z.name}</div></div>`;
+}
+function selectDaYunColumn(s,sy){selectedDaYunStep=s;liunianStartYear=sy;updateMainAnalysis()}
+function selectLiuNianColumn(y){const s=document.getElementById('targetYear');if(!Array.from(s.options).find(o=>parseInt(o.value)===y)){const p=JIAZI_60[((y-1984)%60+60)%60];s.add(new Option(`${y} (${y+543}) - ${TIANGAN_DATA[p.gan].name}-${DIZHI_DATA[p.zhi].name} ${p.gan}${p.zhi}`,y))}s.value=y;updateMainAnalysis()}
+function shiftLiunianPage(d){liunianStartYear+=d;updateMainAnalysis()}
+function resetLiunianPage(){liunianStartYear=(parseInt(document.getElementById('targetYear').value)||new Date().getFullYear())-2;updateMainAnalysis()}
+function setMonthHalf(h){selectedMonthHalf=h;document.getElementById('btnHalfYear1').className=h===0?'mini-toggle-btn active':'mini-toggle-btn';document.getElementById('btnHalfYear2').className=h===1?'mini-toggle-btn active':'mini-toggle-btn';updateMainAnalysis()}
+function selectLiuYueColumn(m){selectedMonthIndex=m;updateMainAnalysis()}
+
+function evaluateBaziStructure(dmR,ec,all){
+    const dm=baseElem(dmR),ov=document.getElementById('manualStructureOverride')?.value||'auto';
+    const rE=PRODUCED_BY_MAP[dm],oE=PRODUCES_MAP[dm],wE=CONTROLS_MAP[dm],pE=CONTROLLED_BY_MAP[dm];
+    const tot=Object.values(ec).reduce((a,b)=>a+b,0),fr=tot>0?(ec[dm]+ec[rE])/tot:.5;
+    const srt=Object.entries(ec).sort((a,b)=>b[1]-a[1]),t1=srt[0][0],t2=srt[1][0];
+    let r=null;
+    if(ov==='normal_strong')r={type:'normal_strong',badgeText:'ดวงดิถีแข็งแรง (ปรับเลือกเอง)',badgeClass:'badge-top elem-wood',desc:'[กำหนดเอง] ดวงดิถีแข็งแรง ชอบธาตุถ่ายเท, โชคลาภ และการงาน',yongShen:[oE,wE,pE]};
+    else if(ov==='normal_weak')r={type:'normal_weak',badgeText:'ดวงดิถีอ่อนแอ (ปรับเลือกเอง)',badgeClass:'badge-top elem-fire',desc:'[กำหนดเอง] ดวงดิถีอ่อนแอ ต้องการธาตุส่งเสริมและธาตุตัวเอง',yongShen:[rE,dm]};
+    else if(ov==='normal_balanced')r={type:'normal_balanced',badgeText:'ดวงสมดุลปานกลาง (ปรับเลือกเอง)',badgeClass:'badge-top elem-earth',desc:'[กำหนดเอง] ดวงสมดุลปานกลาง เน้นธาตุที่ช่วยให้กระแสไหลเวียนราบรื่น',yongShen:[rE,oE]};
+    else if(ov==='dominant_new')r={type:'dominant_new',badgeText:`ดวงกระแสธาตุ${dm}แข็งแรง (ปรับเลือกเอง)`,badgeClass:'badge-top elem-special',desc:`[กำหนดเอง] ดวงกระแสธาตุ${dm}แข็งแรง ส่งเสริมตามกระแสธาตุตัวเองและระบายออกทางธาตุลูก`,yongShen:[dm,rE,oE]};
+    else if(ov==='two_elements'){const c=PRODUCES_MAP[t1]===t2?t2:t1;r={type:'two_elements',badgeText:`ดวง 2 ธาตุเกื้อหนุน ${t1}-${t2} (ปรับเลือกเอง)`,badgeClass:'badge-top elem-special',desc:`[กำหนดเอง] ดวง 2 ธาตุเกื้อหนุน (${t1}และ${t2})`,yongShen:[t1,t2,PRODUCES_MAP[c]||oE]}}
+    else if(ov==='follow_wealth_power')r={type:'follow',badgeText:'ดวงสละดิถี ตามโชคลาภ/อำนาจ (ปรับเลือกเอง)',badgeClass:'badge-top elem-special',desc:'[กำหนดเอง] ดวงสละดิถีตามโชคลาภและอำนาจ',yongShen:[wE,pE,oE]};
+    else if(ov==='follow_output')r={type:'follow',badgeText:'ดวงสละดิถี ตามปัญญา/ผลงาน (ปรับเลือกเอง)',badgeClass:'badge-top elem-special',desc:'[กำหนดเอง] ดวงสละดิถีตามปัญญาและผลงาน',yongShen:[oE,wE]};
+    if(!r){
+        let cnt=0;all.forEach(ch=>{const inf=TIANGAN_DATA[ch]||DIZHI_DATA[ch];if(inf&&(baseElem(inf.elem)===dm||baseElem(inf.elem)===rE))cnt++});
+        const oth=(tot-1)>0?(ec[dm]-1+ec[rE])/(tot-1):0,two=tot>0?(srt[0][1]+srt[1][1])/tot:0,mg=(PRODUCES_MAP[t1]===t2)||(PRODUCES_MAP[t2]===t1);
+        if(cnt>=7)r={type:'dominant_new',badgeText:`ดวงกระแสธาตุ${dm}แข็งแรง`,badgeClass:'badge-top elem-special',desc:`พื้นดวงมีธาตุตัวเอง (${dm}) และธาตุส่งเสริม (${rE}) รวมกันถึง <b>${cnt} ตำแหน่ง</b> เข้าเกณฑ์ <b>ดวงกระแสธาตุ${dm}แข็งแรง</b>`,yongShen:[dm,rE,oE]};
+        else if(two>=.82&&srt[0][1]>=3&&srt[1][1]>=3&&mg){const c=PRODUCES_MAP[t1]===t2?t2:t1;r={type:'two_elements',badgeText:`ดวง 2 ธาตุเกื้อหนุน (${t1}-${t2})`,badgeClass:'badge-top elem-special',desc:`พื้นดวงก่อรูปจาก 2 ธาตุหลัก <b>ธาตุ${t1}และธาตุ${t2}</b> เกื้อหนุนกัน`,yongShen:[t1,t2,PRODUCES_MAP[c]||oE]}}
+        else if(oth<=.16){const ops=[{k:'สละตามโชคลาภการเงิน',s:ec[wE],y:[wE,oE]},{k:'สละตามอำนาจหน้าที่การงาน',s:ec[pE],y:[pE,wE]},{k:'สละตามปัญญาและผลงาน',s:ec[oE],y:[oE,wE]}].sort((a,b)=>b.s-a.s);const bf=ops[0];r={type:'follow',badgeText:`ดวงสละดิถี • ${bf.s<4?'สละตามกระแสรวม':bf.k}`,badgeClass:'badge-top elem-special',desc:`ดิถีธาตุ${dm}ขาดกำลังสนับสนุน เข้าเกณฑ์ <b>ดวงสละดิถี (${bf.s<4?'สละตามกระแสรวม':bf.k})</b>`,yongShen:bf.s<4?[wE,oE,pE]:bf.y}}
+        else if(fr>=.52)r={type:'normal_strong',badgeText:'ดวงดิถีแข็งแรง (ดิถีมีกำลัง)',badgeClass:'badge-top elem-wood',desc:`ดิถีธาตุ${dm}มีกำลังมาก ชอบธาตุ <b>ถ่ายเทระบายพลัง, โชคลาภการเงิน และหน้าที่การงาน</b>`,yongShen:[oE,wE,pE]};
+        else if(fr<=.42)r={type:'normal_weak',badgeText:'ดวงดิถีอ่อนแอ (ดิถีอ่อน)',badgeClass:'badge-top elem-fire',desc:`ดิถีธาตุ${dm}มีกำลังน้อย ต้องการธาตุ <b>ส่งเสริมอุปถัมภ์ และธาตุเดียวกับตัวดิถี</b>`,yongShen:[rE,dm]};
+        else r={type:'normal_balanced',badgeText:'ดวงสมดุลปานกลาง',badgeClass:'badge-top elem-earth',desc:`ดิถีธาตุ${dm}มีสัดส่วนพลังงานสมดุล ปรับตัวตามวัยจรและปีจรได้ดี`,yongShen:[rE,oE]};
+    }
+    if(customYongShenOverride&&customYongShenOverride.length)r.yongShen=[...customYongShenOverride];
+    return r;
+}
+function buildDetailedPrediction(type,gCh,zCh,dm,st,ngs,nzs,rng){
+    const gi=TIANGAN_DATA[gCh],zi=DIZHI_DATA[zCh],di=TIANGAN_DATA[dm],pt=`${gCh}${zCh} (${zi.name})`,ys=st.yongShen;
+    const gg=getTenGodRelation(di.elem,gi.elem),zg=getTenGodRelation(di.elem,zi.elem),m=calculatePillarBarMetrics(gCh,zCh,ys,ngs,nzs);
+    let t=type==='dayun'?`ในรอบวัยจร ${pt}${rng?' [ช่วงเวลา: '+rng+']':''} กิ่งฟ้าเป็นธาตุ${gi.elem} (${gg}) และกิ่งดินนักษัตร${zi.name}เป็นธาตุ${zi.elem} (${zg}) `:(type==='liunian'?`สำหรับปีจร ${pt} พลังงานประจำปีนำพากระแสธาตุ${gi.elem} (${gg}) และธาตุ${zi.elem} (${zg}) เข้ามาทำปฏิกิริยากับพื้นดวง `:`สำหรับเดือนจร ${pt}${rng?' [ช่วงวันที่: '+rng+']':''} กิ่งฟ้าเป็นธาตุ${gi.elem} (${gg}) และกิ่งดินนักษัตร${zi.name}เป็นธาตุ${zi.elem} (${zg}) `);
+    if(m.greenLevel>0&&m.redLevel===0)t+='พลังงานส่งผลบวกและเกื้อหนุนดวงชะตาอย่างราบรื่น การงานและการเงินคล่องตัว เหมาะแก่การขยับขยายและสร้างผลงาน ';
+    else if(m.greenLevel>0&&m.redLevel>0)t+='มีทั้งโอกาสที่ดีเข้ามาเกื้อหนุนควบคู่กับเรื่องที่ต้องระวังปรับตัว ควรวางแผนอย่างรอบคอบในจุดที่เกิดการปะทะ ';
+    else if(m.redLevel>0)t+='มีแรงปะทะหรือกระแสที่ไม่เกื้อหนุน ควรตั้งรับด้วยความสุขุมรอบคอบ หลีกเลี่ยงการลงทุนเสี่ยงสูง และบริหารการเงินอย่างรัดกุม ';
+    else t+=`พลังงานโดยรวมเป็นกลาง สามารถดำเนินงานตามแผนโดยเน้นเสริมธาตุ${ys.join('และ')}เพื่อเพิ่มความคล่องตัว `;
+    if(m.stemClashed)t+='ด้านราศีบนมีการปะทะกับพื้นดวงเดิม ควรระวังเรื่องอารมณ์และการตัดสินใจที่เร่งด่วน ';
+    const inter=checkBranchInteraction(zCh,nzs);
+    if(m.harmonyNote)t+=`นักษัตร${zi.name}เกิดการ${m.harmonyNote}กับพื้นดวงเดิม`+(m.clashCount>0?' และมีการปะทะ(ชง)ร่วมด้วย จึงมีทั้งการเปลี่ยนแปลงและการรวมพลังเกิดขึ้นพร้อมกัน':'');
+    else if(inter.length)t+=`นักษัตร${zi.name}ยัง${inter.join(' และ ')} ควรเตรียมรับมือด้วยความมีสติ`;
+    else t+='โครงสร้างนักษัตรไม่เกิดการปะทะ(ชง)กับพื้นดวงเดิม ทำให้ขับเคลื่อนเป้าหมายได้ตามแผน';
+    return t;
+}
+
+function updateMainAnalysis(){
+    try{
+        const yP=JIAZI_60[mainPillars.year]||JIAZI_60[0],mP=JIAZI_60[mainPillars.month]||JIAZI_60[0],dP=JIAZI_60[mainPillars.day]||JIAZI_60[0],tP=JIAZI_60[mainPillars.time]||JIAZI_60[0];
+        updateFourPillarsTenGodBadges('main',mainPillars);
+        const gender=document.getElementById('gender').value,gTxt=gender==='male'?'ชาย':'หญิง',dm=dP.gan;
+        const db=document.getElementById('dmBadge');db.className='badge-dm '+TIANGAN_DATA[dm].cls;db.innerText=`ดิถี: ${dm} (${TIANGAN_DATA[dm].name} ${TIANGAN_DATA[dm].elem})`;
+        const ec={'ไม้':0,'ไฟ':0,'ดิน':0,'ทอง':0,'น้ำ':0},all=[yP.gan,yP.zhi,mP.gan,mP.zhi,dP.gan,dP.zhi,tP.gan,tP.zhi];
+        all.forEach((ch,i)=>{const inf=TIANGAN_DATA[ch]||DIZHI_DATA[ch];if(inf)ec[baseElem(inf.elem)]+=(i===3?2.5:(i%2===1?1.5:1))});
+        const st=evaluateBaziStructure(TIANGAN_DATA[dm].elem,ec,all);syncCustomYongShenChips(st.yongShen);
+        const sb=document.getElementById('strengthBadge');sb.className=st.badgeClass;sb.innerText=st.badgeText;
+        const yCols=st.yongShen.map(e=>`ธาตุ${e} (${ELEMENT_COLOR_GUIDE[e]})`).join(' และ ');
+        let eh=`<div style="margin-bottom:6px"><b>คะแนนพลังงาน 5 ธาตุ (เพศ${gTxt}):</b><br>`;
+        for(let e in ec)eh+=`<span class="tag-pill">${e}: ${ec[e].toFixed(1)}</span>`;
+        eh+=`</div><div class="structure-box"><b>• การวินิจฉัยโครงสร้างดวง:</b> ${st.desc}</div><div id="yongShenDisplayBox" data-yongshen="${st.yongShen.join(' , ')}" data-yongcolors="${yCols}"><b>• ธาตุที่ใช้ส่งเสริมดวงชะตา:</b> เน้นเสริม <b style="color:#db2777">ธาตุ${st.yongShen.join(' , ธาตุ')}</b><br><span style="font-size:12px;color:#64748b">(โทนสีมงคล: ${yCols})</span></div>`;
+        document.getElementById('strengthContent').innerHTML=eh;
+
+        const ngs=[yP.gan,mP.gan,dP.gan,tP.gan],nzs=[yP.zhi,mP.zhi,dP.zhi,tP.zhi];
+        const bVal=document.getElementById('birthDate').value,bY=bVal?parseInt(bVal.split('-')[0]):new Date().getFullYear(),tY=parseInt(document.getElementById('targetYear').value)||new Date().getFullYear();
+        const dyC=calculateDaYunStartDetails(mainBirthSunLong,gender,yP.gan,bVal);
+        document.getElementById('dayunDirectionInfo').innerText=`เสาปี ${yP.gan}${yP.zhi} (${TIANGAN_DATA[yP.gan].elem}) เพศ${gTxt} • เดินวัยจร${dyC.isForward?'หน้า':'ถอยหลัง'} • เปลี่ยนวัยจรทุกวันที่ ${dyC.transDayMonthStr}`;
+        document.getElementById('dayun12Header').innerText=`• เสาวัยจร 12 เสา (เปลี่ยนทุกวันที่ ${dyC.transDayMonthStr})`;
+        if(selectedDaYunStep===null){selectedDaYunStep=Math.min(11,Math.max(0,Math.floor((Math.max(1,tY-bY)-dyC.startAge)/10)));liunianStartYear=tY-2}
+
+        let dyH='',actDy=JIAZI_60[0],actDyPer='',actDyRng='';
+        for(let s=0;s<12;s++){
+            const p=JIAZI_60[(mP.index+dyC.dir*(s+1)+600)%60],sA=dyC.startAge+s*10,eA=sA+9,sY=dyC.firstStartYear+s*10,eY=sY+10,m=calculatePillarBarMetrics(p.gan,p.zhi,st.yongShen,ngs,nzs),sel=s===selectedDaYunStep;
+            if(sel){actDy=p;actDyRng=`${dyC.transDayMonthStr} ${sY} (${sY+543}) – ${dyC.transDayMonthStr} ${eY} (${eY+543})`;actDyPer=`อายุ ${sA}-${eA} ปี • ${actDyRng}`}
+            dyH+=buildSingleLuckColumnHtml(p,dm,`วัย ${sA}-${eA}`,`${sY}-${eY}`,`เริ่ม ${dyC.transDayMonthStr}`,m,sel,`selectDaYunColumn(${s},${sY})`);
+        }
+        document.getElementById('dayun12Grid').innerHTML=dyH;
+
+        let lnH='';document.getElementById('liunian6Header').innerText=`• เสาปีจร 6 เสา • ${liunianStartYear}–${liunianStartYear+5} (${liunianStartYear+543}–${liunianStartYear+548})`;
+        for(let i=0;i<6;i++){const y=liunianStartYear+i,p=JIAZI_60[((y-1984)%60+600)%60];lnH+=buildSingleLuckColumnHtml(p,dm,String(y),`(${y+543})`,'',calculatePillarBarMetrics(p.gan,p.zhi,st.yongShen,ngs,nzs),y===tY,`selectLiuNianColumn(${y})`)}
+        document.getElementById('liunian6Grid').innerHTML=lnH;
+
+        const tYS=((tY-1984)%10+10)%10,fMS=((tYS%5)*2+2)%10,sM=selectedMonthHalf===0?0:6,mRngs=getSolarMonthDateRangesForYear(tY);
+        document.getElementById('liuyue6Header').innerText=`• เสาเดือนจร 6 เสา ปี ${tY} (${tY+543}) • ${selectedMonthHalf===0?'ครึ่งปีแรก':'ครึ่งปีหลัง'}`;
+        let lyH='',actM=JIAZI_60[0],actMR=mRngs[0];
+        for(let m=0;m<12;m++){
+            const p=JIAZI_60[JIAZI_60.findIndex(x=>x.gan===TIANGAN_KEYS[(fMS+m)%10]&&x.zhi===DIZHI_KEYS[(m+2)%12])];
+            if(m===selectedMonthIndex){actM=p;actMR=mRngs[m]}
+            if(m>=sM&&m<sM+6)lyH+=buildSingleLuckColumnHtml(p,dm,`เดือน ${m+1}`,mRngs[m].compactSpan,`เริ่ม ${mRngs[m].startShort}`,calculatePillarBarMetrics(p.gan,p.zhi,st.yongShen,ngs,nzs),m===selectedMonthIndex,`selectLiuYueColumn(${m})`);
+        }
+        document.getElementById('liuyue6Grid').innerHTML=lyH;
+
+        document.getElementById('dayunTitle').innerText=`• วัยจรที่เลือก: ${actDy.gan}${actDy.zhi} (${DIZHI_DATA[actDy.zhi].name})`;
+        document.getElementById('dayunBadge').innerText=actDyPer;
+        document.getElementById('dayunSummary').innerText=buildDetailedPrediction('dayun',actDy.gan,actDy.zhi,dm,st,ngs,nzs,actDyRng);
+        const tp=JIAZI_60[((tY-1984)%60+60)%60];
+        document.getElementById('liunianTitle').innerText=`• ปีจร ${tY} (${tY+543})`;
+        document.getElementById('liunianBadge').innerText=`ปี ${tp.gan}${tp.zhi} (${DIZHI_DATA[tp.zhi].name})`;
+        document.getElementById('liunianSummary').innerText=buildDetailedPrediction('liunian',tp.gan,tp.zhi,dm,st,ngs,nzs,'');
+        document.getElementById('liuyueTitle').innerText=`• เดือนจรที่ ${selectedMonthIndex+1}: ${actM.gan}${actM.zhi} (${DIZHI_DATA[actM.zhi].name})`;
+        document.getElementById('liuyueBadge').innerText=actMR.fullSpan;
+        document.getElementById('liuyueSummary').innerText=buildDetailedPrediction('liuyue',actM.gan,actM.zhi,dm,st,ngs,nzs,actMR.fullSpan);
+    }catch(e){console.error(e)}
+}
+
+function copyTextSummary(){
+    const yP=JIAZI_60[mainPillars.year],mP=JIAZI_60[mainPillars.month],dP=JIAZI_60[mainPillars.day],tP=JIAZI_60[mainPillars.time];
+    const pn=document.getElementById('personName').value.trim()||'ไม่ระบุชื่อ',pm=(document.getElementById('personMemo')?.value||'').trim(),yb=document.getElementById('yongShenDisplayBox');
+    const txt=`• ผูกดวงจีน กับ อ.ป๊อบ - บทวิเคราะห์ชะตาชีวิต •\n- ชื่อเจ้าของดวง: ${pn}\n${pm?'- โน้ตจำเตือน: '+pm+'\n':''}- ${cleanText(document.getElementById('dateConfirm').innerText)}\n- เพศ: ${document.getElementById('gender').value==='male'?'ชาย':'หญิง'}\n- ดิถี: ${dP.gan} (${TIANGAN_DATA[dP.gan].name} - ธาตุ${TIANGAN_DATA[dP.gan].elem})\n\n- 4 เสาหลัก (ยาม ⬅ วัน ⬅ เดือน ⬅ ปี):\n- ยาม: ${tP.gan}${tP.zhi} (${DIZHI_DATA[tP.zhi].name})\n- วัน: ${dP.gan}${dP.zhi} (${DIZHI_DATA[dP.zhi].name})\n- เดือน: ${mP.gan}${mP.zhi} (${DIZHI_DATA[mP.zhi].name})\n- ปี: ${yP.gan}${yP.zhi} (${DIZHI_DATA[yP.zhi].name})\n\n- โครงสร้างดวงชะตา: ${cleanText(document.getElementById('strengthBadge').innerText)}\n- ธาตุเสริมดวง: ธาตุ${yb?.getAttribute('data-yongshen')||''}\n- โทนสีมงคล: ${yb?.getAttribute('data-yongcolors')||''}\n\n${cleanText(document.getElementById('dayunTitle').innerText)} [${cleanText(document.getElementById('dayunBadge').innerText)}]\n${cleanText(document.getElementById('dayunSummary').innerText)}\n\n${cleanText(document.getElementById('liunianTitle').innerText)}\n${cleanText(document.getElementById('liunianSummary').innerText)}\n\n${cleanText(document.getElementById('liuyueTitle').innerText)} [${cleanText(document.getElementById('liuyueBadge').innerText)}]\n${cleanText(document.getElementById('liuyueSummary').innerText)}`;
+    if(navigator.clipboard?.writeText)navigator.clipboard.writeText(txt);else{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta)}
+    const a=document.getElementById('copyAlert');a.style.display='block';setTimeout(()=>a.style.display='none',3000);
+}
+
+// A4 Report
+function buildA4MiniColHtml(pair,dm,tL,sL,dH,m,cur){
+    const g=TIANGAN_DATA[pair.gan],z=DIZHI_DATA[pair.zhi];
+    return`<div class="a4-mini-col ${cur?'current-mark':''}"><div class="a4-mini-top">${tL}</div>${sL?`<div class="a4-mini-sub">${sL}</div>`:''}${dH?`<div class="a4-mini-date">${dH}</div>`:''}<div class="a4-mini-bar-box"><div class="a4-mini-zero"></div><div class="a4-mini-up"><div class="bar-green-pastel" style="height:${m.greenLevel*10}%;display:${m.greenLevel>0?'block':'none'};max-width:16px"></div></div><div class="a4-mini-down"><div class="bar-red-pastel" style="height:${m.redLevel*10}%;display:${m.redLevel>0?'block':'none'};max-width:16px"></div></div></div><div class="a4-mini-brush-stack"><span class="a4-mini-tengod">${getTenGodDisplayLabel(dm,pair.gan,false)}</span><span class="a4-mini-brush-char ${g.txtCls}">${pair.gan}</span><span class="a4-mini-brush-char ${z.txtCls}">${pair.zhi}</span><span class="a4-mini-tengod">${getTenGodDisplayLabel(dm,pair.zhi,false)}</span></div><div class="a4-mini-thai">${z.name}</div></div>`;
+}
+function generateSixCategoryPredictions(dm,dmP,st,ec,dyP,dyM,lnP,lnM,nzs){
+    const di=TIANGAN_DATA[dm],y=st.yongShen,cy=y.map(baseElem),wE=CONTROLS_MAP[dmP];
+    const dyG=baseElem(TIANGAN_DATA[dyP.gan].elem),dyZ=baseElem(DIZHI_DATA[dyP.zhi].elem),lnG=baseElem(TIANGAN_DATA[lnP.gan].elem),lnZ=baseElem(DIZHI_DATA[lnP.zhi].elem);
+    const dyOk=dyM.greenLevel>dyM.redLevel,lnOk=lnM.greenLevel>lnM.redLevel;
+    const overviewText=`เจ้าชะตาดิถี <b>${dm} (ธาตุ${di.elem})</b> เปรียบเสมือน${di.desc} พื้นดวงอยู่ในเกณฑ์ <b>${st.badgeText}</b> ธาตุเสริมดวงโดยตรงคือ <b>ธาตุ${y.join(' และธาตุ')}</b> การใช้โทนสีและสภาพแวดล้อมตามธาตุเสริมดวงจะช่วยหนุนนำโอกาสที่ดี`;
+    const wf=cy.includes(wE),hw=(dyG===wE||dyZ===wE||lnG===wE||lnZ===wE);
+    const fBase=wf?(hw?`มีธาตุโชคลาภ (ธาตุ${wE}) เป็นธาตุส่งเสริมดวงและเข้ามาเกื้อหนุนในวัยจร/ปีจร มีช่องทางสร้างรายได้ที่โดดเด่น `:`มีธาตุโชคลาภ (ธาตุ${wE}) เป็นธาตุส่งเสริมดวง พื้นฐานการหาเงินมีทิศทางที่ดี `):(hw?`ธาตุโชคลาภ (ธาตุ${wE}) ไม่ส่งเสริมดวงและเข้ามาปะทะในจังหวะนี้ ต้องระมัดระวังการใช้จ่ายเป็นพิเศษ `:`ธาตุโชคลาภ (ธาตุ${wE}) ไม่ใช่ธาตุส่งเสริมดวงโดยตรง ควรบริหารการเงินอย่างรัดกุม `);
+    const fTime=(dyOk&&lnOk)?'วัยจรดีและปีจรดี การเงินคล่องตัว ควรเก็บสะสมหรือต่อยอด':(dyOk&&!lnOk?'วัยจรดีแต่ปีจรไม่ดี ควรรอบคอบเรื่องค่าใช้จ่ายในปีนี้':(!dyOk&&lnOk?'วัยจรไม่ดีแต่ปีจรดี ช่วงน้ำขึ้นให้รีบตัก เร่งสร้างรายได้ในปีนี้':'วัยจรไม่ดีและปีจรไม่ดี ต้องรัดเข็มขัดและสำรองเงินไว้ใช้เท่าที่จำเป็น'));
+    const mZ=nzs[1],cCl=CLASH_MAP[lnP.zhi]===mZ||CLASH_MAP[dyP.zhi]===mZ,cHm=(LIUHE_TRANSFORM_MAP[lnP.zhi]?.partner===mZ)||(LIUHE_TRANSFORM_MAP[dyP.zhi]?.partner===mZ),lnFav=cy.includes(lnG)||cy.includes(lnZ);
+    let cBase=cCl?(lnFav?'มีการโยกย้ายเปลี่ยนแปลงด้านการงานไปในทางที่ดีขึ้น ควรมองหาโอกาสใหม่ที่ท้าทาย ':'ต้องระวังเอกสาร การเจรจา และความขัดแย้งในที่ทำงาน มีเกณฑ์เปลี่ยนแปลงโยกย้าย ควรมีสติในการทำงาน '):(lnFav?'การงานอยู่ในเกณฑ์ที่ดี หมั่นสร้างผลงานและคอนเน็คชั่น มีโอกาสเติบโตก้าวหน้า ':'การงานราบรื่นทรงตัว ยังไม่ใช่จังหวะขยับขยาย ควรรับผิดชอบงานปกติ ');
+    if(cHm)cBase+='(มีเกณฑ์ทุ่มเทเวลากับงานมากเป็นพิเศษ ควรแบ่งเวลาพักผ่อนให้สมดุล) ';
+    const cMac=(dyOk&&lnOk)?'ภาพรวมวัยจรและปีจรส่งเสริมกัน การงานเติบโตก้าวหน้าดี':(dyOk?'วัยจร 10 ปีส่งผลดี แม้ปีจรมีติดขัดบ้างแต่ภาพรวมไม่เสียหาย':(lnOk?'ปีจรนี้เป็นจังหวะดี เร่งสะสางงานที่ค้างคาให้สำเร็จ':'วัยจรและปีจรควรประคองงานเข้าเซฟโซน ถอยมาตั้งหลักรอจังหวะฟ้าเปิด'));
+    const spZ=nzs[2],spE=baseElem(DIZHI_DATA[spZ].elem),spFav=cy.includes(spE);
+    let lNat=dmP===spE?(spFav?'คู่ครองเข้ากันได้ดีเสมือนเพื่อนและกัลยาณมิตร ':'สนิทกับคู่ครองมากแต่หากใกล้ชิดเกินไปอาจอึดอัด ควรเว้นระยะห่างแต่พอดี '):(PRODUCED_BY_MAP[dmP]===spE?(spFav?'คู่ครองคอยดูแลเอาอกเอาใจเป็นอย่างดี ':'คู่ครองอาจใส่ใจเรื่องส่วนตัวมากจนรู้สึกอึดอัด '):(PRODUCES_MAP[dmP]===spE?(spFav?'เป็นฝ่ายคอยดูแลและสนับสนุนคู่ครองอย่างดี ':'ควรให้พื้นที่ส่วนตัวแก่คู่ครองเพื่อความราบรื่น '):(CONTROLS_MAP[dmP]===spE?(spFav?'ได้คู่ครองช่วยกันสร้างตัวและสร้างรายได้ให้ครอบครัว ':'คู่ครองมีรสนิยมใช้จ่ายเก่ง ควรวางแผนการเงินร่วมกัน '):(spFav?'คู่ครองมีความเป็นผู้นำและช่วยดูแลครอบครัวได้ดี ':'คู่ครองอาจชอบควบคุม ควรพูดคุยขอบเขตความเข้าใจกันตั้งแต่ต้น '))));
+    const lTr=(CLASH_MAP[lnP.zhi]===spZ||CLASH_MAP[dyP.zhi]===spZ)?'จังหวะปัจจุบันกิ่งดินจรปะทะฐานคู่ครอง ควรใจเย็นและถ้อยทีถ้อยอาศัยกัน':((LIUHE_TRANSFORM_MAP[lnP.zhi]?.partner===spZ)?'จังหวะปัจจุบันกิ่งดินจรสมพงศ์ฐานคู่ครอง ช่วยเสริมความเข้าใจกันดี':'จังหวะปัจจุบันชีวิตคู่เรียบง่าย ควรประคับประคองกันด้วยความใส่ใจ');
+    const org={'ไม้':'ตับ ถุงน้ำดี สายตา และเส้นเอ็น','ไฟ':'หัวใจ ระบบไหลเวียนโลหิต และสายตา','ดิน':'กระเพาะอาหาร ระบบย่อยอาหาร และกล้ามเนื้อ','ทอง':'ปอด ระบบทางเดินหายใจ และผิวหนัง','น้ำ':'ไต กระเพาะปัสสาวะ ระบบน้ำในร่างกาย และกระดูก'};
+    const wk=Object.entries(ec).sort((a,b)=>a[1]-b[1])[0][0];
+    const healthText=`ธาตุที่มีพลังงานน้อยในดวงคือ <b>ธาตุ${wk}</b> ควรดูแลสุขภาพเกี่ยวกับ <b>${org[wk]}</b> พักผ่อนให้เพียงพอและรับประทานอาหารเสริมธาตุ${y[0]}`;
+    const fc=(cy.includes(dyG)?1:0)+(cy.includes(dyZ)?1:0)+(cy.includes(lnG)?1:0)+(cy.includes(lnZ)?1:0),hc=dyM.clashCount>0||lnM.clashCount>0;
+    const expCol=(fc>=3&&!hc)?'#059669':((fc===0&&!hc)?'#e11d48':'#d97706');
+    const expTxt=(fc>=3&&!hc)?'<b style="color:#059669">แนวโน้มด้านบวก (สำเร็จ)</b> สิ่งที่คาดหวังมีโอกาสสำเร็จ สามารถตัดสินใจเรื่องสำคัญได้ดี':((fc===0&&!hc)?'<b style="color:#e11d48">แนวโน้มชะลอตัว (รอก่อน)</b> ยังไม่มีจังหวะให้สำเร็จ อดใจรอหรือปรึกษาผู้เชี่ยวชาญรอบด้านก่อนตัดสินใจ':'<b style="color:#d97706">แนวโน้มดีครึ่งเสียครึ่ง (ต้องรอบคอบ)</b> พิจารณาจุดแข็ง-จุดอ่อนให้ถี่ถ้วนก่อนลงมือทำ หากเป็นเรื่องใหญ่ควรมีที่ปรึกษา');
+    return{overviewText,financeText:fBase+fTime,careerText:cBase+cMac,loveText:lNat+lTr,healthText,expectationVerdict:expTxt,expectationColor:expCol};
+}
+function openInfographicReport(){
+    const yP=JIAZI_60[mainPillars.year],mP=JIAZI_60[mainPillars.month],dP=JIAZI_60[mainPillars.day],tP=JIAZI_60[mainPillars.time];
+    const pn=document.getElementById('personName').value.trim()||'ผู้รับคำพยากรณ์',pm=(document.getElementById('personMemo')?.value||'').trim(),dc=cleanText(document.getElementById('dateConfirm').innerText),gender=document.getElementById('gender').value,gT=gender==='male'?'ชาย':'หญิง';
+    const dm=dP.gan,di=TIANGAN_DATA[dm],dmP=baseElem(di.elem);
+    const ec={'ไม้':0,'ไฟ':0,'ดิน':0,'ทอง':0,'น้ำ':0},all=[yP.gan,yP.zhi,mP.gan,mP.zhi,dP.gan,dP.zhi,tP.gan,tP.zhi];
+    all.forEach((ch,i)=>{const inf=TIANGAN_DATA[ch]||DIZHI_DATA[ch];if(inf)ec[baseElem(inf.elem)]+=(i===3?2.5:(i%2===1?1.5:1))});
+    const st=evaluateBaziStructure(di.elem,ec,all),th=getReportThemeByYongShen(st.yongShen),yCols=st.yongShen.map(e=>`ธาตุ${e} (${ELEMENT_COLOR_GUIDE[e]})`).join(' • ');
+    const ngs=[yP.gan,mP.gan,dP.gan,tP.gan],nzs=[yP.zhi,mP.zhi,dP.zhi,tP.zhi],bV=document.getElementById('birthDate').value,tY=parseInt(document.getElementById('targetYear').value)||new Date().getFullYear();
+    const bg=document.getElementById('a4BgLayer');bg.style.background=`linear-gradient(145deg,${th.p1.bg} 0%,#fff 50%,${th.p2.bg} 100%)`;
+    bg.innerHTML=`<svg viewBox="0 0 794 1123" width="100%" height="100%" preserveAspectRatio="none"><rect x="12" y="12" width="770" height="1099" rx="14" fill="none" stroke="${th.p1.border}" stroke-width="2"/></svg>`;
+    const dyC=calculateDaYunStartDetails(mainBirthSunLong,gender,yP.gan,bV),cS=selectedDaYunStep??0;
+    let dyH='',aDy=JIAZI_60[0],aDyM={greenLevel:0,redLevel:0};
+    for(let s=0;s<12;s++){const p=JIAZI_60[(mP.index+dyC.dir*(s+1)+600)%60],sA=dyC.startAge+s*10,sY=dyC.firstStartYear+s*10,m=calculatePillarBarMetrics(p.gan,p.zhi,st.yongShen,ngs,nzs);if(s===cS){aDy=p;aDyM=m}dyH+=buildA4MiniColHtml(p,dm,`วัย ${sA}-${sA+9}`,`${sY}-${sY+10}`,dyC.transDayMonthStr,m,s===cS)}
+    const s12=tY-3,aLn=JIAZI_60[((tY-1984)%60+60)%60],aLnM=calculatePillarBarMetrics(aLn.gan,aLn.zhi,st.yongShen,ngs,nzs);
+    let lnH='';for(let i=0;i<12;i++){const y=s12+i,p=JIAZI_60[((y-1984)%60+600)%60];lnH+=buildA4MiniColHtml(p,dm,`${y}(${String(y+543).slice(-2)})`,'','',calculatePillarBarMetrics(p.gan,p.zhi,st.yongShen,ngs,nzs),y===tY)}
+    const fMS=((((tY-1984)%10+10)%10)%5)*2+2,mRs=getSolarMonthDateRangesForYear(tY);
+    let lyH='';for(let m=0;m<12;m++){const p=JIAZI_60[JIAZI_60.findIndex(x=>x.gan===TIANGAN_KEYS[(fMS+m)%10]&&x.zhi===DIZHI_KEYS[(m+2)%12])];lyH+=buildA4MiniColHtml(p,dm,`เดือน ${m+1}`,mRs[m].compactSpan,'',calculatePillarBarMetrics(p.gan,p.zhi,st.yongShen,ngs,nzs),m===selectedMonthIndex)}
+    const pr=generateSixCategoryPredictions(dm,dmP,st,ec,aDy,aDyM,aLn,aLnM,nzs);
+    const fpH=[{l:'ยาม',p:tP,d:false},{l:'วัน(ดิถี)',p:dP,d:true},{l:'เดือน',p:mP,d:false},{l:'ปี',p:yP,d:false}].map(x=>{const g=TIANGAN_DATA[x.p.gan],z=DIZHI_DATA[x.p.zhi];return`<div class="a4-pillar-col ${x.d?'dm-highlight':''}"><div class="a4-pillar-head" style="${x.d?'color:#db2777':''}">${x.l}</div><div class="pillar-half-block"><div class="a4-cn-char ${g.txtCls}">${x.p.gan}</div><div class="a4-sub-elem ${g.txtCls}">${g.elem}</div><div class="a4-sub-tengod">${x.d?'':getTenGodDisplayLabel(dm,x.p.gan,false)}</div></div><div class="pillar-divider-line"></div><div class="pillar-half-block"><div class="a4-cn-char ${z.txtCls}">${x.p.zhi}</div><div class="a4-sub-zodiac">${z.name}</div><div class="a4-sub-elem ${z.txtCls}">${z.elemDisplay}</div><div class="a4-sub-tengod">${getTenGodDisplayLabel(dm,x.p.zhi,false)}</div></div></div>`}).join('');
+    const bm={'ไม้':{bg:'#ecfdf5',b:'#6ee7b7',t:'#065f46'},'ไฟ':{bg:'#fff1f2',b:'#fda4af',t:'#9f1239'},'ดิน':{bg:'#fef3c7',b:'#fcd34d',t:'#92400e'},'ทอง':{bg:'#f1f5f9',b:'#cbd5e1',t:'#1e293b'},'น้ำ':{bg:'#e0f2fe',b:'#7dd3fc',t:'#075985'}}[dmP]||{bg:'#e0f2fe',b:'#7dd3fc',t:'#075985'};
+    document.getElementById('a4ContentLayer').innerHTML=`<div class="a4-header-banner" style="background:${bm.bg};border-color:${bm.b}"><div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:11px;font-weight:800;color:${bm.t}">&#9775; เอกสารวิเคราะห์ดวงชะตาปาจื้อ (ผูกดวงจีน กับ อ.ป๊อบ) &#9775;</div><div style="font-size:22px;font-weight:800;color:${bm.t}">${pn} <span style="font-size:13px;font-weight:700;color:#475569">(เพศ${gT})</span></div><div style="font-size:11px;font-weight:600;color:#334155">${dc}</div><div style="margin-top:4px;display:inline-flex;gap:6px;flex-wrap:wrap"><span style="background:#fff;border:1px solid ${bm.b};color:${bm.t};padding:3px 11px;border-radius:99px;font-size:11px;font-weight:800">ดิถีประจำตัว: <span class="brush-font" style="font-size:15px">${dm}</span> (${di.name} ธาตุ${di.elem}) — ${di.desc}</span>${pm?`<span style="background:#fff;border:1px dashed ${bm.b};padding:3px 10px;border-radius:99px;font-size:10.5px;font-weight:700">โน้ต: ${pm}</span>`:''}</div></div><div class="a4-dm-art-box" style="border-color:${bm.b}">${getDayMasterArtworkSVG(dm)}</div></div>
+    <div class="a4-4pillars-wrap"><div class="a4-4pillars-grid" style="border-color:${th.p1.border}">${fpH}</div><div class="a4-yongshen-panel" style="border-color:${th.p1.border}"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;font-weight:800;color:${th.p1.primary}">• โครงสร้างดวงชะตา</span><span class="${st.badgeClass}" style="font-size:10.5px;padding:2px 9px">${st.badgeText}</span></div><div style="font-size:10.5px;color:#334155;line-height:1.4">${st.desc}</div><div style="background:${th.p1.light};border:1.5px solid ${th.p1.border};padding:7px 10px;border-radius:10px"><div style="font-size:12px;font-weight:800;color:${th.p1.primary}">• ธาตุเสริมดวง: ธาตุ${st.yongShen.join(' , ธาตุ')}</div><div style="font-size:9.8px;font-weight:600;color:#475569;margin-top:2px">โทนสีมงคล: ${yCols}</div></div></div></div>
+    <div class="a4-12charts-container" style="border-color:${th.p1.border}"><div class="a4-chart-row-block"><div class="a4-chart-row-title"><span>• กราฟเสาวัยจร 12 วัยจร (เดิน${dyC.isForward?'หน้า':'ถอยหลัง'} • เปลี่ยนทุกวันที่ ${dyC.transDayMonthStr} • ขวา ⬅ ซ้าย)</span><span style="font-size:9.5px;color:#475569">เขียว = เสริมดวง • แดง = ปะทะ/ชง</span></div><div class="a4-12grid-rtl">${dyH}</div></div><div class="a4-chart-row-block"><div class="a4-chart-row-title"><span>• กราฟเสาปีจร 12 ปี • ${s12}–${s12+11} (${s12+543}–${s12+554})</span><span style="font-size:9.5px;color:#db2777">กรอบชมพู = ปี ${tY} (${tY+543})</span></div><div class="a4-12grid-rtl">${lnH}</div></div><div class="a4-chart-row-block"><div class="a4-chart-row-title"><span>• กราฟเสาเดือนจร 12 เดือน ปี ${tY} (${tY+543})</span><span style="font-size:9.5px;color:#475569">วันเปลี่ยนสาร์ทตามองศาดวงอาทิตย์จริง</span></div><div class="a4-12grid-rtl">${lyH}</div></div></div>
+    <div class="a4-predictions-grid">
+        <div class="a4-pred-card"><div class="a4-pred-icon" style="background:#f3e8ff;color:#7e22ce;font-weight:800">1</div><div><div class="a4-pred-title">ภาพรวมดวงชะตา &amp; ธาตุเสริมดวง</div><div class="a4-pred-desc">${pr.overviewText}</div></div></div>
+        <div class="a4-pred-card"><div class="a4-pred-icon" style="background:#fef3c7;color:#d97706;font-weight:800">2</div><div><div class="a4-pred-title">การเงินและโชคลาภ</div><div class="a4-pred-desc">${pr.financeText}</div></div></div>
+        <div class="a4-pred-card"><div class="a4-pred-icon" style="background:#e0f2fe;color:#0284c7;font-weight:800">3</div><div><div class="a4-pred-title">การงานและธุรกิจ</div><div class="a4-pred-desc">${pr.careerText}</div></div></div>
+        <div class="a4-pred-card"><div class="a4-pred-icon" style="background:#fce7f3;color:#db2777;font-weight:800">4</div><div><div class="a4-pred-title">ความรักและความสัมพันธ์</div><div class="a4-pred-desc">${pr.loveText}</div></div></div>
+        <div class="a4-pred-card"><div class="a4-pred-icon" style="background:#ecfdf5;color:#059669;font-weight:800">5</div><div><div class="a4-pred-title">สุขภาพและการดูแลตัวเอง</div><div class="a4-pred-desc">${pr.healthText}</div></div></div>
+        <div class="a4-pred-card" style="border-color:${pr.expectationColor}"><div class="a4-pred-icon" style="background:#fef2f2;color:${pr.expectationColor};font-weight:800">6</div><div><div class="a4-pred-title">สิ่งที่คาดหวัง &amp; การตัดสินใจเรื่องสำคัญ</div><div class="a4-pred-desc">${pr.expectationVerdict}</div></div></div>
+    </div>
+    <div class="a4-footer-sign"><span>&#9775; พยากรณ์โดย: ผูกดวงจีน กับ อ.ป๊อบ (Smart-Fengshui)</span><span>ธีมพื้นหลัง: ${th.p1.name}</span></div>`;
+    document.getElementById('reportModalOverlay').style.display='flex';
+}
+function closeInfographicReport(){document.getElementById('reportModalOverlay').style.display='none'}
+function downloadReportAsPNG(){
+    const b=document.getElementById('btnDownloadPng'),ot=b.innerText;b.innerText='กำลังสร้างภาพ...';b.disabled=true;
+    if(typeof html2canvas==='undefined'){b.innerText=ot;b.disabled=false;window.print();return}
+    html2canvas(document.getElementById('a4ReportSheet'),{scale:2,useCORS:true,backgroundColor:'#ffffff'}).then(c=>{const l=document.createElement('a');l.download='Report-'+(document.getElementById('personName').value.trim()||'Bazi')+'.png';l.href=c.toDataURL('image/png');l.click();b.innerText=ot;b.disabled=false}).catch(()=>{b.innerText=ot;b.disabled=false;window.print()});
+}
+
+// ==================== โซนที่ 3: วัดองศาแดด + แผนที่ดาวเทียมจริง Real-time ====================
+const SOLAR_MOUNTAINS_24=[
+    {cn:'子',th:'จื้อ',center:0,el:'น้ำ',hex:'#0284c7',dir:'เหนือ (N)'},{cn:'癸',th:'กุ่ย',center:15,el:'น้ำ',hex:'#0284c7',dir:'เหนือ (N)'},
+    {cn:'丑',th:'ทิ่ว',center:30,el:'ดิน',hex:'#d97706',dir:'ตะวันออกเฉียงเหนือ (NE)'},{cn:'艮',th:'กึ่ง',center:45,el:'ดิน',hex:'#d97706',dir:'ตะวันออกเฉียงเหนือ (NE)'},
+    {cn:'寅',th:'เอี๊ยง',center:60,el:'ไม้',hex:'#059669',dir:'ตะวันออกเฉียงเหนือ (NE)'},{cn:'甲',th:'กะ',center:75,el:'ไม้',hex:'#059669',dir:'ตะวันออก (E)'},
+    {cn:'卯',th:'เบ้า',center:90,el:'ไม้',hex:'#059669',dir:'ตะวันออก (E)'},{cn:'乙',th:'อิก',center:105,el:'ไม้',hex:'#059669',dir:'ตะวันออก (E)'},
+    {cn:'辰',th:'ซิ้ง',center:120,el:'ดิน',hex:'#d97706',dir:'ตะวันออกเฉียงใต้ (SE)'},{cn:'巽',th:'สุ่ง',center:135,el:'ไม้',hex:'#059669',dir:'ตะวันออกเฉียงใต้ (SE)'},
+    {cn:'巳',th:'จี๋',center:150,el:'ไฟ',hex:'#e11d48',dir:'ตะวันออกเฉียงใต้ (SE)'},{cn:'丙',th:'เปี้ย',center:165,el:'ไฟ',hex:'#e11d48',dir:'ใต้ (S)'},
+    {cn:'午',th:'โง่ว',center:180,el:'ไฟ',hex:'#e11d48',dir:'ใต้ (S)'},{cn:'丁',th:'เต็ง',center:195,el:'ไฟ',hex:'#e11d48',dir:'ใต้ (S)'},
+    {cn:'未',th:'บี่',center:210,el:'ดิน',hex:'#d97706',dir:'ตะวันตกเฉียงใต้ (SW)'},{cn:'坤',th:'คุง',center:225,el:'ดิน',hex:'#d97706',dir:'ตะวันตกเฉียงใต้ (SW)'},
+    {cn:'申',th:'ซิม',center:240,el:'ทอง',hex:'#4f46e5',dir:'ตะวันตกเฉียงใต้ (SW)'},{cn:'庚',th:'แก',center:255,el:'ทอง',hex:'#4f46e5',dir:'ตะวันตก (W)'},
+    {cn:'酉',th:'อิ้ว',center:270,el:'ทอง',hex:'#4f46e5',dir:'ตะวันตก (W)'},{cn:'辛',th:'ซิง',center:285,el:'ทอง',hex:'#4f46e5',dir:'ตะวันตก (W)'},
+    {cn:'戌',th:'สุก',center:300,el:'ดิน',hex:'#d97706',dir:'ตะวันตกเฉียงเหนือ (NW)'},{cn:'乾',th:'เคี้ยง',center:315,el:'ทอง',hex:'#4f46e5',dir:'ตะวันตกเฉียงเหนือ (NW)'},
+    {cn:'亥',th:'ไห',center:330,el:'น้ำ',hex:'#0284c7',dir:'ตะวันตกเฉียงเหนือ (NW)'},{cn:'壬',th:'ยิ้ม',center:345,el:'น้ำ',hex:'#0284c7',dir:'เหนือ (N)'}
+];
+const SOLAR_TERMS_24=[
+    {d:315,n:'ลิบชุน (立春 • เริ่มฤดูใบไม้ผลิ)'},{d:330,n:'อู๋จุ้ย (雨水 • น้ำฝน)'},{d:345,n:'เกียติ๊ก (惊蛰 • แมลงตื่น)'},{d:0,n:'ชุงฮุง (春分 • วสันตวิษุวัต)'},
+    {d:15,n:'เชงเม้ง (清明 • ฟ้ากระจ่าง)'},{d:30,n:'ก๊กอู๋ (谷雨 • ฝนธัญพืช)'},{d:45,n:'ลิบแฮ (立夏 • เริ่มฤดูร้อน)'},{d:60,n:'เสี่ยวมั้ว (小满 • เมล็ดเต็ม)'},
+    {d:75,n:'มั่งจ่ง (芒种 • ข้าวออกรวง)'},{d:90,n:'แฮจี่ (夏至 • ครีษมายัน)'},{d:105,n:'เสี่ยวซู้ (小暑 • ร้อนน้อย)'},{d:120,n:'ไต้ซู้ (大暑 • ร้อนจัด)'},
+    {d:135,n:'ลิบชิว (立秋 • เริ่มฤดูใบไม้ร่วง)'},{d:150,n:'ฉู่ซู้ (处暑 • สิ้นสุดความร้อน)'},{d:165,n:'แปะโหล่ว (白露 • น้ำค้างขาว)'},{d:180,n:'ชิวฮุง (秋分 • ศารทวิษุวัต)'},
+    {d:195,n:'หั่งโหล่ว (寒露 • น้ำค้างเย็น)'},{d:210,n:'ซึงกั่ง (霜降 • น้ำค้างแข็ง)'},{d:225,n:'ลิบตัง (立冬 • เริ่มฤดูหนาว)'},{d:240,n:'เสี่ยวเสาะ (小雪 • หิมะน้อย)'},
+    {d:255,n:'ไต้เสาะ (大雪 • หิมะหนัก)'},{d:270,n:'ตังจี่ (冬至 • เหมายัน)'},{d:285,n:'เสี่ยวหั่ง (小寒 • หนาวน้อย)'},{d:300,n:'ไต้หั่ง (大寒 • หนาวจัด)'}
+];
+const SOLAR_LOC_DB={
+    'ไทย (Thailand)':{tz:7,provinces:{
+        'กรุงเทพมหานคร':{'เขตจอมทอง / พระราม 2':[13.6772,100.4846],'เขตสาทร / สีลม':[13.7209,100.5297],'เขตพระนคร (ศูนย์กลาง)':[13.7563,100.5018],'เขตบางรัก':[13.7262,100.5240],'เขตจตุจักร':[13.8282,100.5596],'เขตบางนา':[13.6682,100.6140],'เขตบางแค':[13.7118,100.4090],'เขตลาดพร้าว':[13.8036,100.6075]},
+        'สระบุรี':{'เมืองสระบุรี':[14.5289,100.9101],'พระพุทธบาท':[14.7258,100.7932],'แก่งคอย':[14.5861,101.0014],'มวกเหล็ก':[14.6565,101.1994]},
+        'นนทบุรี':{'เมืองนนทบุรี':[13.8591,100.5217],'ปากเกร็ด':[13.9130,100.4988],'บางใหญ่':[13.8769,100.4116]},
+        'สมุทรปราการ':{'เมืองสมุทรปราการ':[13.5991,100.5998],'บางพลี':[13.6069,100.7089],'พระประแดง':[13.6584,100.5336]},
+        'ปทุมธานี':{'เมืองปทุมธานี':[14.0208,100.5250],'คลองหลวง':[14.0647,100.6458],'ธัญบุรี':[14.0219,100.7336]},
+        'ชลบุรี':{'เมืองชลบุรี':[13.3611,100.9847],'บางละมุง (พัทยา)':[12.9236,100.8825],'ศรีราชา':[13.1737,100.9311]},
+        'ระยอง':{'เมืองระยอง':[12.6814,101.2816],'ปลวกแดง':[12.9765,101.2131]},
+        'พระนครศรีอยุธยา':{'พระนครศรีอยุธยา':[14.3532,100.5689],'บางปะอิน':[14.2278,100.5761]},
+        'นครราชสีมา':{'เมืองนครราชสีมา':[14.9799,102.0978],'ปากช่อง':[14.7080,101.4161]},
+        'ขอนแก่น':{'เมืองขอนแก่น':[16.4322,102.8236]},'อุดรธานี':{'เมืองอุดรธานี':[17.4138,102.7872]},
+        'เชียงใหม่':{'เมืองเชียงใหม่':[18.7883,98.9853],'แม่ริม':[18.9136,98.9447]},'เชียงราย':{'เมืองเชียงราย':[19.9105,99.8406]},
+        'ประจวบคีรีขันธ์':{'หัวหิน':[12.5684,99.9577],'เมืองประจวบฯ':[11.8124,99.7973]},
+        'ภูเก็ต':{'เมืองภูเก็ต':[7.8804,98.3923],'กะทู้ (ป่าตอง)':[7.8965,98.3020]},
+        'สงขลา':{'หาดใหญ่':[7.0086,100.4747],'เมืองสงขลา':[7.1897,100.5954]}
+    }},
+    'สิงคโปร์ (Singapore)':{tz:8,provinces:{'Singapore':{'Marina Bay / Central':[1.2834,103.8607],'Orchard':[1.3048,103.8318]}}},
+    'มาเลเซีย (Malaysia)':{tz:8,provinces:{'Kuala Lumpur':{'KLCC':[3.1579,101.7116]},'Penang':{'George Town':[5.4141,100.3288]}}},
+    'ฮ่องกง / ไต้หวัน (HK/TW)':{tz:8,provinces:{'Hong Kong':{'Central / Kowloon':[22.3193,114.1694]},'Taipei':{'Xinyi District':[25.0330,121.5654]}}},
+    'ญี่ปุ่น (Japan)':{tz:9,provinces:{'Tokyo':{'Shinjuku':[35.6762,139.6503]},'Osaka':{'Namba / Umeda':[34.6937,135.5023]}}}
+};
+
+let solarDayCutoff='2301',solarUseCustomTime=false,solarCustomDateObj=new Date();
+let solarMap=null,solarMarker=null,solarTileSat=null,solarTileLabels=null,solarTileOsm=null,solarRayGroup=null,showSolarMapRays=true;
+
+function initSolarLiveMap(){
+    if(solarMap||typeof L==='undefined')return;
+    const lat=parseFloat(document.getElementById('solarInpLat').value)||13.6772;
+    const lon=parseFloat(document.getElementById('solarInpLon').value)||100.4846;
+    solarMap=L.map('solarLiveMap',{zoomControl:true,maxZoom:21}).setView([lat,lon],18);
+    solarTileSat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:18,maxZoom:21,attribution:'Esri Satellite'});
+    solarTileLabels=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:18,maxZoom:21});
+    solarTileOsm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxNativeZoom:19,maxZoom:21,attribution:'OSM'});
+    solarTileSat.addTo(solarMap);
+    solarTileLabels.addTo(solarMap);
+    solarRayGroup=L.layerGroup().addTo(solarMap);
+    solarMarker=L.marker([lat,lon],{draggable:true}).addTo(solarMap);
+
+    const onMovePin=(la,lo,src)=>{
+        document.getElementById('solarInpLat').value=la.toFixed(5);
+        document.getElementById('solarInpLon').value=lo.toFixed(5);
+        document.getElementById('solarLocationStatus').innerText=`${src}: ${la.toFixed(5)}, ${lo.toFixed(5)}`;
+        recalculateSolar();
+    };
+    solarMarker.on('dragend',e=>{const p=e.target.getLatLng();onMovePin(p.lat,p.lng,'ลากหมุดบนแผนที่')});
+    solarMap.on('click',e=>{solarMarker.setLatLng(e.latlng);onMovePin(e.latlng.lat,e.latlng.lng,'ปักหมุดบนแผนที่')});
+    solarMap.on('zoomend',()=>recalculateSolar());
+}
+function setSolarMapLayer(mode){
+    if(!solarMap)return;
+    [solarTileSat,solarTileLabels,solarTileOsm].forEach(ly=>{if(solarMap.hasLayer(ly))solarMap.removeLayer(ly)});
+    if(mode==='hybrid'){solarTileSat.addTo(solarMap);solarTileLabels.addTo(solarMap)}
+    else if(mode==='sat'){solarTileSat.addTo(solarMap)}
+    else{solarTileOsm.addTo(solarMap)}
+    document.getElementById('btnLayerHybrid').className=mode==='hybrid'?'mini-toggle-btn active':'mini-toggle-btn';
+    document.getElementById('btnLayerSat').className=mode==='sat'?'mini-toggle-btn active':'mini-toggle-btn';
+    document.getElementById('btnLayerStreet').className=mode==='street'?'mini-toggle-btn active':'mini-toggle-btn';
+}
+function toggleSolarMapRays(){
+    showSolarMapRays=!showSolarMapRays;
+    const b=document.getElementById('btnToggleMapLines');
+    b.innerText=showSolarMapRays?'ซ่อนเส้น':'แสดงเส้น';
+    b.classList.toggle('active',!showSolarMapRays);
+    recalculateSolar();
+}
+function toggleSolarMapFullscreen(){
+    const sh=document.getElementById('solarMapShell');
+    sh.classList.toggle('is-fullscreen');
+    if(solarMap)setTimeout(()=>solarMap.invalidateSize(),150);
+}
+function syncMapFromCoords(zoomLv){
+    const la=parseFloat(document.getElementById('solarInpLat').value),lo=parseFloat(document.getElementById('solarInpLon').value);
+    if(solarMap&&solarMarker&&!isNaN(la)&&!isNaN(lo)){
+        solarMarker.setLatLng([la,lo]);
+        solarMap.setView([la,lo],zoomLv||solarMap.getZoom());
+    }
+}
+function destPoint(lat,lon,bearingDeg,meters){
+    const r=toRad(bearingDeg);
+    return[lat+(meters*Math.cos(r))/111320,lon+(meters*Math.sin(r))/(111320*Math.cos(toRad(lat)))];
+}
+function updateSolarMapOverlays(lat,lon,sunAz,shAz,fDeg,sDeg){
+    if(!solarMap||!solarRayGroup)return;
+    solarRayGroup.clearLayers();
+    if(!showSolarMapRays)return;
+    const zoom=solarMap.getZoom(),dist=zoom>=19?28:(zoom>=17?55:(zoom>=15?160:600));
+    L.polyline([[lat,lon],destPoint(lat,lon,sunAz,dist)],{color:'#f59e0b',weight:3,dashArray:'6,6'}).addTo(solarRayGroup);
+    L.polyline([[lat,lon],destPoint(lat,lon,shAz,dist)],{color:'#64748b',weight:2.5,dashArray:'4,5'}).addTo(solarRayGroup);
+    if(fDeg!==null&&sDeg!==null){
+        L.polyline([[lat,lon],destPoint(lat,lon,fDeg,dist*.95)],{color:'#e11d48',weight:4.5}).addTo(solarRayGroup);
+        L.polyline([[lat,lon],destPoint(lat,lon,sDeg,dist*.95)],{color:'#2563eb',weight:4}).addTo(solarRayGroup);
+    }
+}
+function parseGoogleMapsInput(){
+    const raw=(document.getElementById('solarGmapsPaste').value||'').trim();
+    if(!raw)return;
+    let m=raw.match(/@(-?\d+\.\d+),\s*(-?\d+\.\d+)/)||raw.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||raw.match(/[?&](?:q|ll|destination)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/)||raw.match(/(-?\d+\.\d+)[,\s]+(-?\d+\.\d+)/);
+    if(m){
+        const la=parseFloat(m[1]),lo=parseFloat(m[2]);
+        if(la>=-90&&la<=90&&lo>=-180&&lo<=180){
+            document.getElementById('solarInpLat').value=la.toFixed(5);
+            document.getElementById('solarInpLon').value=lo.toFixed(5);
+            document.getElementById('solarLocationStatus').innerText=`นำเข้าพิกัดจาก Google Maps: ${la.toFixed(5)}, ${lo.toFixed(5)}`;
+            syncMapFromCoords(19);recalculateSolar();return;
+        }
+    }
+    alert('ไม่พบตัวเลขพิกัดในข้อความที่วาง กรุณาก๊อปตัวเลขพิกัดจาก Google Maps เช่น 13.6772, 100.4846 มาวางครับ');
+}
+function openExternalGoogleMaps(){
+    const la=parseFloat(document.getElementById('solarInpLat').value)||13.6772,lo=parseFloat(document.getElementById('solarInpLon').value)||100.4846;
+    window.open(`https://www.google.com/maps/@${la},${lo},19z/data=!3m1!1e3`,'_blank');
+}
+
+function initSolarLocations(){const sc=document.getElementById('solarSelCountry');sc.innerHTML='';Object.keys(SOLAR_LOC_DB).forEach(c=>sc.add(new Option(c,c)));onSolarCountryChange()}
+function onSolarCountryChange(){const c=document.getElementById('solarSelCountry').value,sp=document.getElementById('solarSelProvince');sp.innerHTML='';Object.keys(SOLAR_LOC_DB[c].provinces).forEach(p=>sp.add(new Option(p,p)));onSolarProvinceChange()}
+function onSolarProvinceChange(){const c=document.getElementById('solarSelCountry').value,p=document.getElementById('solarSelProvince').value,sd=document.getElementById('solarSelDistrict');sd.innerHTML='';Object.keys(SOLAR_LOC_DB[c].provinces[p]).forEach(d=>sd.add(new Option(d,d)));onSolarDistrictChange()}
+function onSolarDistrictChange(){
+    const c=document.getElementById('solarSelCountry').value,p=document.getElementById('solarSelProvince').value,d=document.getElementById('solarSelDistrict').value,xy=SOLAR_LOC_DB[c].provinces[p][d];
+    if(xy){document.getElementById('solarInpLat').value=xy[0].toFixed(5);document.getElementById('solarInpLon').value=xy[1].toFixed(5);document.getElementById('solarLocationStatus').innerText=`พื้นที่ที่เลือก: ${d}, ${p} (${xy[0].toFixed(4)}, ${xy[1].toFixed(4)})`;syncMapFromCoords(17);recalculateSolar()}
+}
+function detectSolarGPS(){
+    const st=document.getElementById('solarLocationStatus');
+    if(!navigator.geolocation){st.innerText='อุปกรณ์นี้ไม่รองรับ GPS กรุณาแตะปักหมุดบนแผนที่หรือเลือกพื้นที่ด้านล่าง';return}
+    st.innerText='กำลังค้นหาพิกัด GPS ของอุปกรณ์...';
+    navigator.geolocation.getCurrentPosition(pos=>{
+        const la=pos.coords.latitude,lo=pos.coords.longitude;
+        document.getElementById('solarInpLat').value=la.toFixed(5);document.getElementById('solarInpLon').value=lo.toFixed(5);
+        st.innerText=`ดึงพิกัด GPS สำเร็จ: ${la.toFixed(5)}, ${lo.toFixed(5)} (±${Math.round(pos.coords.accuracy)} ม.)`;
+        syncMapFromCoords(19);recalculateSolar();
+    },()=>{st.innerText='ไม่สามารถดึง GPS อัตโนมัติได้ กรุณาเปิดสิทธิ์ตำแหน่งหรือแตะปักหมุดบนแผนที่โดยตรง'},{enableHighAccuracy:true,timeout:8000});
+}
+function toggleSolarDayCut(){solarDayCutoff=solarDayCutoff==='2301'?'0001':'2301';document.getElementById('solarBtnDayCut').innerText=solarDayCutoff==='2301'?'ตัดวัน: 23.01 น.':'ตัดวัน: 00.01 น.';recalculateSolar()}
+function toggleSolarCustomTime(){
+    solarUseCustomTime=!solarUseCustomTime;const b=document.getElementById('solarBtnTimeMode'),bx=document.getElementById('solarCustomTimeBox');
+    if(solarUseCustomTime){
+        b.innerText='กำหนดเวลาเอง';b.className='mini-toggle-btn active';bx.style.display='block';
+        const n=new Date(),p=x=>String(x).padStart(2,'0');
+        document.getElementById('solarCustomDateTimeInput').value=`${n.getFullYear()}-${p(n.getMonth()+1)}-${p(n.getDate())}T${p(n.getHours())}:${p(n.getMinutes())}`;
+        solarCustomDateObj=n;
+    }else{b.innerText='เวลาจริง';b.className='mini-toggle-btn mini-toggle-btn-amber active';bx.style.display='none'}
+    recalculateSolar();
+}
+function onSolarCustomTimeChange(){const v=document.getElementById('solarCustomDateTimeInput').value;if(v){solarCustomDateObj=new Date(v);recalculateSolar()}}
+function resetSolarMeasurements(){['solarDeg1','solarDeg2','solarDeg3'].forEach(id=>document.getElementById(id).value='');recalculateSolar()}
+
+function calcSolarPosition(dt,lat,lon,tz){
+    const utcMs=Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate(),dt.getHours(),dt.getMinutes(),dt.getSeconds())-tz*3600000;
+    const jd=utcMs/86400000+2440587.5,T=(jd-2451545)/36525;
+    const L0=norm360(280.46646+T*(36000.76983+.0003032*T)),M=norm360(357.52911+T*(35999.05029-.0001537*T)),e=.016708634-T*(.000042037+.0000001267*T),Mr=toRad(M);
+    const C=(1.914602-T*(.004817+.000014*T))*Math.sin(Mr)+(.019993-.000101*T)*Math.sin(2*Mr)+.000289*Math.sin(3*Mr);
+    const omega=125.04-1934.136*T,appLon=norm360(L0+C-.00569-.00478*Math.sin(toRad(omega)));
+    const obl=23+(26+(21.448-T*(46.815+T*(.00059-T*.001813)))/60)/60+.00256*Math.cos(toRad(omega));
+    const dec=Math.asin(Math.sin(toRad(obl))*Math.sin(toRad(appLon))),y=Math.pow(Math.tan(toRad(obl/2)),2),L0r=toRad(L0);
+    const eqT=4*toDeg(y*Math.sin(2*L0r)-2*e*Math.sin(Mr)+4*e*y*Math.sin(Mr)*Math.cos(2*L0r)-.5*y*y*Math.sin(4*L0r)-1.25*e*e*Math.sin(2*Mr));
+    const lMin=dt.getHours()*60+dt.getMinutes()+dt.getSeconds()/60,tst=((lMin+eqT+4*lon-60*tz)%1440+1440)%1440,ha=toRad(tst/4-180),lr=toRad(lat);
+    const sinAlt=Math.max(-1,Math.min(1,Math.sin(lr)*Math.sin(dec)+Math.cos(lr)*Math.cos(dec)*Math.cos(ha))),alt=Math.asin(sinAlt);
+    const cosAz=Math.max(-1,Math.min(1,(Math.sin(dec)-Math.sin(lr)*sinAlt)/(Math.cos(lr)*Math.cos(alt)+1e-12))),az0=toDeg(Math.acos(cosAz));
+    return{azimuth:Math.sin(ha)>0?norm360(360-az0):norm360(az0),altitude:toDeg(alt),apparentLon:appLon};
+}
+function circularMean(ang){if(!ang.length)return null;let s=0,c=0;ang.forEach(a=>{s+=Math.sin(toRad(a));c+=Math.cos(toRad(a))});return Math.hypot(s,c)<1e-6?ang[0]:norm360(toDeg(Math.atan2(s,c)))}
+function getSolarMountain(deg){const d=norm360(deg),idx=Math.floor(norm360(d+7.5)/15),off=norm360(d+7.5)%15;return{...SOLAR_MOUNTAINS_24[idx],distToEdge:Math.min(off,15-off)}}
+
+function drawSolarCompassSVG(fDeg,sDeg,sunAz){
+    const cx=210,cy=210,rO=192,rMO=172,rMI=132,rI=82;
+    let svg=`<svg viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg"><circle cx="${cx}" cy="${cy}" r="${rO}" fill="#fff" stroke="#f472b6" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${rMO}" fill="none" stroke="#94a3b8" stroke-width="1.2"/><circle cx="${cx}" cy="${cy}" r="${rMI}" fill="none" stroke="#94a3b8" stroke-width="1.2"/><circle cx="${cx}" cy="${cy}" r="${rI}" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>`;
+    for(let deg=0;deg<360;deg+=5){const a=toRad(deg-90),mj=deg%30===0,md=deg%15===0,r2=mj?rO-11:(md?rO-8:rO-5);svg+=`<line x1="${(cx+rO*Math.cos(a)).toFixed(1)}" y1="${(cy+rO*Math.sin(a)).toFixed(1)}" x2="${(cx+r2*Math.cos(a)).toFixed(1)}" y2="${(cy+r2*Math.sin(a)).toFixed(1)}" stroke="${deg===0?'#e11d48':(mj?'#334155':'#94a3b8')}" stroke-width="${deg===0?2.4:(mj?1.5:.8)}"/>`}
+    SOLAR_MOUNTAINS_24.forEach(m=>{
+        const al=toRad(m.center-7.5-90);svg+=`<line x1="${(cx+rMI*Math.cos(al)).toFixed(1)}" y1="${(cy+rMI*Math.sin(al)).toFixed(1)}" x2="${(cx+rMO*Math.cos(al)).toFixed(1)}" y2="${(cy+rMO*Math.sin(al)).toFixed(1)}" stroke="rgba(100,116,139,.35)" stroke-width="1"/>`;
+        const am=toRad(m.center-90),rt=(rMO+rMI)/2,tx=(cx+rt*Math.cos(am)).toFixed(1),ty=(cy+rt*Math.sin(am)).toFixed(1);
+        svg+=`<text x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="central" font-family="LXGW WenKai TC, Noto Serif TC, serif" font-size="16" font-weight="700" fill="${m.hex}" transform="rotate(${m.center},${tx},${ty})">${m.cn}</text>`;
+    });
+    [{d:0,l:'0° เหนือ',c:'#e11d48'},{d:45,l:'NE',c:'#475569'},{d:90,l:'90° ออก',c:'#059669'},{d:135,l:'SE',c:'#475569'},{d:180,l:'180° ใต้',c:'#be123c'},{d:225,l:'SW',c:'#475569'},{d:270,l:'270° ตก',c:'#b45309'},{d:315,l:'NW',c:'#475569'}].forEach(c=>{const a=toRad(c.d-90);svg+=`<text x="${(cx+107*Math.cos(a)).toFixed(1)}" y="${(cy+107*Math.sin(a)).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="800" fill="${c.c}">${c.l}</text>`});
+    if(sunAz!==null){const a=toRad(sunAz-90),sx=(cx+(rMO-4)*Math.cos(a)).toFixed(1),sy=(cy+(rMO-4)*Math.sin(a)).toFixed(1);svg+=`<line x1="${cx}" y1="${cy}" x2="${sx}" y2="${sy}" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4"/><circle cx="${sx}" cy="${sy}" r="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="${sx}" y="${sy}" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#b45309">&#9728;</text>`}
+    if(fDeg!==null&&sDeg!==null){
+        const fa=toRad(fDeg-90),ba=toRad(sDeg-90),fx=(cx+(rMO-10)*Math.cos(fa)).toFixed(1),fy=(cy+(rMO-10)*Math.sin(fa)).toFixed(1),bx=(cx+(rMO-10)*Math.cos(ba)).toFixed(1),by=(cy+(rMO-10)*Math.sin(ba)).toFixed(1);
+        svg+=`<line x1="${cx}" y1="${cy}" x2="${bx}" y2="${by}" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/><circle cx="${bx}" cy="${by}" r="11" fill="#2563eb" stroke="#fff" stroke-width="2"/><text x="${bx}" y="${by}" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="700" fill="#fff">坐</text>`;
+        svg+=`<line x1="${cx}" y1="${cy}" x2="${fx}" y2="${fy}" stroke="#e11d48" stroke-width="4.5" stroke-linecap="round"/><circle cx="${fx}" cy="${fy}" r="12" fill="#e11d48" stroke="#fff" stroke-width="2"/><text x="${fx}" y="${fy}" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" fill="#fff">向</text>`;
+    }
+    svg+=`<circle cx="${cx}" cy="${cy}" r="24" fill="#fff" stroke="#ec4899" stroke-width="2"/><text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4f46e5">ฮวงจุ้ย</text><text x="${cx}" y="${cy+10}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#db2777">อ.ป๊อบ</text></svg>`;
+    document.getElementById('solarCompassContainer').innerHTML=svg;
+}
+
+function recalculateSolar(){
+    const now=solarUseCustomTime?new Date(solarCustomDateObj.getTime()):new Date();
+    const lat=parseFloat(document.getElementById('solarInpLat').value)||13.6772,lon=parseFloat(document.getElementById('solarInpLon').value)||100.4846;
+    const ck=document.getElementById('solarSelCountry').value,tz=(SOLAR_LOC_DB[ck]?.tz)||7;
+    const pad=n=>String(n).padStart(2,'0');
+    document.getElementById('solarDisplayDateTime').innerText=`วัน${THAI_DAYS[now.getDay()]}ที่ ${now.getDate()} ${THAI_FULL_MONTHS[now.getMonth()]} ${now.getFullYear()} (${now.getFullYear()+543}) • ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())} น.`;
+
+    const sun=calcSolarPosition(now,lat,lon,tz);
+    let termName=SOLAR_TERMS_24[0].n;
+    for(const t of SOLAR_TERMS_24){const s=t.d,e=norm360(s+15);if((s<e&&sun.apparentLon>=s&&sun.apparentLon<e)||(s>e&&(sun.apparentLon>=s||sun.apparentLon<e))){termName=t.n;break}}
+    document.getElementById('solarDisplayTerm').innerText=termName;
+
+    const bz=calculateStandaloneBazi(now.getFullYear(),now.getMonth()+1,now.getDate(),now.getHours(),now.getMinutes(),'lichun',solarDayCutoff);
+    const dm=JIAZI_60[bz.dayIdx].gan;
+    document.getElementById('solarPillarsGrid').innerHTML=[{l:'ยาม',p:JIAZI_60[bz.timeIdx],d:false},{l:'วัน (ดิถี)',p:JIAZI_60[bz.dayIdx],d:true},{l:'เดือน',p:JIAZI_60[bz.monthIdx],d:false},{l:'ปี',p:JIAZI_60[bz.yearIdx],d:false}].map(x=>{
+        const g=TIANGAN_DATA[x.p.gan],z=DIZHI_DATA[x.p.zhi];
+        return`<div class="glass-card" style="padding:6px 3px"><div class="pillar-label" style="${x.d?'color:#db2777':''}">${x.l}</div><div class="pair-box" style="height:auto;padding:6px 2px"><div class="pillar-half-block"><div class="pillar-cn-char ${g.txtCls}" style="font-size:34px">${x.p.gan}</div><div class="pillar-sub-elem ${g.txtCls}">${g.elem}</div><div class="pillar-sub-tengod">${x.d?'':getTenGodDisplayLabel(dm,x.p.gan,false)}</div></div><div class="pillar-divider-line"></div><div class="pillar-half-block"><div class="pillar-cn-char ${z.txtCls}" style="font-size:34px">${x.p.zhi}</div><div class="pillar-sub-zodiac">${z.name}</div><div class="pillar-sub-elem ${z.txtCls}">${z.elemDisplay}</div><div class="pillar-sub-tengod">${getTenGodDisplayLabel(dm,x.p.zhi,false)}</div></div></div></div>`;
+    }).join('');
+
+    const shAz=norm360(sun.azimuth+180);
+    document.getElementById('solarSunAz').innerText=sun.azimuth.toFixed(1)+'°';
+    document.getElementById('solarShadowAz').innerText=shAz.toFixed(1)+'°';
+    document.getElementById('solarSunAlt').innerText=sun.altitude.toFixed(1)+'°';
+
+    const vals=['solarDeg1','solarDeg2','solarDeg3'].map(id=>parseFloat(document.getElementById(id).value)).filter(v=>!isNaN(v)&&isFinite(v)).map(norm360);
+    const avg=circularMean(vals),mode=document.getElementById('solarSelPlateMode').value;
+    if(avg===null){
+        document.getElementById('solarAvgDisplay').innerText='- °';document.getElementById('solarAvgNote').innerText='กรุณากรอกค่าองศาเงาแดดอย่างน้อย 1 ช่อง';
+        ['solarResFacingDeg','solarResFacingDir','solarResSittingDeg','solarResSittingDir'].forEach(id=>document.getElementById(id).innerText='-');
+        document.getElementById('solarResFacingMtn').innerText='รอค่าองศา';document.getElementById('solarResSittingMtn').innerText='รอค่าองศา';
+        document.getElementById('solarWarningBox').style.display='none';
+        drawSolarCompassSVG(null,null,sun.azimuth);
+        updateSolarMapOverlays(lat,lon,sun.azimuth,shAz,null,null);
+        return;
+    }
+    document.getElementById('solarAvgDisplay').innerText=avg.toFixed(1)+'°';
+    document.getElementById('solarAvgNote').innerText=`คำนวณเฉลี่ยจาก ${vals.length} ค่าที่กรอก`;
+    const fDeg=mode==='facing_zero'?norm360(shAz-avg):(mode==='sitting_zero'?norm360(shAz-avg+180):avg),sDeg=norm360(fDeg+180);
+    const fM=getSolarMountain(fDeg),sM=getSolarMountain(sDeg);
+    document.getElementById('solarResFacingDeg').innerText=fDeg.toFixed(1)+'°';
+    document.getElementById('solarResFacingMtn').innerText=`ภูเขา ${fM.cn} (${fM.th}) • ธาตุ${fM.el}`;
+    document.getElementById('solarResFacingDir').innerText=`ทิศ${fM.dir}`;
+    document.getElementById('solarResSittingDeg').innerText=sDeg.toFixed(1)+'°';
+    document.getElementById('solarResSittingMtn').innerText=`ภูเขา ${sM.cn} (${sM.th}) • ธาตุ${sM.el}`;
+    document.getElementById('solarResSittingDir').innerText=`ทิศ${sM.dir}`;
+    const wb=document.getElementById('solarWarningBox');
+    if(fM.distToEdge<=1.5){wb.style.display='block';wb.innerText=`ข้อควรระวังทางฮวงจุ้ย: องศา (${fDeg.toFixed(1)}°) อยู่ใกล้เส้นแบ่งภูเขา (ห่างขอบเพียง ${fM.distToEdge.toFixed(1)}°) ควรตรวจสอบอย่างละเอียด`}else wb.style.display='none';
+    drawSolarCompassSVG(fDeg,sDeg,sun.azimuth);
+    updateSolarMapOverlays(lat,lon,sun.azimuth,shAz,fDeg,sDeg);
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+    // ซ่อนปุ่มติดตั้งแอปหากเปิดใช้งานในโหมดติดตั้งแล้ว (Standalone)
+    if(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true){
+        const btn=document.getElementById('btnInstallPwa');
+        if(btn) btn.style.display='none';
+    }
+    buildCompassSVGStructure();
+    createWheelGrid('main','pillarsGrid',mainPillars,updateMainAnalysis);
+    createWheelGrid('now','nowPillarsGrid',nowPillars,updateTimeEnergyAnalysis);
+    setBirthToNow();setToCurrentRealTime();renderSavedProfilesList();
+    initSolarLocations();recalculateSolar();
+    setInterval(()=>{if(!solarUseCustomTime&&activeZonePage==='solar')recalculateSolar()},1000);
+
+    document.getElementById('baziForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('manualStructureOverride').value='auto';customYongShenOverride=null;selectedDaYunStep=null;calculateMainBazi()});
+    document.getElementById('birthDate').addEventListener('input',()=>{const v=document.getElementById('birthDate').value;if(v&&v.includes('-')){let y=parseInt(v.split('-')[0],10);if(y>2400)y-=543;if(!isNaN(y))document.getElementById('beYearHint').innerText=`${y} (${y+543})`}});
+    document.getElementById('nowDate').addEventListener('input',()=>{const v=document.getElementById('nowDate').value;if(v&&v.includes('-')){let y=parseInt(v.split('-')[0],10);if(y>2400)y-=543;if(!isNaN(y))document.getElementById('nowBeYearHint').innerText=`${y} (${y+543})`}});
+    ['birthDate','birthTime','dayCutoff'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{document.getElementById('manualStructureOverride').value='auto';customYongShenOverride=null;selectedDaYunStep=null;calculateMainBazi()}));
+    ['nowDayCutoff','nowDate','nowTime'].forEach(id=>document.getElementById(id).addEventListener('change',calculateTimeEnergy));
+    document.getElementById('gender').addEventListener('change',()=>{selectedDaYunStep=null;updateMainAnalysis()});
+    document.getElementById('yearCutoff').addEventListener('change',calculateMainBazi);
+    document.getElementById('targetYear').addEventListener('change',()=>{const tY=parseInt(document.getElementById('targetYear').value);if(tY<liunianStartYear||tY>=liunianStartYear+6)liunianStartYear=tY-2;updateMainAnalysis()});
+});
+</script>
+</body>
+</html>
