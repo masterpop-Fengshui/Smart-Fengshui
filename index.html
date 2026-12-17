@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>ผูกดวงจีน &amp; วัดองศาแดด อ.ป๊อบ Pro</title>
-<meta name="description" content="โปรแกรมผูกดวงจีน ปาจื้อ เทียบดวงคู่ ดาวเหิน 9 ยุค ทิศร้าย และวัดองศาแดดฮวงจุ้ย โดย อ.ป๊อบ (Smart-Fengshui)">
+<title>ผูกดวงจีน &amp; เทียบดวงพนักงาน อ.ป๊อบ Pro (ไฟล์เดี่ยวพัฒนา 5 หน้า)</title>
+<meta name="description" content="โปรแกรมผูกดวงจีน ปาจื้อ เทียบดวงคู่ เทียบดวงพนักงาน ดาวเหิน 9 ยุค ทิศร้าย และวัดองศาแดดฮวงจุ้ย โดย อ.ป๊อบ (Smart-Fengshui)">
 <meta name="theme-color" content="#ec4899">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -327,6 +327,89 @@ select.input-field{appearance:none;-webkit-appearance:none;background-image:url(
 .email-notice-box{font-size:11.2px;font-weight:700;color:#9d174d;background:#fdf2f8;border:1px dashed #f472b6;border-radius:9px;padding:6px 9px;margin-top:4px;line-height:1.45}
 .btn-line-contact{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;background:#06c755;color:#fff;text-decoration:none;font-weight:800;padding:12px;border-radius:14px;font-size:13.5px;box-shadow:0 5px 14px rgba(6,199,85,.28)}
 
+
+/* ==================== หน้า 3: เทียบดวงพนักงาน (Pastel Crystal Theme อ.ป๊อบ) ==================== */
+.main-nav-tabs{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;padding:4px!important}
+.nav-tab-btn{flex-direction:column!important;gap:2px!important;padding:7px 2px!important;font-size:10.3px!important;line-height:1.15!important}
+.nav-tab-btn .nav-ico{font-size:13px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.nav-tab-btn.active-emp{background:linear-gradient(135deg,#10b981,#06b6d4);color:#fff;box-shadow:0 4px 14px rgba(16,185,129,.34)}
+
+.zone-emp-glass{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:linear-gradient(155deg,rgba(255,255,255,.94) 0%,rgba(240,253,250,.95) 52%,rgba(253,242,248,.94) 100%);border:1.5px solid rgba(255,255,255,.98);box-shadow:0 10px 30px rgba(14,165,233,.08);border-radius:22px;padding:16px}
+
+.crystal-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 10px;border-radius:16px;font-size:12.6px;font-weight:800;cursor:pointer;font-family:inherit;border:1.5px solid rgba(255,255,255,.96);transition:transform .14s ease,box-shadow .18s ease,filter .15s ease;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);width:100%}
+.crystal-btn:hover{filter:brightness(1.02)}
+.crystal-btn:active{transform:translateY(1px) scale(.985)}
+.crystal-btn-boss{background:linear-gradient(145deg,rgba(255,241,247,.97),rgba(252,231,243,.9) 55%,rgba(243,232,255,.92));color:#be185d;box-shadow:inset 0 2px 3px rgba(255,255,255,.98),inset 0 -2px 6px rgba(236,72,153,.15),0 6px 16px rgba(236,72,153,.16)}
+.crystal-btn-emp{background:linear-gradient(145deg,rgba(236,253,245,.97),rgba(224,242,254,.92) 55%,rgba(238,242,255,.94));color:#0369a1;box-shadow:inset 0 2px 3px rgba(255,255,255,.98),inset 0 -2px 6px rgba(14,165,233,.15),0 6px 16px rgba(14,165,233,.16)}
+.crystal-btn-primary{background:linear-gradient(135deg,rgba(16,185,129,.94),rgba(6,182,212,.92) 55%,rgba(139,92,246,.9));color:#fff;border-color:rgba(255,255,255,.8);box-shadow:inset 0 1.5px 2px rgba(255,255,255,.55),0 7px 18px rgba(16,185,129,.28)}
+.crystal-btn-pink{background:linear-gradient(135deg,#ec4899,#a855f7);color:#fff;border-color:rgba(255,255,255,.78);box-shadow:inset 0 1.5px 2px rgba(255,255,255,.5),0 6px 16px rgba(236,72,153,.26)}
+.crystal-btn-soft{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(248,250,252,.92));color:#475569;border-color:#e2e8f0;box-shadow:inset 0 1.5px 2px rgba(255,255,255,.92),0 3px 10px rgba(15,23,42,.05);padding:8px 10px;font-size:12px}
+
+.emp-select-card{border-radius:18px;padding:12px;border:1.5px solid rgba(255,255,255,.96);box-shadow:0 4px 14px rgba(15,23,42,.04);display:flex;flex-direction:column;gap:8px}
+.emp-select-card.boss-card{background:linear-gradient(155deg,rgba(253,242,248,.94),rgba(255,255,255,.96));border-color:#fbcfe8}
+.emp-select-card.staff-card{background:linear-gradient(155deg,rgba(240,253,250,.94),rgba(240,249,255,.96));border-color:#a5f3fc}
+.emp-form-drawer{background:rgba(255,255,255,.94);border:1.5px dashed #cbd5e1;border-radius:15px;padding:11px;display:flex;flex-direction:column;gap:9px;margin-top:4px}
+
+.emp-rule-bar{display:flex;gap:5px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:rgba(255,255,255,.88);border:1px solid #e2e8f0;border-radius:12px;padding:6px 10px;margin-bottom:9px;font-size:11.2px;font-weight:700;color:#475569}
+
+.emp-connector-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:7px 0;text-align:center}
+.emp-conn-pill{border-radius:12px;padding:6px 3px;font-size:10px;font-weight:800;line-height:1.25;border:1.5px solid;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:inset 0 1px 1px rgba(255,255,255,.85)}
+.emp-conn-clash{background:#fff1f2;color:#be123c;border-color:#fda4af}
+.emp-conn-harmony{background:#ecfdf5;color:#047857;border-color:#6ee7b7}
+.emp-conn-both{background:#fffbeb;color:#b45309;border-color:#fcd34d}
+.emp-conn-neutral{background:#f8fafc;color:#64748b;border-color:#e2e8f0}
+
+.emp-verdict-banner{border-radius:18px;padding:13px 14px;border:1.5px solid;margin-bottom:10px;box-shadow:0 5px 15px rgba(15,23,42,.05)}
+.emp-verdict-great{background:linear-gradient(135deg,#ecfdf5,#e0f2fe);border-color:#6ee7b7;color:#065f46}
+.emp-verdict-good{background:linear-gradient(135deg,#f0fdf4,#fdf2f8);border-color:#86efac;color:#166534}
+.emp-verdict-caution{background:linear-gradient(135deg,#fffbeb,#fff1f2);border-color:#fcd34d;color:#92400e}
+.emp-verdict-warn{background:linear-gradient(135deg,#fff1f2,#fef2f2);border-color:#fda4af;color:#9f1239}
+
+.emp-elem-count-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:8px 0}
+.emp-elem-pill{background:#fff;border:1.5px solid #e2e8f0;border-radius:12px;padding:6px 3px;text-align:center;font-size:11px;font-weight:800}
+.emp-elem-pill.is-yongshen{border-width:2px;box-shadow:0 3px 9px rgba(16,185,129,.18)}
+.emp-elem-pill.is-strong-hit{transform:translateY(-1px);box-shadow:0 4px 12px rgba(236,72,153,.24)}
+
+.emp-detail-card{background:rgba(255,255,255,.97);border:1.5px solid #e2e8f0;border-radius:15px;padding:11px 12px;margin-bottom:8px;font-size:12.5px;line-height:1.6}
+.emp-detail-card.is-clash{border-color:#fda4af;background:linear-gradient(180deg,#fff,#fff1f2)}
+.emp-detail-card.is-harmony{border-color:#6ee7b7;background:linear-gradient(180deg,#fff,#ecfdf5)}
+.emp-detail-card.is-yongshen{border-color:#c4b5fd;background:linear-gradient(180deg,#fff,#faf5ff)}
+.emp-guide-box{border-radius:16px;padding:12px 13px;font-size:12.6px;line-height:1.65;margin-top:8px}
+.emp-guide-do{background:#ecfdf5;border:1.5px solid #6ee7b7;color:#065f46}
+.emp-guide-avoid{background:#fff1f2;border:1.5px solid #fda4af;color:#9f1239}
+.emp-highlight-ys{box-shadow:0 0 0 2px rgba(16,185,129,.45);border-radius:8px;background:rgba(236,253,245,.88)!important}
+
+
+.emp-job-box{background:linear-gradient(155deg,#ffffff 0%,#f0f9ff 55%,#fdf2f8 100%);border:1.5px solid #93c5fd;border-radius:17px;padding:12px 13px;margin:10px 0;box-shadow:0 4px 14px rgba(14,165,233,.08)}
+.emp-job-tags-row{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.emp-job-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:99px;font-size:11.8px;font-weight:800;border:1.5px solid}
+.emp-job-pill-top{background:linear-gradient(135deg,#0284c7,#7c3aed);color:#fff;border-color:#7dd3fc;box-shadow:0 3px 8px rgba(2,132,199,.22)}
+.emp-job-pill-sub{background:#ecfdf5;color:#047857;border-color:#6ee7b7}
+.emp-aptitude-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:8px}
+.emp-aptitude-cell{background:#fff;border:1.5px solid #e2e8f0;border-radius:10px;padding:5px 2px;text-align:center;font-size:9.8px;font-weight:800;line-height:1.25}
+.emp-aptitude-cell.is-top{background:#eff6ff;border-color:#3b82f6;color:#1d4ed8}
+.emp-aptitude-cell.is-fav{border-color:#10b981;background:#ecfdf5;color:#047857}
+.map-search-results{display:none;flex-direction:column;gap:4px;margin-top:6px;max-height:170px;overflow-y:auto;background:#fff;border:1.5px solid #bae6fd;border-radius:12px;padding:6px}
+.map-search-item{padding:7px 9px;border-radius:9px;background:#f8fafc;border:1px solid #e2e8f0;font-size:11.8px;font-weight:700;color:#334155;cursor:pointer;text-align:left;line-height:1.4}
+.map-search-item:hover{background:#e0f2fe;border-color:#7dd3fc;color:#0369a1}
+
+
+.map-mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:4px;margin-bottom:9px}
+.map-mode-btn{padding:8px 6px;border-radius:10px;border:none;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;background:transparent;color:#475569;transition:all .15s}
+.map-mode-btn.active-blue{background:linear-gradient(135deg,#0284c7,#7c3aed);color:#fff;box-shadow:0 3px 8px rgba(2,132,199,.25)}
+.map-mode-btn.active-pink{background:linear-gradient(135deg,#ec4899,#a855f7);color:#fff;box-shadow:0 3px 8px rgba(236,72,153,.25)}
+.photo-stage-wrap{position:relative;width:100%;min-height:270px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;zoom:calc(1 / var(--ui-zoom))}
+.map-shell.is-fullscreen .photo-stage-wrap{flex:1;min-height:0;background:#0f172a}
+.photo-upload-empty{width:100%;padding:34px 16px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;color:#475569}
+.photo-upload-empty:hover{background:#e0f2fe}
+.photo-inner-box{position:relative;width:100%;line-height:0;cursor:crosshair;display:none}
+.map-shell.is-fullscreen .photo-inner-box{max-height:100%;width:auto;max-width:100%}
+.photo-stage-img{width:100%;height:auto;max-height:440px;object-fit:contain;display:block;pointer-events:none;user-select:none}
+.map-shell.is-fullscreen .photo-stage-img{max-height:calc(100vh - 155px);width:auto;max-width:100%;margin:0 auto}
+.photo-overlay-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.photo-toolbar-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;align-items:center}
+.btn-upload-photo{flex:1;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;font-weight:800;padding:10px 12px;border-radius:13px;font-size:12.8px;border:none;cursor:pointer;font-family:inherit;box-shadow:0 4px 12px rgba(139,92,246,.28)}
+
 </style>
 </head>
 <body>
@@ -356,7 +439,7 @@ select.input-field{appearance:none;-webkit-appearance:none;background-image:url(
     <!-- แถบสถานะสมาชิก & ปุ่มเข้าสู่ระบบ / หลังบ้าน อ.ป๊อบ -->
     <div class="member-status-bar" id="memberStatusBar">
         <div class="member-status-info" id="memberStatusInfo">
-            <span>&#128100; ผู้ใช้งานทั่วไป (เข้าใช้หน้า 1–2 ฟรี)</span>
+            <span>&#128736; โหมดทดสอบไฟล์เดี่ยว (เปิดใช้ครบ 5 หน้า)</span>
         </div>
         <div class="member-btn-group" id="memberBtnGroup">
             <button type="button" class="btn-auth-pill" onclick="openAuthModal('login')">เข้าสู่ระบบ / สมัครสมาชิก</button>
@@ -364,10 +447,11 @@ select.input-field{appearance:none;-webkit-appearance:none;background-image:url(
     </div>
 
     <div class="main-nav-tabs">
-        <button type="button" id="tabBtnBazi" class="nav-tab-btn active-bazi" onclick="switchZonePage('bazi')">&#9775; ผูกดวง</button>
-        <button type="button" id="tabBtnTime" class="nav-tab-btn" onclick="switchZonePage('time')">&#9737; ทิศร้าย</button>
-        <button type="button" id="tabBtnSolar" class="nav-tab-btn" onclick="switchZonePage('solar')">&#9728; วัดองศา<span id="lockIconSolar" class="lock-badge">&#128274;</span></button>
-        <button type="button" id="tabBtnXK" class="nav-tab-btn" onclick="switchZonePage('xk')">&#9733; ดาว 9 ยุค<span id="lockIconXK" class="lock-badge">&#128274;</span></button>
+        <button type="button" id="tabBtnBazi" class="nav-tab-btn active-bazi" onclick="switchZonePage('bazi')"><span class="nav-ico">&#9775;</span><span>ผูกดวง</span></button>
+        <button type="button" id="tabBtnTime" class="nav-tab-btn" onclick="switchZonePage('time')"><span class="nav-ico">&#9737;</span><span>ทิศร้าย</span></button>
+        <button type="button" id="tabBtnEmp" class="nav-tab-btn" onclick="switchZonePage('emp')"><span class="nav-ico">&#128188;<span id="lockIconEmp" class="lock-badge" style="display:none">&#128274;</span></span><span>พนักงาน</span></button>
+        <button type="button" id="tabBtnSolar" class="nav-tab-btn" onclick="switchZonePage('solar')"><span class="nav-ico">&#9728;<span id="lockIconSolar" class="lock-badge" style="display:none">&#128274;</span></span><span>วัดองศา</span></button>
+        <button type="button" id="tabBtnXK" class="nav-tab-btn" onclick="switchZonePage('xk')"><span class="nav-ico">&#9733;<span id="lockIconXK" class="lock-badge" style="display:none">&#128274;</span></span><span>ดาว 9 ยุค</span></button>
     </div>
 
     <!-- ==================== หน้า 1: ผูกดวงจีน + เทียบดวงคู่ ==================== -->
@@ -496,7 +580,7 @@ select.input-field{appearance:none;-webkit-appearance:none;background-image:url(
                     <div class="section-head" style="margin-bottom:6px"><span class="section-title" style="font-size:13px" id="dayun12Header">• เสาวัยจร 12 เสา</span><span class="section-sub">แตะที่เสาเพื่อเลือกดู</span></div>
                     <div class="rtl-scroll-wrapper"><div id="dayun12Grid" class="rtl-row-12"></div></div>
                 </div>
-                <div class="luck-section-block">
+                <div class="luck-section-block" style="margin-bottom:0">
                     <div class="section-head" style="margin-bottom:6px">
                         <span class="section-title" style="font-size:13px" id="liunian6Header">• เสาปีจร 6 เสา</span>
                         <div style="display:flex;gap:4px">
@@ -507,50 +591,12 @@ select.input-field{appearance:none;-webkit-appearance:none;background-image:url(
                     </div>
                     <div id="liunian6Grid" class="rtl-row-6"></div>
                 </div>
-                <div class="luck-section-block">
-                    <div class="section-head" style="margin-bottom:6px">
-                        <span class="section-title" style="font-size:13px" id="liuyue6Header">• เสาเดือนจร 6 เสา</span>
-                        <div style="display:flex;gap:4px">
-                            <button type="button" id="btnHalfYear2" class="mini-toggle-btn" onclick="setMonthHalf(1)">ครึ่งปีหลัง (7–12)</button>
-                            <button type="button" id="btnHalfYear1" class="mini-toggle-btn active" onclick="setMonthHalf(0)">ครึ่งปีแรก (1–6)</button>
-                        </div>
-                    </div>
-                    <div id="liuyue6Grid" class="rtl-row-6"></div>
-                </div>
-                <div class="luck-section-block">
-                    <div class="section-head" style="margin-bottom:6px">
-                        <span class="section-title" style="font-size:13px" id="liuri6Header">• เสาวันจร 6 วัน (流日)</span>
-                        <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap">
-                            <button type="button" class="mini-toggle-btn" onclick="shiftLiuriPage(6)">&lt;&lt; 6 วันถัดไป</button>
-                            <button type="button" class="mini-toggle-btn" onclick="resetLiuriToToday()">วันนี้</button>
-                            <button type="button" class="mini-toggle-btn" onclick="shiftLiuriPage(-6)">6 วันก่อน &gt;&gt;</button>
-                        </div>
-                    </div>
-                    <div style="margin-bottom:8px;display:flex;gap:6px;align-items:center">
-                        <span style="font-size:11.5px;font-weight:700;color:#475569;white-space:nowrap">เลือกวันที่จร:</span>
-                        <input type="date" id="transitDateInput" onchange="onTransitDatePickerChange()" class="input-field" style="min-height:36px!important;height:36px!important;font-size:13px!important;flex:1">
-                    </div>
-                    <div id="liuri6Grid" class="rtl-row-6"></div>
-                </div>
-                <div class="luck-section-block" style="margin-bottom:0">
-                    <div class="section-head" style="margin-bottom:6px">
-                        <span class="section-title" style="font-size:13px" id="liushi12Header">• เสายามจร 12 ยาม (流時 • xx.01–xx.00)</span>
-                        <span class="section-sub">เลื่อนซ้าย-ขวา • แตะเลือกยาม</span>
-                    </div>
-                    <div class="rtl-scroll-wrapper"><div id="liushi12Grid" class="rtl-row-12"></div></div>
-                </div>
             </div>
 
             <div class="liquid-glass footer-card" style="display:flex;flex-direction:column;gap:12px">
                 <div><div class="section-head" style="margin-bottom:5px"><span class="section-title" id="dayunTitle">• วัยจรที่เลือก</span><span id="dayunBadge" class="badge-top" style="background:#fff;border:1px solid #fbcfe8">วัยจร</span></div><p id="dayunSummary" class="summary-text"></p></div>
                 <hr style="border:0;border-top:1px solid rgba(244,114,182,.35)">
                 <div><div class="section-head" style="margin-bottom:5px"><span class="section-title" id="liunianTitle">• ปีจรที่เลือกดู</span><span id="liunianBadge" class="badge-top" style="background:#fff;border:1px solid #fbcfe8">ปีจร</span></div><p id="liunianSummary" class="summary-text"></p></div>
-                <hr style="border:0;border-top:1px solid rgba(244,114,182,.35)">
-                <div><div class="section-head" style="margin-bottom:5px"><span class="section-title" id="liuyueTitle">• เดือนจรที่เลือกดู</span><span id="liuyueBadge" class="badge-top" style="background:#fff;border:1px solid #fbcfe8">เดือนจร</span></div><p id="liuyueSummary" class="summary-text"></p></div>
-                <hr style="border:0;border-top:1px solid rgba(244,114,182,.35)">
-                <div><div class="section-head" style="margin-bottom:5px"><span class="section-title" id="liuriTitle">• วันจรที่เลือกดู</span><span id="liuriBadge" class="badge-top" style="background:#fff;border:1px solid #fbcfe8">วันจร</span></div><p id="liuriSummary" class="summary-text"></p></div>
-                <hr style="border:0;border-top:1px solid rgba(244,114,182,.35)">
-                <div><div class="section-head" style="margin-bottom:5px"><span class="section-title" id="liushiTitle">• ยามจรที่เลือกดู</span><span id="liushiBadge" class="badge-top" style="background:#fff;border:1px solid #fbcfe8">ยามจร</span></div><p id="liushiSummary" class="summary-text"></p></div>
             </div>
         </div>
 
@@ -603,7 +649,7 @@ select.input-field{appearance:none;-webkit-appearance:none;background-image:url(
     <!-- ==================== หน้า 2: ทิศร้าย & ดาวเหิน 9 ยุค + ซ้อนแผนที่ดาวเทียม ==================== -->
     <div id="pageZoneTime" class="page-section" style="display:none">
         <div class="zone-time-glass" style="display:flex;flex-direction:column;gap:13px">
-            <div class="section-head" style="border-bottom:2px solid #bae6fd;padding-bottom:8px;margin-bottom:2px"><span class="section-title text-sky">&#9737; โซนทิศร้ายของกาลเวลา &amp; ดาวเหิน 9 ยุค</span></div>
+            <div class="section-head" style="border-bottom:2px solid #bae6fd;padding-bottom:8px;margin-bottom:2px"><span class="section-title text-sky">&#9737; โซนทิศร้ายของกาลเวลา</span></div>
             <div class="form-stack">
                 <div class="grid-2">
                     <div><label class="label"><span>• ระบุวัน</span><span id="nowBeYearHint" class="be-year-pill-blue">ค.ศ. (พ.ศ.)</span></label><input type="date" id="nowDate" class="input-field input-field-blue"></div>
@@ -615,7 +661,7 @@ select.input-field{appearance:none;-webkit-appearance:none;background-image:url(
                 </div>
                 <div id="nowDateConfirm" class="confirm-bar confirm-bar-blue">เวลาปัจจุบัน</div>
                 <div class="btn-row">
-                    <button type="button" onclick="calculateTimeEnergy()" class="liquid-btn liquid-btn-blue" style="flex:2">• คำนวณทิศร้าย &amp; ดาวเหิน</button>
+                    <button type="button" onclick="calculateTimeEnergy()" class="liquid-btn liquid-btn-blue" style="flex:2">• คำนวณทิศร้าย</button>
                     <button type="button" onclick="setToCurrentRealTime()" class="btn-secondary btn-secondary-blue" style="flex:1">เวลาปัจจุบัน</button>
                 </div>
             </div>
@@ -626,22 +672,7 @@ select.input-field{appearance:none;-webkit-appearance:none;background-image:url(
             </div>
 
             <div class="liquid-glass" style="padding:13px">
-                <div class="section-head" style="margin-bottom:6px">
-                    <div>
-                        <span class="section-title text-purple">• ผังดาวเหิน 9 ยุค (ประจำปี &amp; ประจำเดือน)</span>
-                        <div class="section-sub" id="flyingStarSubtitle">ทิศใต้อยู่ด้านบน • ตัวใหญ่ = ดาวประจำปี • ป้ายเล็ก = ดาวประจำเดือน</div>
-                    </div>
-                </div>
-                <div id="flyingStarGrid" class="loshu-grid"></div>
-                <div class="map-legend-row" style="margin-top:8px">
-                    <span style="color:#e11d48">&#9632; 5 เบญจภูต (ห้ามกระตุ้น)</span>
-                    <span style="color:#d97706">&#9632; 2 ดาวป่วย</span>
-                    <span style="color:#059669">&#9632; 9, 8, 1, 6 ดาวมงคล</span>
-                </div>
-            </div>
-
-            <div class="liquid-glass" style="padding:13px">
-                <div class="section-head" style="margin-bottom:4px"><span class="section-title text-sky">• เข็มทิศทิศร้ายซาสัวะ / แตกหัก / เบญจภูต / ไท้ส่วย</span></div>
+                <div class="section-head" style="margin-bottom:4px"><span class="section-title text-sky">• ผังแสดงทิศร้ายปัจจุบัน</span></div>
                 <div class="compass-container">
                     <svg viewBox="0 0 400 400" id="compassSvg">
                         <circle cx="200" cy="200" r="192" fill="#fff" stroke="#d97706" stroke-width="1.5"/>
@@ -654,25 +685,67 @@ select.input-field{appearance:none;-webkit-appearance:none;background-image:url(
                         <circle cx="200" cy="200" r="5" fill="#e11d48"/>
                     </svg>
                 </div>
-                <div id="badDirSummaryBox" class="bad-dir-summary" style="margin-top:10px">กำลังคำนวณทิศร้าย...</div>
             </div>
 
             <div class="liquid-glass" style="padding:14px">
                 <div class="section-head" style="border-bottom:2px solid #bae6fd;padding-bottom:7px;margin-bottom:9px">
-                    <span class="section-title text-sky">• ซ้อนโซนทิศร้ายลงบนแผนที่ดาวเทียม</span>
+                    <span class="section-title text-sky">• ซ้อนโซนทิศร้ายลงบนแผนที่ / รูปแปลนบ้าน</span>
                     <div style="display:flex;gap:4px;flex-wrap:wrap">
                         <button type="button" class="mini-toggle-btn mini-toggle-btn-blue" id="btnBadMapScope" onclick="toggleBadMapScope()">โหมด: ปี+เดือน</button>
                         <button type="button" class="mini-toggle-btn" style="border-color:#c084fc;color:#7e22ce" onclick="toggleBadMapFullscreen()">ขยายเต็มจอ</button>
                     </div>
                 </div>
-                <button type="button" onclick="detectBadDirGPS()" class="liquid-btn-gps" style="margin-bottom:9px;padding:11px;font-size:13.5px">&#9737; พิกัดปัจจุบัน (ซูมดูหลังคาบ้าน &amp; โซนทิศร้าย)</button>
+                <div class="map-mode-tabs">
+                    <button type="button" id="btnBadModeMap" class="map-mode-btn active-blue" onclick="setBadDirViewMode('map')">&#127758; แผนที่ Google (ภาษาไทย)</button>
+                    <button type="button" id="btnBadModePhoto" class="map-mode-btn" onclick="setBadDirViewMode('photo')">&#128444;&#65039; อัปโหลดรูปแผนที่ / แปลนบ้าน</button>
+                </div>
+
+                <!-- แผงควบคุมโหมดแผนที่ Google -->
+                <div id="badMapModeControls">
+                    <div style="display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap">
+                        <button type="button" id="btnBadLayerHybrid" class="mini-toggle-btn mini-toggle-btn-blue active" onclick="setBadMapLayer('hybrid')">Google ดาวเทียม+ชื่อ</button>
+                        <button type="button" id="btnBadLayerSat" class="mini-toggle-btn mini-toggle-btn-blue" onclick="setBadMapLayer('sat')">ดาวเทียมล้วน</button>
+                        <button type="button" id="btnBadLayerRoad" class="mini-toggle-btn mini-toggle-btn-blue" onclick="setBadMapLayer('road')">แผนที่ถนน</button>
+                    </div>
+                    <button type="button" id="btnBadDirGps" onclick="detectBadDirGPS()" class="liquid-btn-gps" style="margin-bottom:8px;padding:10px;font-size:13px">&#9737; พิกัดปัจจุบัน (ใช้ได้ดีบนมือถือผ่าน https://)</button>
+                    <div style="margin-bottom:8px">
+                        <div style="display:flex;gap:6px">
+                            <input type="text" id="badMapSearchInput" onkeydown="if(event.key==='Enter'){event.preventDefault();searchBadDirMapLocation()}" placeholder="พิมพ์ชื่อหมู่บ้าน / ถนน / หรือวางพิกัด Google Maps..." class="input-field input-field-blue" style="flex:1;min-height:40px!important;height:40px!important;font-size:12.8px!important">
+                            <button type="button" onclick="searchBadDirMapLocation()" class="btn-save-device" style="height:40px;font-size:12px;padding:0 12px">ค้นหา</button>
+                        </div>
+                        <div id="badMapSearchResults" class="map-search-results"></div>
+                    </div>
+                </div>
+
+                <!-- แผงควบคุมโหมดอัปโหลดรูป/แปลนบ้าน -->
+                <div id="badPhotoModeControls" style="display:none">
+                    <div class="photo-toolbar-row">
+                        <input type="file" id="badPhotoInput" accept="image/*" style="display:none" onchange="onBadPhotoFileSelected(event)">
+                        <button type="button" class="btn-upload-photo" onclick="document.getElementById('badPhotoInput').click()">&#128247; เลือกรูปแคป Google Maps หรือแปลนบ้าน</button>
+                        <button type="button" class="btn-secondary btn-secondary-blue" style="padding:8px 11px;font-size:12px" onclick="resetBadPhotoCenter()">วางกลางรูป</button>
+                    </div>
+                </div>
+
                 <div class="confirm-bar confirm-bar-blue" id="badMapStatus" style="margin-bottom:8px;font-size:11.8px">แตะหรือลากหมุดบนแผนที่เพื่อวางจุดกลางบ้าน ดูโซนทิศร้ายจริง</div>
                 <div class="map-shell" id="badMapShell" style="border-color:#7dd3fc">
                     <button type="button" class="map-fs-close" onclick="toggleBadMapFullscreen()">ย่อแผนที่ X</button>
                     <div id="badDirLiveMap" class="map-canvas"></div>
+                    <div id="badPhotoStage" class="photo-stage-wrap" style="display:none">
+                        <div id="badPhotoEmpty" class="photo-upload-empty" onclick="document.getElementById('badPhotoInput').click()">
+                            <div style="font-size:36px">&#128444;&#65039;</div>
+                            <div style="font-size:13.5px;font-weight:800;color:#0369a1">แตะตรงนี้เพื่ออัปโหลดรูปแคป Google Maps หรือแปลนบ้าน</div>
+                            <div style="font-size:11.5px;color:#64748b">แคปภาพหลังคาบ้านจากแอป Google Maps (ทิศเหนืออยู่บนตรงเป๊ะ) แล้วลากวางจุดกลางบ้านได้ทันที</div>
+                        </div>
+                        <div id="badPhotoInner" class="photo-inner-box">
+                            <img id="badPhotoImg" class="photo-stage-img" alt="Floor plan">
+                            <svg id="badPhotoSvg" class="photo-overlay-svg"></svg>
+                        </div>
+                    </div>
                     <div class="map-fs-controls">
-                        <div class="slider-row"><span>รัศมีโซน:</span><input type="range" id="badMapRadiusSlider" min="15" max="150" value="45" oninput="updateBadDirMapOverlay()"><span id="badMapRadiusVal">45 ม.</span></div>
-                        <div class="slider-row"><span>ความชัดสี:</span><input type="range" id="badMapOpacitySlider" min="15" max="75" value="38" oninput="updateBadDirMapOverlay()"><span id="badMapOpacityVal">38%</span></div>
+                        <div class="slider-row" id="badMapRadiusRow"><span>รัศมีโซน:</span><input type="range" id="badMapRadiusSlider" min="15" max="150" value="45" oninput="updateBadDirMapOverlay()"><span id="badMapRadiusVal">45 ม.</span></div>
+                        <div class="slider-row" id="badPhotoScaleRow" style="display:none"><span>ขนาดวงผัง:</span><input type="range" id="badPhotoScaleSlider" min="30" max="140" value="80" oninput="renderBadPhotoOverlay()"><span id="badPhotoScaleVal">80%</span></div>
+                        <div class="slider-row"><span>ความชัดสี:</span><input type="range" id="badMapOpacitySlider" min="15" max="75" value="38" oninput="updateBadDirMapOverlay();renderBadPhotoOverlay()"><span id="badMapOpacityVal">38%</span></div>
+                        <div class="slider-row" id="badPhotoNorthRow" style="display:none"><span>หมุนทิศเหนือ (0°):</span><input type="range" id="badPhotoNorthSlider" min="0" max="359" value="0" oninput="renderBadPhotoOverlay()"><span id="badPhotoNorthVal">0°</span><button type="button" class="mini-toggle-btn mini-toggle-btn-blue" style="padding:2px 7px;font-size:10px" onclick="document.getElementById('badPhotoNorthSlider').value=0;renderBadPhotoOverlay()">0°</button></div>
                     </div>
                 </div>
                 <div class="map-legend-row">
@@ -684,7 +757,162 @@ select.input-field{appearance:none;-webkit-appearance:none;background-image:url(
         </div>
     </div>
 
-    <!-- ==================== หน้า 3: วัดองศาแดด + ผัง 24 ภูเขาซ้อนหลังคา + บันทึกเคสหน้างาน ==================== -->
+    <!-- ==================== หน้า 3: เทียบดวงพนักงาน (เจ้านาย vs ลูกน้อง) ==================== -->
+    <div id="pageZoneEmp" class="page-section" style="display:none">
+        <div class="zone-emp-glass">
+            <div class="section-head" style="border-bottom:2px solid #a7f3d0;padding-bottom:8px;margin-bottom:11px">
+                <div>
+                    <span class="section-title" style="color:#0f766e">&#128188; เทียบดวงพนักงาน (เจ้านาย vs ลูกน้อง)</span>
+                    <div class="section-sub">เทียบดวงเสาต่อเสา (ปี–เดือน–วัน–ยาม) + ตรวจธาตุส่งเสริมดวงเจ้านาย</div>
+                </div>
+                <button type="button" class="mini-toggle-btn" onclick="swapEmpBossAndStaff()" title="สลับฝั่งเจ้านายกับพนักงาน">&#8645; สลับฝั่ง</button>
+            </div>
+
+            <!-- ปุ่มคริสตัลเลือกดวงเจ้านาย & ดวงพนักงาน -->
+            <div class="grid-2" style="margin-bottom:11px">
+                <button type="button" class="crystal-btn crystal-btn-boss" onclick="openEmpPickerModal('boss')">&#128081; เลือกดวงตนเอง (เจ้านาย)</button>
+                <button type="button" class="crystal-btn crystal-btn-emp" onclick="openEmpPickerModal('emp')">&#128100; เลือกดวงพนักงาน</button>
+            </div>
+
+            <!-- การ์ดฝั่งเจ้านาย -->
+            <div class="emp-select-card boss-card" style="margin-bottom:10px">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+                    <span style="font-size:12.8px;font-weight:800;color:#be185d">&#128081; ดวงเจ้านาย (เจ้าของบริษัท)</span>
+                    <div style="display:flex;gap:5px;flex-wrap:wrap">
+                        <button type="button" class="mini-toggle-btn" onclick="useMainChartForEmp('boss')">ดึงจากหน้า 1</button>
+                        <button type="button" class="mini-toggle-btn" id="btnToggleBossDrawer" onclick="toggleEmpFormPanel('boss')">+ ผูกดวงใหม่</button>
+                    </div>
+                </div>
+                <div id="empBossSummaryBar" class="confirm-bar" style="font-size:12px;text-align:left">กำลังโหลดดวงเจ้านายจากหน้าผูกดวงหลัก...</div>
+                <div>
+                    <div style="font-size:11px;font-weight:800;color:#9d174d;margin-bottom:3px">• ลักษณะดวง &amp; ธาตุส่งเสริมดวงเจ้านาย (แตะปรับเลือกเองได้):</div>
+                    <select id="empBossStructureOverride" onchange="onEmpBossStructureChange()" class="input-field" style="min-height:36px!important;height:36px!important;font-size:12.2px!important;margin-bottom:5px">
+                        <option value="auto" selected>• วิเคราะห์ลักษณะดวงเจ้านายอัตโนมัติ (หรืออิงหน้า 1)</option>
+                        <option value="normal_strong">• ปรับเป็น: ดวงธาตุประจำตัวแข็งแรง (มีกำลังมาก)</option>
+                        <option value="normal_weak">• ปรับเป็น: ดวงธาตุประจำตัวอ่อน (ต้องการธาตุเสริมกำลัง)</option>
+                        <option value="normal_balanced">• ปรับเป็น: ดวงสมดุลปานกลาง</option>
+                        <option value="dominant_new">• ปรับเป็น: ดวงพลังธาตุประจำตัวโดดเด่นมาก</option>
+                        <option value="two_elements">• ปรับเป็น: ดวง 2 ธาตุหลักเกื้อหนุนกัน</option>
+                        <option value="follow_wealth_power">• ปรับเป็น: ดวงเด่นตามกระแสโชคลาภและการบริหาร</option>
+                        <option value="follow_output">• ปรับเป็น: ดวงเด่นตามกระแสไอเดียและผลงาน</option>
+                    </select>
+                    <div class="yongshen-check-row" id="empBossYongBar">
+                        <span class="yong-chip" data-elem="ไม้" onclick="toggleEmpBossYongShen('ไม้')">ไม้</span>
+                        <span class="yong-chip" data-elem="ไฟ" onclick="toggleEmpBossYongShen('ไฟ')">ไฟ</span>
+                        <span class="yong-chip" data-elem="ดิน" onclick="toggleEmpBossYongShen('ดิน')">ดิน</span>
+                        <span class="yong-chip" data-elem="ทอง" onclick="toggleEmpBossYongShen('ทอง')">ทอง</span>
+                        <span class="yong-chip" data-elem="น้ำ" onclick="toggleEmpBossYongShen('น้ำ')">น้ำ</span>
+                        <button type="button" class="mini-toggle-btn" onclick="resetEmpBossYongShen()" style="font-size:10.5px">รีเซ็ตอัตโนมัติ</button>
+                    </div>
+                </div>
+                <!-- ฟอร์มผูกดวงเจ้านายใหม่ -->
+                <div id="empBossFormDrawer" class="emp-form-drawer" style="display:none;border-color:#f9a8d4">
+                    <div style="font-size:12px;font-weight:800;color:#be185d">กรอกวันเดือนปีเกิดเจ้านาย (ผูกดวงใหม่)</div>
+                    <div><label class="label">• ชื่อเจ้านาย / เจ้าของบริษัท</label><input type="text" id="empBossName" placeholder="เช่น คุณต้น (เจ้าของบริษัท)" oninput="onEmpManualInput('boss')" class="input-field"></div>
+                    <div class="grid-2">
+                        <div><label class="label"><span>• วันเกิด</span><span id="empBossBeHint" class="be-year-pill">ค.ศ. (พ.ศ.)</span></label><input type="date" id="empBossDate" onchange="onEmpManualInput('boss')" class="input-field"></div>
+                        <div><label class="label">• เวลาเกิด</label><input type="time" id="empBossTime" onchange="onEmpManualInput('boss')" class="input-field"></div>
+                    </div>
+                    <div class="grid-3">
+                        <div><label class="label">• เพศ</label><select id="empBossGender" onchange="onEmpManualInput('boss')" class="input-field text-purple"><option value="male">ชาย</option><option value="female">หญิง</option></select></div>
+                        <div><label class="label">• ตัดวัน</label><select id="empBossDayCut" onchange="onEmpManualInput('boss')" class="input-field text-pink"><option value="2301">23.01 น.</option><option value="0001">00.01 น.</option></select></div>
+                        <div><label class="label">• ตัดปี</label><select id="empBossYearCut" onchange="onEmpManualInput('boss')" class="input-field text-purple"><option value="dongzhi">22 ธ.ค. (ตงจื้อ)</option><option value="lichun">4 ก.พ. (ลี่ชุน)</option><option value="jan1">1 ม.ค.</option></select></div>
+                    </div>
+                    <div class="btn-row">
+                        <button type="button" class="crystal-btn crystal-btn-boss" style="flex:1" onclick="saveEmpFormToDevice('boss')">&#128190; บันทึกดวงเจ้านายลงเครื่อง</button>
+                        <button type="button" class="crystal-btn crystal-btn-soft" style="flex:0 0 auto;width:auto" onclick="toggleEmpFormPanel('boss',false)">พับเก็บ</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- การ์ดฝั่งพนักงาน -->
+            <div class="emp-select-card staff-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+                    <span style="font-size:12.8px;font-weight:800;color:#0369a1">&#128100; ดวงพนักงาน / ลูกน้อง</span>
+                    <div style="display:flex;gap:5px;flex-wrap:wrap">
+                        <button type="button" class="mini-toggle-btn mini-toggle-btn-blue" onclick="openEmpPickerModal('emp')">เลือกที่บันทึกไว้</button>
+                        <button type="button" class="mini-toggle-btn mini-toggle-btn-blue active" id="btnToggleStaffDrawer" onclick="toggleEmpFormPanel('emp')">ซ่อนฟอร์ม</button>
+                    </div>
+                </div>
+                <div id="empStaffSummaryBar" class="confirm-bar confirm-bar-blue" style="font-size:12px;text-align:left">เลือกพนักงานที่เคยผูกดวงไว้ หรือกรอกวันเกิดด้านล่างเพื่อผูกดวงใหม่</div>
+
+                <!-- ฟอร์มผูกดวงพนักงานใหม่ -->
+                <div id="empStaffFormDrawer" class="emp-form-drawer" style="border-color:#7dd3fc">
+                    <div class="grid-2">
+                        <div><label class="label">• ชื่อพนักงาน / ลูกน้อง</label><input type="text" id="empStaffName" placeholder="เช่น น้องเมย์, คุณบอย" oninput="onEmpManualInput('emp')" class="input-field input-field-blue"></div>
+                        <div><label class="label">• ตำแหน่ง / แผนก</label><input type="text" id="empStaffRole" placeholder="เช่น ฝ่ายขาย, บัญชี, เลขา" oninput="updateEmpAnalysis()" class="input-field input-field-blue"></div>
+                    </div>
+                    <div class="grid-2">
+                        <div><label class="label"><span>• วันเกิดพนักงาน</span><span id="empStaffBeHint" class="be-year-pill-blue">ค.ศ. (พ.ศ.)</span></label><input type="date" id="empStaffDate" onchange="onEmpManualInput('emp')" class="input-field input-field-blue"></div>
+                        <div><label class="label">• เวลาเกิด</label><input type="time" id="empStaffTime" onchange="onEmpManualInput('emp')" class="input-field input-field-blue"></div>
+                    </div>
+                    <div class="grid-3">
+                        <div><label class="label">• เพศ</label><select id="empStaffGender" onchange="onEmpManualInput('emp')" class="input-field input-field-blue text-purple"><option value="female">หญิง</option><option value="male">ชาย</option></select></div>
+                        <div><label class="label">• ตัดวัน</label><select id="empStaffDayCut" onchange="onEmpManualInput('emp')" class="input-field input-field-blue text-pink"><option value="2301">23.01 น.</option><option value="0001">00.01 น.</option></select></div>
+                        <div><label class="label">• ตัดปี</label><select id="empStaffYearCut" onchange="onEmpManualInput('emp')" class="input-field input-field-blue text-purple"><option value="dongzhi">22 ธ.ค. (ตงจื้อ)</option><option value="lichun">4 ก.พ. (ลี่ชุน)</option><option value="jan1">1 ม.ค.</option></select></div>
+                    </div>
+                    <label style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#0369a1;cursor:pointer;padding:2px">
+                        <input type="checkbox" id="empUnknownHourChk" onchange="updateEmpAnalysis()" style="width:16px;height:16px;accent-color:#0284c7">
+                        <span>ไม่ทราบเวลาเกิดพนักงาน (เทียบเฉพาะ เสาปี–เสาเดือน–เสาวัน)</span>
+                    </label>
+                    <div class="btn-row">
+                        <button type="button" class="crystal-btn crystal-btn-primary" style="flex:1.4" onclick="updateEmpAnalysis()">&#9775; เทียบดวงพนักงานทันที</button>
+                        <button type="button" class="crystal-btn crystal-btn-emp" style="flex:1" onclick="saveEmpFormToDevice('emp')">&#128190; บันทึกดวงพนักงาน</button>
+                    </div>
+                </div>
+            </div>
+            <div id="empToastAlert" class="copy-alert" style="margin-top:9px">ดำเนินการเรียบร้อยแล้ว!</div>
+        </div>
+
+        <!-- การ์ดแสดง 4 เสา เทียบเสาต่อเสา -->
+        <div class="liquid-glass">
+            <div class="section-head" style="border-bottom:2px solid #e0f2fe;padding-bottom:7px;margin-bottom:8px">
+                <span class="section-title" style="color:#0f766e">• ผังเทียบดวง 4 เสา (เทียบเสาต่อเสา ไม่เทียบข้ามเสา)</span>
+                <span style="font-size:10.5px;font-weight:800;color:#059669;background:#ecfdf5;padding:3px 8px;border-radius:99px;border:1px solid #a7f3d0">กรอบเขียว = ธาตุส่งเสริมดวงเจ้านาย</span>
+            </div>
+            <div class="emp-rule-bar">
+                <span>• เกณฑ์เทียบความเข้ากันได้:</span>
+                <div style="display:flex;gap:4px">
+                    <button type="button" id="btnEmpRuleBoth" class="mini-toggle-btn mini-toggle-btn-blue active" onclick="setEmpCompareRuleMode('both')">ธาตุบน + นักษัตรล่าง</button>
+                    <button type="button" id="btnEmpRuleBranch" class="mini-toggle-btn mini-toggle-btn-blue" onclick="setEmpCompareRuleMode('branch')">เฉพาะปีนักษัตร</button>
+                </div>
+            </div>
+            <div style="font-size:12px;font-weight:800;color:#be185d;margin-bottom:5px" id="empGridLabelBoss">&#128081; ดวงเจ้านาย</div>
+            <div id="empGridBoss" class="grid-4"></div>
+
+            <!-- แถบเชื่อม เสาต่อเสา (ยาม | วัน | เดือน | ปี) -->
+            <div id="empPillarConnectorRow" class="emp-connector-grid"></div>
+
+            <div style="font-size:12px;font-weight:800;color:#0369a1;margin-bottom:5px" id="empGridLabelStaff">&#128100; ดวงพนักงาน</div>
+            <div id="empGridStaff" class="grid-4"></div>
+        </div>
+
+        <!-- การ์ดผลวิเคราะห์ & คู่มือการมอบหมายงาน -->
+        <div class="liquid-glass footer-card">
+            <div class="section-head" style="border-bottom:2px solid #fbcfe8;padding-bottom:7px;margin-bottom:9px">
+                <span class="section-title text-pink">• คำทำนายการส่งเสริม &amp; แนวทางการใช้งานพนักงาน</span>
+                <button type="button" class="mini-toggle-btn" onclick="copyEmpSummary()">&#128203; คัดลอกผลเทียบดวง</button>
+            </div>
+            <div id="empVerdictBanner" class="emp-verdict-banner emp-verdict-good">กำลังวิเคราะห์...</div>
+
+            <div style="font-size:12px;font-weight:800;color:#475569;margin-bottom:4px">• จำนวนธาตุทั้ง 5 ในดวงพนักงาน (นับรวมทุกหลัก — เกณฑ์หนุนดวง 3 ตัวขึ้นไป):</div>
+            <div id="empElemCountRow" class="emp-elem-count-row"></div>
+            <div id="empYongShenInsightBox"></div>
+
+            <div id="empJobFitBox"></div>
+
+            <div style="font-size:12.5px;font-weight:800;color:#334155;margin:10px 0 6px">• ผลเทียบดวงเสาต่อเสา (ปี–เดือน–วัน–ยาม):</div>
+            <div id="empPillarCardsBox"></div>
+
+            <div id="empActionGuideBox"></div>
+
+            <div style="margin-top:11px">
+                <button type="button" class="crystal-btn crystal-btn-pink" onclick="copyEmpSummary()">&#128203; คัดลอกสรุปผลเทียบดวงพนักงานส่ง LINE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== หน้า 4: วัดองศาแดด + ผัง 24 ภูเขาซ้อนหลังคา + บันทึกเคสหน้างาน ==================== -->
     <div id="pageZoneSolar" class="page-section" style="display:none">
         <div class="zone-solar-glass">
             <div class="section-head" style="border-bottom:2px solid #fde68a;padding-bottom:8px;margin-bottom:10px">
@@ -733,27 +961,43 @@ select.input-field{appearance:none;-webkit-appearance:none;background-image:url(
 
         <div class="liquid-glass">
             <div class="section-head" style="border-bottom:2px solid #fce7f3;padding-bottom:8px;margin-bottom:10px">
-                <span class="section-title text-pink">• แผนที่ดาวเทียม &amp; ผัง 24 ภูเขาซ้อนหลังคา</span>
+                <span class="section-title text-pink">• แผนที่ดาวเทียม / รูปแปลนบ้าน &amp; ผัง 24 ภูเขา</span>
                 <button type="button" class="mini-toggle-btn" style="border-color:#c084fc;color:#7e22ce" onclick="toggleSolarMapFullscreen()">ขยายเต็มจอ</button>
             </div>
 
-            <button type="button" id="btnCurrentLocationHero" onclick="detectSolarGPS()" class="liquid-btn-gps" style="margin-bottom:10px">
-                &#9737; พิกัดปัจจุบัน (ซูมหลังคาบ้านที่ยืนอยู่ + ดึง GPS อัตโนมัติ)
-            </button>
+            <div class="map-mode-tabs">
+                <button type="button" id="btnSolarModeMap" class="map-mode-btn active-pink" onclick="setSolarViewMode('map')">&#127758; แผนที่ Google (ภาษาไทย)</button>
+                <button type="button" id="btnSolarModePhoto" class="map-mode-btn" onclick="setSolarViewMode('photo')">&#128444;&#65039; อัปโหลดรูปแผนที่ / แปลนบ้าน</button>
+            </div>
+
+            <div id="solarMapModeTop">
+                <button type="button" id="btnCurrentLocationHero" onclick="detectSolarGPS()" class="liquid-btn-gps" style="margin-bottom:9px">
+                    &#9737; พิกัดปัจจุบัน (ซูมหลังคาบ้านที่ยืนอยู่ + ดึง GPS อัตโนมัติ)
+                </button>
+            </div>
+
+            <div id="solarPhotoModeTop" style="display:none">
+                <div class="photo-toolbar-row">
+                    <input type="file" id="solarPhotoInput" accept="image/*" style="display:none" onchange="onSolarPhotoFileSelected(event)">
+                    <button type="button" class="btn-upload-photo" onclick="document.getElementById('solarPhotoInput').click()">&#128247; เลือกรูปแคป Google Maps หรือแปลนบ้าน</button>
+                    <button type="button" class="btn-secondary" style="padding:8px 11px;font-size:12px" onclick="resetSolarPhotoCenter()">วางกลางรูป</button>
+                </div>
+            </div>
 
             <div style="display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap;justify-content:space-between;align-items:center">
-                <div style="display:flex;gap:4px;flex-wrap:wrap">
-                    <button type="button" id="btnLayerHybrid" class="mini-toggle-btn active" onclick="setSolarMapLayer('hybrid')">ดาวเทียม+ชื่อ</button>
+                <div id="solarMapLayerBtns" style="display:flex;gap:4px;flex-wrap:wrap">
+                    <button type="button" id="btnLayerHybrid" class="mini-toggle-btn active" onclick="setSolarMapLayer('hybrid')">Google ดาวเทียม+ชื่อ</button>
                     <button type="button" id="btnLayerSat" class="mini-toggle-btn" onclick="setSolarMapLayer('sat')">ดาวเทียมล้วน</button>
+                    <button type="button" id="btnLayerRoad" class="mini-toggle-btn" onclick="setSolarMapLayer('road')">แผนที่ถนน</button>
                 </div>
                 <div style="display:flex;gap:4px;flex-wrap:wrap">
-                    <button type="button" id="btnSolar2PtMode" class="mini-toggle-btn mini-toggle-btn-blue" onclick="toggleSolar2PtMode()">วัดจากแผนที่ 2 จุด: ปิด</button>
+                    <button type="button" id="btnSolar2PtMode" class="mini-toggle-btn mini-toggle-btn-blue" onclick="toggleSolar2PtMode()">วัดแนว 2 จุด: ปิด</button>
                     <button type="button" id="btnToggle24Mtn" class="mini-toggle-btn mini-toggle-btn-amber active" onclick="toggleSolar24MtnOverlay()">ผัง 24 ภูเขา: เปิด</button>
                     <button type="button" id="btnToggleMapLines" class="mini-toggle-btn" onclick="toggleSolarMapRays()">เส้น: เปิด</button>
                 </div>
             </div>
 
-            <!-- แผงควบคุมโหมดจิ้มแผนที่ 2 จุด + ปุ่มลูกศรขยับละเอียด -->
+            <!-- แผงควบคุมโหมดจิ้มแผนที่/รูป 2 จุด + ปุ่มลูกศรขยับละเอียด -->
             <div id="solar2PtPanel" class="dpad-panel" style="display:none">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
                     <span style="font-size:12px;font-weight:800;color:#be185d">• โหมดวัดแนวอาคาร 2 จุด (จุด 1 = หน้าบ้านมีหัวลูกศร • จุด 2 = หลังพิงเสมอ)</span>
@@ -778,11 +1022,11 @@ select.input-field{appearance:none;-webkit-appearance:none;background-image:url(
                     <div style="flex:1;min-width:150px;display:flex;flex-direction:column;gap:5px">
                         <div style="font-size:11.5px;font-weight:800;color:#475569">ระยะขยับต่อการกด 1 ครั้ง:</div>
                         <div style="display:flex;gap:4px">
-                            <button type="button" id="btnStep03" class="mini-toggle-btn" onclick="setNudgeStep(0.3)">0.3 ม.</button>
-                            <button type="button" id="btnStep10" class="mini-toggle-btn active" onclick="setNudgeStep(1.0)">1 ม.</button>
-                            <button type="button" id="btnStep30" class="mini-toggle-btn" onclick="setNudgeStep(3.0)">3 ม.</button>
+                            <button type="button" id="btnStep03" class="mini-toggle-btn" onclick="setNudgeStep(0.3)">ละเอียด</button>
+                            <button type="button" id="btnStep10" class="mini-toggle-btn active" onclick="setNudgeStep(1.0)">กลาง (1 ม.)</button>
+                            <button type="button" id="btnStep30" class="mini-toggle-btn" onclick="setNudgeStep(3.0)">กว้าง (3 ม.)</button>
                         </div>
-                        <div id="solar2PtResultHint" style="font-size:11.5px;font-weight:800;color:#0369a1;background:#fff;padding:6px 8px;border-radius:9px;border:1px solid #bae6fd">แตะบนแผนที่เพื่อวางจุด 1 (หน้าบ้าน) แล้วแตะอีกครั้งเพื่อวางจุด 2 (หลังพิง)</div>
+                        <div id="solar2PtResultHint" style="font-size:11.5px;font-weight:800;color:#0369a1;background:#fff;padding:6px 8px;border-radius:9px;border:1px solid #bae6fd">แตะวางจุด 1 (หน้าบ้าน) แล้วแตะวางจุด 2 (หลังพิง)</div>
                     </div>
                 </div>
             </div>
@@ -790,9 +1034,21 @@ select.input-field{appearance:none;-webkit-appearance:none;background-image:url(
             <div class="map-shell" id="solarMapShell">
                 <button type="button" class="map-fs-close" onclick="toggleSolarMapFullscreen()">ย่อแผนที่ X</button>
                 <div id="solarLiveMap" class="map-canvas"></div>
+                <div id="solarPhotoStage" class="photo-stage-wrap" style="display:none">
+                    <div id="solarPhotoEmpty" class="photo-upload-empty" onclick="document.getElementById('solarPhotoInput').click()">
+                        <div style="font-size:36px">&#128444;&#65039;</div>
+                        <div style="font-size:13.5px;font-weight:800;color:#be185d">แตะตรงนี้เพื่ออัปโหลดรูปแคป Google Maps หรือแปลนบ้าน</div>
+                        <div style="font-size:11.5px;color:#64748b">ซ้อนผัง 24 ภูเขา และจิ้มวัดแนวอาคาร 2 จุดเพื่อหาองศาหน้าบ้าน-หลังพิงส่งเข้าหน้า 5 ได้ทันที!</div>
+                    </div>
+                    <div id="solarPhotoInner" class="photo-inner-box">
+                        <img id="solarPhotoImg" class="photo-stage-img" alt="House roof or floor plan">
+                        <svg id="solarPhotoSvg" class="photo-overlay-svg"></svg>
+                    </div>
+                </div>
                 <div class="map-fs-controls">
                     <div class="slider-row"><span>ขนาดผัง 24 ภูเขา:</span><input type="range" id="luopanSizeSlider" min="150" max="420" value="250" oninput="onLuopanStyleChange()"><span id="luopanSizeVal">250px</span></div>
                     <div class="slider-row"><span>ความโปร่งแสงผัง:</span><input type="range" id="luopanOpacitySlider" min="15" max="100" value="72" oninput="onLuopanStyleChange()"><span id="luopanOpacityVal">72%</span></div>
+                    <div class="slider-row" id="solarPhotoNorthRow" style="display:none"><span>หมุนทิศเหนือ (0°):</span><input type="range" id="solarPhotoNorthSlider" min="0" max="359" value="0" oninput="recalculateSolar()"><span id="solarPhotoNorthVal">0°</span><button type="button" class="mini-toggle-btn" style="padding:2px 7px;font-size:10px" onclick="document.getElementById('solarPhotoNorthSlider').value=0;recalculateSolar()">0°</button></div>
                 </div>
             </div>
 
@@ -806,11 +1062,12 @@ select.input-field{appearance:none;-webkit-appearance:none;background-image:url(
             <div class="confirm-bar confirm-bar-blue" id="solarLocationStatus" style="margin:9px 0;font-size:12px">กดปุ่ม "พิกัดปัจจุบัน" หรือแตะ/ลากหมุดบนแผนที่เพื่อวางกลางหลังคาบ้าน</div>
 
             <div style="margin-bottom:10px">
-                <label class="label" style="font-size:12px"><span>• วางพิกัด หรือลิงก์ Google Maps</span><button type="button" class="mini-toggle-btn" style="border-color:#a7f3d0;color:#059669;padding:2px 8px" onclick="openExternalGoogleMaps()">เปิด Google Maps &#8599;</button></label>
+                <label class="label" style="font-size:12px"><span>• ค้นหาชื่อสถานที่ หรือวางพิกัด / ลิงก์ Google Maps</span><button type="button" class="mini-toggle-btn" style="border-color:#a7f3d0;color:#059669;padding:2px 8px" onclick="openExternalGoogleMaps()">เปิด Google Maps &#8599;</button></label>
                 <div style="display:flex;gap:6px">
-                    <input type="text" id="solarGmapsPaste" placeholder="วางพิกัด เช่น 13.6772, 100.4846 หรือลิงก์..." class="input-field" style="flex:1;min-height:40px!important;height:40px!important;font-size:13px!important">
-                    <button type="button" onclick="parseGoogleMapsInput()" class="btn-save-device" style="height:40px;font-size:12px;padding:0 12px">ไปพิกัดนี้</button>
+                    <input type="text" id="solarGmapsPaste" onkeydown="if(event.key==='Enter'){event.preventDefault();parseGoogleMapsInput()}" placeholder="พิมพ์ชื่อสถานที่, หมู่บ้าน หรือวางพิกัด 13.6772, 100.4846..." class="input-field" style="flex:1;min-height:40px!important;height:40px!important;font-size:13px!important">
+                    <button type="button" onclick="parseGoogleMapsInput()" class="btn-save-device" style="height:40px;font-size:12px;padding:0 12px">ค้นหา / ไป</button>
                 </div>
+                <div id="solarSearchResults" class="map-search-results"></div>
             </div>
 
             <div class="form-stack">
@@ -872,7 +1129,7 @@ select.input-field{appearance:none;-webkit-appearance:none;background-image:url(
                     <div style="font-size:11px;font-weight:600;color:#475569;margin-top:2px" id="solarResSittingDir">-</div>
                 </div>
             </div>
-            <button type="button" class="btn-goto-xk" onclick="sendSolarToXuanKong()">&#9733; ผังดาว 9 ยุค (ส่งองศาหลังพิงนี้ไปคำนวณหน้า 4)</button>
+            <button type="button" class="btn-goto-xk" onclick="sendSolarToXuanKong()">&#9733; ผังดาว 9 ยุค (ส่งองศาหลังพิงนี้ไปคำนวณหน้า 5)</button>
             <div class="solar-warning-box" id="solarWarningBox"></div>
             <div class="solar-astro-bar">
                 <span>&#9728; ทิศดวงอาทิตย์: <strong id="solarSunAz">-</strong></span>
@@ -882,7 +1139,7 @@ select.input-field{appearance:none;-webkit-appearance:none;background-image:url(
         </div>
     </div>
 
-    <!-- ==================== หน้า 4: โปรแกรมคำนวณวิชาดาว 9 ยุค (玄空飛星) ==================== -->
+    <!-- ==================== หน้า 5: โปรแกรมคำนวณวิชาดาว 9 ยุค (玄空飛星) ==================== -->
     <div id="pageZoneXK" class="page-section" style="display:none">
         <div class="zone-xk-glass" style="display:flex;flex-direction:column;gap:12px">
             <div class="section-head" style="border-bottom:2px solid #e9d5ff;padding-bottom:8px;margin-bottom:2px">
@@ -1056,6 +1313,22 @@ select.input-field{appearance:none;-webkit-appearance:none;background-image:url(
     </div>
 </div>
 
+<!-- Modal เลือกดวงตนเอง / ดวงพนักงานจากรายชื่อในเครื่อง -->
+<div id="empPickerModalOverlay" class="pwa-modal-overlay" onclick="if(event.target.id==='empPickerModalOverlay') closeEmpPickerModal()">
+    <div class="auth-modal-card" style="border-color:#a5f3fc;background:linear-gradient(160deg,#ffffff,#f0fdfa 55%,#fdf2f8)">
+        <div class="section-head" style="border-bottom:2px solid #bae6fd;padding-bottom:8px;margin-bottom:10px">
+            <span class="section-title" style="color:#0369a1" id="empPickerModalTitle">&#128100; เลือกดวงจากที่บันทึกไว้</span>
+            <button type="button" class="mini-toggle-btn" onclick="closeEmpPickerModal()">ปิด X</button>
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:8px">
+            <button type="button" id="empPickerUseMainBtn" class="crystal-btn crystal-btn-boss" style="padding:8px 10px;font-size:12px" onclick="useMainChartForEmp(empPickerRole);closeEmpPickerModal()">&#9775; ใช้ดวงหลักหน้า 1</button>
+            <button type="button" class="crystal-btn crystal-btn-emp" style="padding:8px 10px;font-size:12px" onclick="toggleEmpFormPanel(empPickerRole,true);closeEmpPickerModal()">+ ผูกดวงใหม่เอง</button>
+        </div>
+        <input type="text" id="empPickerSearch" oninput="renderEmpPickerList()" placeholder="&#128269; ค้นหาชื่อ, หมวดหมู่ หรือวันเกิด..." class="input-field input-field-blue" style="margin-bottom:8px;min-height:38px!important;height:38px!important;font-size:13px!important">
+        <div id="empPickerList" class="saved-list-scroll" style="max-height:46vh"></div>
+    </div>
+</div>
+
 <!-- Modal A4 Report -->
 <div id="reportModalOverlay" class="report-modal-overlay">
     <div class="report-toolbar">
@@ -1086,7 +1359,7 @@ select.input-field{appearance:none;-webkit-appearance:none;background-image:url(
 <script>
 const LOCAL_STORAGE_KEY='master_pop_bazi_saved_profiles_v1';
 const BAZI_CATEGORIES_KEY='master_pop_bazi_categories_v1';
-const DEFAULT_BAZI_CATEGORIES=['ครอบครัว','เพื่อน','ลูกค้าดวง','ลูกค้าฮวงจุ้ย','ฤกษ์ต่างๆ','ดวงน่าสนใจ','อื่นๆ'];
+const DEFAULT_BAZI_CATEGORIES=['ครอบครัว','เพื่อน','ลูกค้าดวง','ลูกค้าฮวงจุ้ย','พนักงาน','ฤกษ์ต่างๆ','ดวงน่าสนใจ','อื่นๆ'];
 let activeSavedCategoryFilter='__ALL__';
 const SOLAR_CASES_KEY='master_pop_solar_cases_v1';
 const THAI_SHORT_MONTHS=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
@@ -1167,19 +1440,22 @@ function formatBirthDateWithBE(ds){if(!ds||!ds.includes('-'))return ds||'-';cons
 function toIsoDateStr(d){return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 
 function switchZonePage(z){
-    if((z==='solar' || z==='xk') && !hasDeepFeatureAccess()){
+    if((z==='emp' || z==='solar' || z==='xk') && !hasDeepFeatureAccess()){
         openAccessDeniedModal();
         return;
     }
     activeZonePage=z;
     document.getElementById('pageZoneBazi').style.display=z==='bazi'?'flex':'none';
     document.getElementById('pageZoneTime').style.display=z==='time'?'flex':'none';
+    document.getElementById('pageZoneEmp').style.display=z==='emp'?'flex':'none';
     document.getElementById('pageZoneSolar').style.display=z==='solar'?'flex':'none';
     document.getElementById('pageZoneXK').style.display=z==='xk'?'flex':'none';
     document.getElementById('tabBtnBazi').className=z==='bazi'?'nav-tab-btn active-bazi':'nav-tab-btn';
     document.getElementById('tabBtnTime').className=z==='time'?'nav-tab-btn active-time':'nav-tab-btn';
+    document.getElementById('tabBtnEmp').className=z==='emp'?'nav-tab-btn active-emp':'nav-tab-btn';
     document.getElementById('tabBtnSolar').className=z==='solar'?'nav-tab-btn active-solar':'nav-tab-btn';
     document.getElementById('tabBtnXK').className=z==='xk'?'nav-tab-btn active-xk':'nav-tab-btn';
+    if(z==='emp')updateEmpAnalysis();
     if(z==='xk')calculateXuanKong();
     if(z==='bazi'){
         if(baziSubMode==='single')requestAnimationFrame(()=>['year','month','day','time'].forEach(k=>{const w=document.getElementById('main-wheel-'+k),t=document.getElementById('main-item-'+k+'-'+mainPillars[k]);if(w&&t)w.scrollTop=t.offsetTop}));
@@ -1214,6 +1490,7 @@ function setTenGodMode(mode){
     updateMainAnalysis();updateTimeEnergyAnalysis();recalculateSolar();
     calculateXuanKong();
     if(baziSubMode==='compat')updateCompatAnalysis();
+    if(activeZonePage==='emp')updateEmpAnalysis();
     if(document.getElementById('reportModalOverlay').style.display==='flex')openInfographicReport();
 }
 function getTenGodCode(dmGan,targetChar,isDM=false){
@@ -1519,15 +1796,7 @@ function selectDaYunColumn(s,sy){selectedDaYunStep=s;liunianStartYear=sy;updateM
 function selectLiuNianColumn(y){const s=document.getElementById('targetYear');if(!Array.from(s.options).find(o=>parseInt(o.value)===y)){const p=JIAZI_60[((y-1984)%60+60)%60];s.add(new Option(`${y} (${y+543}) - ${TIANGAN_DATA[p.gan].name}-${DIZHI_DATA[p.zhi].name} ${p.gan}${p.zhi}`,y))}s.value=y;updateMainAnalysis()}
 function shiftLiunianPage(d){liunianStartYear+=d;updateMainAnalysis()}
 function resetLiunianPage(){liunianStartYear=(parseInt(document.getElementById('targetYear').value)||new Date().getFullYear())-2;updateMainAnalysis()}
-function setMonthHalf(h){selectedMonthHalf=h;document.getElementById('btnHalfYear1').className=h===0?'mini-toggle-btn active':'mini-toggle-btn';document.getElementById('btnHalfYear2').className=h===1?'mini-toggle-btn active':'mini-toggle-btn';updateMainAnalysis()}
-function selectLiuYueColumn(m){selectedMonthIndex=m;updateMainAnalysis()}
 
-// Daily & Hourly Transit Handlers
-function shiftLiuriPage(days){transitStartDate=new Date(transitStartDate.getFullYear(),transitStartDate.getMonth(),transitStartDate.getDate()+days);updateMainAnalysis()}
-function resetLiuriToToday(){const n=new Date();selectedTransitDate=new Date(n.getFullYear(),n.getMonth(),n.getDate());transitStartDate=new Date(n.getFullYear(),n.getMonth(),n.getDate()-2);const inp=document.getElementById('transitDateInput');if(inp)inp.value=toIsoDateStr(selectedTransitDate);updateMainAnalysis()}
-function onTransitDatePickerChange(){const v=document.getElementById('transitDateInput').value;if(!v)return;const[y,m,d]=v.split('-').map(Number);selectedTransitDate=new Date(y,m-1,d);transitStartDate=new Date(y,m-1,d-2);updateMainAnalysis()}
-function selectLiuriDate(iso){const[y,m,d]=iso.split('-').map(Number);selectedTransitDate=new Date(y,m-1,d);const inp=document.getElementById('transitDateInput');if(inp)inp.value=iso;updateMainAnalysis()}
-function selectLiushiSlot(idx){selectedLiushiIdx=idx;updateMainAnalysis()}
 
 function evaluateBaziStructure(dmR,ec,all,allowOverride=true){
     const dm=baseElem(dmR),ov=allowOverride?(document.getElementById('manualStructureOverride')?.value||'auto'):'auto';
@@ -1607,41 +1876,7 @@ function updateMainAnalysis(){
         for(let i=0;i<6;i++){const y=liunianStartYear+i,p=JIAZI_60[((y-1984)%60+600)%60];lnH+=buildSingleLuckColumnHtml(p,dm,String(y),`(${y+543})`,'',calculatePillarBarMetrics(p.gan,p.zhi,st.yongShen,ngs,nzs),y===tY,`selectLiuNianColumn(${y})`)}
         document.getElementById('liunian6Grid').innerHTML=lnH;
 
-        const tYS=((tY-1984)%10+10)%10,fMS=((tYS%5)*2+2)%10,sM=selectedMonthHalf===0?0:6,mRngs=getSolarMonthDateRangesForYear(tY);
-        document.getElementById('liuyue6Header').innerText=`• เสาเดือนจร 6 เสา ปี ${tY} (${tY+543}) • ${selectedMonthHalf===0?'ครึ่งปีแรก':'ครึ่งปีหลัง'}`;
-        let lyH='',actM=JIAZI_60[0],actMR=mRngs[0];
-        for(let m=0;m<12;m++){
-            const p=JIAZI_60[JIAZI_60.findIndex(x=>x.gan===TIANGAN_KEYS[(fMS+m)%10]&&x.zhi===DIZHI_KEYS[(m+2)%12])];
-            if(m===selectedMonthIndex){actM=p;actMR=mRngs[m]}
-            if(m>=sM&&m<sM+6)lyH+=buildSingleLuckColumnHtml(p,dm,`เดือน ${m+1}`,mRngs[m].compactSpan,`เริ่ม ${mRngs[m].startShort}`,calculatePillarBarMetrics(p.gan,p.zhi,st.yongShen,ngs,nzs),m===selectedMonthIndex,`selectLiuYueColumn(${m})`);
-        }
-        document.getElementById('liuyue6Grid').innerHTML=lyH;
-
-        // 4. วันจร 6 วัน (流日)
-        const selIso=toIsoDateStr(selectedTransitDate);
-        let lrH='';
-        for(let i=0;i<6;i++){
-            const dt=new Date(transitStartDate.getFullYear(),transitStartDate.getMonth(),transitStartDate.getDate()+i);
-            const iso=toIsoDateStr(dt),dIdx=((getJdnForCivilDate(dt.getFullYear(),dt.getMonth()+1,dt.getDate())+49)%60+60)%60,p=JIAZI_60[dIdx];
-            lrH+=buildSingleLuckColumnHtml(p,dm,`${dt.getDate()} ${THAI_SHORT_MONTHS[dt.getMonth()]}`,`${THAI_DAYS[dt.getDay()].slice(0,2)}.`,'',calculatePillarBarMetrics(p.gan,p.zhi,st.yongShen,ngs,nzs),iso===selIso,`selectLiuriDate('${iso}')`);
-        }
-        document.getElementById('liuri6Grid').innerHTML=lrH;
-        const selDayIdx=((getJdnForCivilDate(selectedTransitDate.getFullYear(),selectedTransitDate.getMonth()+1,selectedTransitDate.getDate())+49)%60+60)%60;
-        const actDayPair=JIAZI_60[selDayIdx],selDayStem=selDayIdx%10;
-        const selDayStr=`${selectedTransitDate.getDate()} ${THAI_SHORT_MONTHS[selectedTransitDate.getMonth()]} ${selectedTransitDate.getFullYear()} (${selectedTransitDate.getFullYear()+543})`;
-        document.getElementById('liuri6Header').innerText=`• เสาวันจร 6 วัน (เลือก: ${selDayStr})`;
-
-        // 5. ยามจร 12 ยาม (流時) ของวันที่เลือก
-        let lsH='',actHourPair=JIAZI_60[0];
-        for(let h=0;h<12;h++){
-            const hSt=((selDayStem%5)*2+h)%10,p=JIAZI_60[JIAZI_60.findIndex(x=>x.gan===TIANGAN_KEYS[hSt]&&x.zhi===DIZHI_KEYS[h])];
-            if(h===selectedLiushiIdx)actHourPair=p;
-            lsH+=buildSingleLuckColumnHtml(p,dm,`ยาม${DIZHI_DATA[DIZHI_KEYS[h]].name}`,HOUR_SLOTS_12[h],'',calculatePillarBarMetrics(p.gan,p.zhi,st.yongShen,ngs,nzs),h===selectedLiushiIdx,`selectLiushiSlot(${h})`);
-        }
-        document.getElementById('liushi12Grid').innerHTML=lsH;
-        document.getElementById('liushi12Header').innerText=`• เสายามจร 12 ยาม ของวันที่ ${selDayStr}`;
-
-        // คำพยากรณ์ 5 ระดับ (วัยจร / ปีจร / เดือนจร / วันจร / ยามจร)
+        // คำพยากรณ์ 2 ระดับ (วัยจร / ปีจร)
         document.getElementById('dayunTitle').innerText=`• วัยจรที่เลือก: ${actDy.gan}${actDy.zhi} (${DIZHI_DATA[actDy.zhi].name})`;
         document.getElementById('dayunBadge').innerText=actDyPer;
         document.getElementById('dayunSummary').innerText=buildDetailedPrediction('dayun',actDy.gan,actDy.zhi,dm,st,ngs,nzs,actDyRng);
@@ -1649,15 +1884,6 @@ function updateMainAnalysis(){
         document.getElementById('liunianTitle').innerText=`• ปีจร ${tY} (${tY+543})`;
         document.getElementById('liunianBadge').innerText=`ปี ${tp.gan}${tp.zhi} (${DIZHI_DATA[tp.zhi].name})`;
         document.getElementById('liunianSummary').innerText=buildDetailedPrediction('liunian',tp.gan,tp.zhi,dm,st,ngs,nzs,'');
-        document.getElementById('liuyueTitle').innerText=`• เดือนจรที่ ${selectedMonthIndex+1}: ${actM.gan}${actM.zhi} (${DIZHI_DATA[actM.zhi].name})`;
-        document.getElementById('liuyueBadge').innerText=actMR.fullSpan;
-        document.getElementById('liuyueSummary').innerText=buildDetailedPrediction('liuyue',actM.gan,actM.zhi,dm,st,ngs,nzs,actMR.fullSpan);
-        document.getElementById('liuriTitle').innerText=`• วันจรที่เลือก: ${actDayPair.gan}${actDayPair.zhi} (${DIZHI_DATA[actDayPair.zhi].name})`;
-        document.getElementById('liuriBadge').innerText=selDayStr;
-        document.getElementById('liuriSummary').innerText=buildDetailedPrediction('liuri',actDayPair.gan,actDayPair.zhi,dm,st,ngs,nzs,selDayStr);
-        document.getElementById('liushiTitle').innerText=`• ยามจรที่เลือก: ${actHourPair.gan}${actHourPair.zhi} (ยาม${DIZHI_DATA[actHourPair.zhi].name})`;
-        document.getElementById('liushiBadge').innerText=`${HOUR_SLOTS_12[selectedLiushiIdx]} น.`;
-        document.getElementById('liushiSummary').innerText=buildDetailedPrediction('liushi',actHourPair.gan,actHourPair.zhi,dm,st,ngs,nzs,`${HOUR_SLOTS_12[selectedLiushiIdx]} น.`);
     }catch(e){console.error(e)}
 }
 
@@ -1759,6 +1985,614 @@ function copyCompatSummary(){
     alert('คัดลอกผลเทียบดวงคู่ลงคลิปบอร์ดเรียบร้อยแล้ว!');
 }
 
+// ==================== หน้า 3: เทียบดวงพนักงาน (เจ้านาย vs ลูกน้อง) ====================
+const EMP_STEM_CLASH_MAP={'甲':'庚','庚':'甲','乙':'辛','辛':'乙','丙':'壬','壬':'丙','丁':'癸','癸':'丁'};
+let empPickerRole='emp',empCompareRuleMode='both';
+let empState={
+    bossSource:'main', // 'main' | 'saved' | 'manual'
+    bossSavedId:null,
+    bossCustomYongShen:null,
+    empSource:'manual', // 'saved' | 'manual'
+    empSavedId:null
+};
+let lastEmpReportText='';
+
+function initEmpCompareDefaults(){
+    const bDate=document.getElementById('empBossDate'),bTime=document.getElementById('empBossTime');
+    const eDate=document.getElementById('empStaffDate'),eTime=document.getElementById('empStaffTime');
+    if(bDate&&!bDate.value){bDate.value=document.getElementById('birthDate')?.value||'1980-05-15';bTime.value=document.getElementById('birthTime')?.value||'09:00';updateEmpBeHint('boss')}
+    if(eDate&&!eDate.value){eDate.value='1995-08-18';eTime.value='09:30';updateEmpBeHint('emp')}
+    updateEmpAnalysis();
+}
+function showEmpToast(msg){
+    const a=document.getElementById('empToastAlert');if(!a)return;
+    a.innerText=msg;a.style.display='block';
+    clearTimeout(window._empToastTimer);
+    window._empToastTimer=setTimeout(()=>{a.style.display='none'},3200);
+}
+function setEmpCompareRuleMode(mode){
+    empCompareRuleMode=mode;
+    document.getElementById('btnEmpRuleBoth').className=mode==='both'?'mini-toggle-btn mini-toggle-btn-blue active':'mini-toggle-btn mini-toggle-btn-blue';
+    document.getElementById('btnEmpRuleBranch').className=mode==='branch'?'mini-toggle-btn mini-toggle-btn-blue active':'mini-toggle-btn mini-toggle-btn-blue';
+    updateEmpAnalysis();
+}
+function updateEmpBeHint(role){
+    const dId=role==='boss'?'empBossDate':'empStaffDate',hId=role==='boss'?'empBossBeHint':'empStaffBeHint';
+    const v=document.getElementById(dId)?.value||'';
+    if(v&&v.includes('-')){let y=parseInt(v.split('-')[0],10);if(y>2400)y-=543;if(!isNaN(y)&&document.getElementById(hId))document.getElementById(hId).innerText=`${y} (${y+543})`}
+}
+function toggleEmpFormPanel(role,forceShow){
+    const el=document.getElementById(role==='boss'?'empBossFormDrawer':'empStaffFormDrawer');
+    const btn=document.getElementById(role==='boss'?'btnToggleBossDrawer':'btnToggleStaffDrawer');
+    if(!el)return;
+    const show=(typeof forceShow==='boolean')?forceShow:(el.style.display==='none');
+    el.style.display=show?'flex':'none';
+    if(btn){btn.innerText=show?'ซ่อนฟอร์ม':'+ ผูกดวงใหม่';btn.classList.toggle('active',show)}
+    if(show){
+        if(role==='boss'){empState.bossSource='manual';empState.bossSavedId=null;empState.bossCustomYongShen=null}
+        else{empState.empSource='manual';empState.empSavedId=null}
+        updateEmpBeHint(role);
+        updateEmpAnalysis();
+    }
+}
+function useMainChartForEmp(role){
+    if(role==='boss'){
+        empState.bossSource='main';empState.bossSavedId=null;empState.bossCustomYongShen=null;
+        document.getElementById('empBossStructureOverride').value='auto';
+        toggleEmpFormPanel('boss',false);
+    }else{
+        document.getElementById('empStaffName').value=document.getElementById('personName')?.value||'ดวงจากหน้า 1';
+        document.getElementById('empStaffDate').value=document.getElementById('birthDate')?.value||'1995-08-18';
+        document.getElementById('empStaffTime').value=document.getElementById('birthTime')?.value||'09:30';
+        document.getElementById('empStaffGender').value=document.getElementById('gender')?.value||'female';
+        document.getElementById('empStaffDayCut').value=document.getElementById('dayCutoff')?.value||'2301';
+        document.getElementById('empStaffYearCut').value=document.getElementById('yearCutoff')?.value||'dongzhi';
+        empState.empSource='manual';empState.empSavedId=null;
+        updateEmpBeHint('emp');
+    }
+    updateEmpAnalysis();
+}
+function swapEmpBossAndStaff(){
+    if(empState.bossSource==='main'){
+        document.getElementById('empBossName').value=document.getElementById('personName')?.value.trim()||'เจ้านาย (หน้า 1)';
+        document.getElementById('empBossDate').value=document.getElementById('birthDate')?.value||'1980-05-15';
+        document.getElementById('empBossTime').value=document.getElementById('birthTime')?.value||'09:00';
+        document.getElementById('empBossGender').value=document.getElementById('gender')?.value||'male';
+        document.getElementById('empBossDayCut').value=document.getElementById('dayCutoff')?.value||'2301';
+        document.getElementById('empBossYearCut').value=document.getElementById('yearCutoff')?.value||'dongzhi';
+    }
+    ['Name','Date','Time','Gender','DayCut','YearCut'].forEach(f=>{
+        const b=document.getElementById('empBoss'+f),s=document.getElementById('empStaff'+f);
+        if(b&&s){const tmp=b.value;b.value=s.value;s.value=tmp}
+    });
+    empState.bossSource='manual';empState.bossSavedId=null;empState.bossCustomYongShen=null;
+    empState.empSource='manual';empState.empSavedId=null;
+    document.getElementById('empBossStructureOverride').value='auto';
+    updateEmpBeHint('boss');updateEmpBeHint('emp');
+    updateEmpAnalysis();
+    showEmpToast('สลับฝั่งเจ้านายกับพนักงานเรียบร้อยแล้ว!');
+}
+function onEmpManualInput(role){
+    if(role==='boss'){empState.bossSource='manual';empState.bossSavedId=null;empState.bossCustomYongShen=null}
+    else{empState.empSource='manual';empState.empSavedId=null}
+    updateEmpBeHint(role);
+    updateEmpAnalysis();
+}
+function onEmpBossStructureChange(){empState.bossCustomYongShen=null;updateEmpAnalysis()}
+function openEmpPickerModal(role){
+    empPickerRole=role;
+    document.getElementById('empPickerModalTitle').innerHTML=role==='boss'?'&#128081; เลือกดวงตนเอง (เจ้านาย)':'&#128100; เลือกดวงพนักงานจากเครื่องนี้';
+    document.getElementById('empPickerUseMainBtn').style.display=role==='boss'?'inline-flex':'none';
+    const srch=document.getElementById('empPickerSearch');if(srch)srch.value='';
+    renderEmpPickerList();
+    document.getElementById('empPickerModalOverlay').style.display='flex';
+}
+function closeEmpPickerModal(){document.getElementById('empPickerModalOverlay').style.display='none'}
+function renderEmpPickerList(){
+    const list=getSavedProfilesFromDevice();
+    const kw=(document.getElementById('empPickerSearch')?.value||'').trim().toLowerCase();
+    const fl=list.filter(p=>!kw||(p.name||'').toLowerCase().includes(kw)||(p.category||'').toLowerCase().includes(kw)||(p.birthDate||'').includes(kw)||(p.memo||'').toLowerCase().includes(kw));
+    const box=document.getElementById('empPickerList');
+    if(!fl.length){
+        box.innerHTML='<div style="text-align:center;font-size:12.5px;color:#64748b;padding:18px 8px">ยังไม่มีรายชื่อดวงที่ตรงกัน<br><span style="font-size:11.5px;color:#0284c7">กดปุ่ม "+ ผูกดวงใหม่เอง" ด้านบนได้เลยครับ</span></div>';
+        return;
+    }
+    box.innerHTML=fl.map(it=>`<div class="saved-item-row" style="border-color:${empPickerRole==='boss'?'#fbcfe8':'#bae6fd'}"><div class="saved-item-info" onclick="selectEmpProfileFromPicker('${empPickerRole}','${it.id}')"><div class="saved-item-name" style="color:${empPickerRole==='boss'?'#be185d':'#0369a1'}">&#9775; ${it.name} <span style="font-size:11px;color:#7e22ce">[${it.dmLabel||''}]</span><span class="cat-item-badge">${it.category||'อื่นๆ'}</span></div><div class="saved-item-meta">เพศ${it.gender==='male'?'ชาย':'หญิง'} • เกิด ${formatBirthDateWithBE(it.birthDate)} เวลา ${it.birthTime||'-'}</div>${it.memo?'<div class="saved-item-memo">โน้ต: '+it.memo+'</div>':''}</div><button type="button" class="btn-load-item" style="background:${empPickerRole==='boss'?'#fce7f3':'#e0f2fe'};color:${empPickerRole==='boss'?'#be185d':'#0369a1'};border-color:${empPickerRole==='boss'?'#f9a8d4':'#7dd3fc'}" onclick="selectEmpProfileFromPicker('${empPickerRole}','${it.id}')">เลือก</button></div>`).join('');
+}
+function selectEmpProfileFromPicker(role,id){
+    const it=getSavedProfilesFromDevice().find(p=>p.id===id);if(!it)return;
+    if(role==='boss'){
+        empState.bossSource='saved';empState.bossSavedId=id;
+        empState.bossCustomYongShen=Array.isArray(it.customYongShenOverride)&&it.customYongShenOverride.length?[...it.customYongShenOverride]:null;
+        document.getElementById('empBossStructureOverride').value=it.manualStructureOverride||'auto';
+        document.getElementById('empBossName').value=it.name||'';
+        if(it.birthDate)document.getElementById('empBossDate').value=it.birthDate;
+        if(it.birthTime)document.getElementById('empBossTime').value=it.birthTime;
+        if(it.gender)document.getElementById('empBossGender').value=it.gender;
+        if(it.dayCutoff)document.getElementById('empBossDayCut').value=it.dayCutoff;
+        if(it.yearCutoff)document.getElementById('empBossYearCut').value=it.yearCutoff;
+        toggleEmpFormPanel('boss',false);
+        updateEmpBeHint('boss');
+    }else{
+        empState.empSource='saved';empState.empSavedId=id;
+        document.getElementById('empStaffName').value=it.name||'';
+        if(document.getElementById('empStaffRole'))document.getElementById('empStaffRole').value=it.memo||'';
+        if(it.birthDate)document.getElementById('empStaffDate').value=it.birthDate;
+        if(it.birthTime)document.getElementById('empStaffTime').value=it.birthTime;
+        if(it.gender)document.getElementById('empStaffGender').value=it.gender;
+        if(it.dayCutoff)document.getElementById('empStaffDayCut').value=it.dayCutoff;
+        if(it.yearCutoff)document.getElementById('empStaffYearCut').value=it.yearCutoff;
+        toggleEmpFormPanel('emp',false);
+        updateEmpBeHint('emp');
+    }
+    closeEmpPickerModal();
+    updateEmpAnalysis();
+}
+function saveEmpFormToDevice(role){
+    const isBoss=role==='boss';
+    let name=document.getElementById(isBoss?'empBossName':'empStaffName').value.trim();
+    if(!name){const ask=prompt(`ตั้งชื่อ${isBoss?'เจ้านาย':'พนักงาน'}เพื่อบันทึกไว้ในเครื่องนี้:`,isBoss?'เจ้านาย':'พนักงาน '+(getSavedProfilesFromDevice().length+1));if(!ask)return;name=ask.trim();document.getElementById(isBoss?'empBossName':'empStaffName').value=name}
+    const birthDate=document.getElementById(isBoss?'empBossDate':'empStaffDate').value;
+    const birthTime=document.getElementById(isBoss?'empBossTime':'empStaffTime').value||'12:00';
+    if(!birthDate){alert('กรุณาระบุวันเกิดก่อนบันทึกครับ');return}
+    const gender=document.getElementById(isBoss?'empBossGender':'empStaffGender').value;
+    const dayCutoff=document.getElementById(isBoss?'empBossDayCut':'empStaffDayCut').value;
+    const yearCutoff=document.getElementById(isBoss?'empBossYearCut':'empStaffYearCut').value;
+    const[ry,m,d]=birthDate.split('-').map(Number),[hr,min]=birthTime.split(':').map(Number);
+    const calc=calculateStandaloneBazi(ry,m,d,hr,min,yearCutoff,dayCutoff);
+    const pObj={year:calc.yearIdx,month:calc.monthIdx,day:calc.dayIdx,time:calc.timeIdx};
+    const inf=analyzeElementsForPillars(pObj);
+    const cat=isBoss?'ลูกค้าดวง':'พนักงาน';
+    const cats=getBaziCategories();if(!cats.includes(cat)){cats.push(cat);setBaziCategories(cats);renderCategoryDropdown()}
+    const roleMemo=isBoss?'เจ้านาย / เจ้าของบริษัท':(document.getElementById('empStaffRole')?.value.trim()||'พนักงานบริษัท');
+    const obj={id:'bazi_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),name,category:cat,memo:roleMemo,birthDate,birthTime,gender,dayCutoff,yearCutoff,mainPillars:pObj,mainBirthSunLong:calc.sunLong,manualStructureOverride:isBoss?document.getElementById('empBossStructureOverride').value:'auto',customYongShenOverride:isBoss&&empState.bossCustomYongShen?[...empState.bossCustomYongShen]:[...inf.st.yongShen],dmLabel:inf.dm+' ('+TIANGAN_DATA[inf.dm].elem+')',savedAt:new Date().toLocaleDateString('th-TH')};
+    let list=getSavedProfilesFromDevice(),idx=list.findIndex(i=>(i.name||'').trim().toLowerCase()===name.toLowerCase());
+    if(idx>=0)list[idx]=obj;else list.unshift(obj);
+    setSavedProfilesToDevice(list);renderSavedProfilesList();populateCompatSavedDropdown();
+    showEmpToast(`บันทึกดวง "${name}" (หมวด: ${cat}) เรียบร้อยแล้ว!`);
+}
+function toggleEmpBossYongShen(el){
+    const boss=getEmpChartData('boss');if(!boss)return;
+    if(!empState.bossCustomYongShen)empState.bossCustomYongShen=[...boss.yongShen];
+    const i=empState.bossCustomYongShen.indexOf(el);
+    if(i>=0){if(empState.bossCustomYongShen.length>1)empState.bossCustomYongShen.splice(i,1)}
+    else empState.bossCustomYongShen.push(el);
+    updateEmpAnalysis();
+}
+function resetEmpBossYongShen(){
+    document.getElementById('empBossStructureOverride').value='auto';
+    empState.bossCustomYongShen=null;
+    updateEmpAnalysis();
+}
+function syncEmpBossYongChips(list){document.querySelectorAll('#empBossYongBar .yong-chip').forEach(c=>c.classList.toggle('selected',list.includes(c.getAttribute('data-elem'))))}
+
+function formatFriendlyStructureLabel(txt){
+    return (txt||'')
+        .replace(/ดวงสละดิถี/g,'ดวงพลังเด่นตามกระแส')
+        .replace(/สละตาม/g,'เด่นตาม')
+        .replace(/ดวงดิถีแข็งแรง\s*\(ดิถีมีกำลัง\)/g,'ดวงธาตุประจำตัวแข็งแรง (มีกำลังมาก)')
+        .replace(/ดวงดิถีอ่อนแอ\s*\(ดิถีอ่อน\)/g,'ดวงธาตุประจำตัวอ่อน (ต้องการธาตุเสริมกำลัง)')
+        .replace(/ดวงดิถีแข็งแรง/g,'ดวงธาตุประจำตัวแข็งแรง')
+        .replace(/ดวงดิถีอ่อนแอ/g,'ดวงธาตุประจำตัวอ่อน')
+        .replace(/ดิถี/g,'ธาตุประจำตัว');
+}
+
+function evaluateEmpBossStructureWithOverride(dmElem,ec,arr,ov,allowMain){
+    if(ov && ov!=='auto'){
+        const dm=baseElem(dmElem),rE=PRODUCED_BY_MAP[dm],oE=PRODUCES_MAP[dm],wE=CONTROLS_MAP[dm],pE=CONTROLLED_BY_MAP[dm];
+        const srt=Object.entries(ec).sort((a,b)=>b[1]-a[1]),t1=srt[0][0],t2=srt[1][0];
+        if(ov==='normal_strong')return{type:'normal_strong',badgeText:'ดวงธาตุประจำตัวแข็งแรง (ปรับเลือกเอง)',yongShen:[oE,wE,pE]};
+        if(ov==='normal_weak')return{type:'normal_weak',badgeText:'ดวงธาตุประจำตัวอ่อน (ปรับเลือกเอง)',yongShen:[rE,dm]};
+        if(ov==='normal_balanced')return{type:'normal_balanced',badgeText:'ดวงสมดุลปานกลาง (ปรับเลือกเอง)',yongShen:[rE,oE]};
+        if(ov==='dominant_new')return{type:'dominant_new',badgeText:`ดวงพลังธาตุ${dm}โดดเด่นมาก (ปรับเลือกเอง)`,yongShen:[dm,rE,oE]};
+        if(ov==='two_elements'){const c=PRODUCES_MAP[t1]===t2?t2:t1;return{type:'two_elements',badgeText:`ดวง 2 ธาตุหลักเกื้อหนุนกัน ${t1}-${t2} (ปรับเลือกเอง)`,yongShen:[t1,t2,PRODUCES_MAP[c]||oE]}}
+        if(ov==='follow_wealth_power')return{type:'follow',badgeText:'ดวงเด่นตามกระแสโชคลาภและการบริหาร (ปรับเลือกเอง)',yongShen:[wE,pE,oE]};
+        if(ov==='follow_output')return{type:'follow',badgeText:'ดวงเด่นตามกระแสไอเดียและผลงาน (ปรับเลือกเอง)',yongShen:[oE,wE]};
+    }
+    const baseSt=evaluateBaziStructure(dmElem,ec,arr,allowMain);
+    return{...baseSt,badgeText:formatFriendlyStructureLabel(baseSt.badgeText)};
+}
+
+function getEmpChartData(role){
+    const bossOv=document.getElementById('empBossStructureOverride')?.value||'auto';
+    if(role==='boss' && empState.bossSource==='main'){
+        const name=document.getElementById('personName')?.value.trim()||'เจ้านาย (ดวงหลักหน้า 1)';
+        const pObj={...mainPillars};
+        const ec={'ไม้':0,'ไฟ':0,'ดิน':0,'ทอง':0,'น้ำ':0};
+        const arr=[JIAZI_60[pObj.year].gan,JIAZI_60[pObj.year].zhi,JIAZI_60[pObj.month].gan,JIAZI_60[pObj.month].zhi,JIAZI_60[pObj.day].gan,JIAZI_60[pObj.day].zhi,JIAZI_60[pObj.time].gan,JIAZI_60[pObj.time].zhi];
+        arr.forEach((ch,i)=>{const inf=TIANGAN_DATA[ch]||DIZHI_DATA[ch];if(inf)ec[baseElem(inf.elem)]+=(i===3?2.5:(i%2===1?1.5:1))});
+        const dm=JIAZI_60[pObj.day].gan;
+        const st=evaluateEmpBossStructureWithOverride(TIANGAN_DATA[dm].elem,ec,arr,bossOv,true);
+        const yongShen=empState.bossCustomYongShen?[...empState.bossCustomYongShen]:[...st.yongShen];
+        return{name,pillars:pObj,dm,dmElem:baseElem(TIANGAN_DATA[dm].elem),st,ec,yongShen,birthDate:document.getElementById('birthDate')?.value||'',sourceLabel:'ดึงจากหน้า 1'};
+    }
+    const isBoss=role==='boss';
+    const savedId=isBoss?empState.bossSavedId:empState.empSavedId;
+    const saved=(isBoss?empState.bossSource==='saved':empState.empSource==='saved')?getSavedProfilesFromDevice().find(p=>p.id===savedId):null;
+    const name=document.getElementById(isBoss?'empBossName':'empStaffName')?.value.trim()||(saved?.name)||(isBoss?'เจ้านาย':'พนักงาน');
+    const birthDate=document.getElementById(isBoss?'empBossDate':'empStaffDate')?.value||saved?.birthDate||'';
+    let pObj=null;
+    if(saved && saved.mainPillars){
+        pObj={...saved.mainPillars};
+    }else{
+        if(!birthDate)return null;
+        const tStr=document.getElementById(isBoss?'empBossTime':'empStaffTime')?.value||'12:00';
+        const[ry,m,d]=birthDate.split('-').map(Number),[hr,min]=tStr.split(':').map(Number);
+        const yc=document.getElementById(isBoss?'empBossYearCut':'empStaffYearCut')?.value||'dongzhi';
+        const dc=document.getElementById(isBoss?'empBossDayCut':'empStaffDayCut')?.value||'2301';
+        const c=calculateStandaloneBazi(ry,m,d,hr,min,yc,dc);
+        pObj={year:c.yearIdx,month:c.monthIdx,day:c.dayIdx,time:c.timeIdx};
+    }
+    const ec={'ไม้':0,'ไฟ':0,'ดิน':0,'ทอง':0,'น้ำ':0};
+    const arr=[JIAZI_60[pObj.year].gan,JIAZI_60[pObj.year].zhi,JIAZI_60[pObj.month].gan,JIAZI_60[pObj.month].zhi,JIAZI_60[pObj.day].gan,JIAZI_60[pObj.day].zhi,JIAZI_60[pObj.time].gan,JIAZI_60[pObj.time].zhi];
+    arr.forEach((ch,i)=>{const inf=TIANGAN_DATA[ch]||DIZHI_DATA[ch];if(inf)ec[baseElem(inf.elem)]+=(i===3?2.5:(i%2===1?1.5:1))});
+    const dm=JIAZI_60[pObj.day].gan;
+    const st=isBoss?evaluateEmpBossStructureWithOverride(TIANGAN_DATA[dm].elem,ec,arr,bossOv,false):evaluateEmpBossStructureWithOverride(TIANGAN_DATA[dm].elem,ec,arr,'auto',false);
+    const yongShen=isBoss?(empState.bossCustomYongShen?[...empState.bossCustomYongShen]:(saved&&bossOv==='auto'&&Array.isArray(saved.customYongShenOverride)&&saved.customYongShenOverride.length?[...saved.customYongShenOverride]:[...st.yongShen])):[...st.yongShen];
+    return{name,pillars:pObj,dm,dmElem:baseElem(TIANGAN_DATA[dm].elem),st,ec,yongShen,birthDate,sourceLabel:saved?'จากรายชื่อที่บันทึกไว้':'ผูกดวงใหม่'};
+}
+
+function getEmpFriendlyRoleTag(dmGan,targetChar,isDM=false){
+    if(isDM)return'เจ้าตัว';
+    const code=getTenGodCode(dmGan,targetChar,false);
+    return (TEN_GOD_LABELS[code]&&TEN_GOD_LABELS[code].T)||'';
+}
+
+function renderEmpPillarsGrid(cId,pObj,highlightElems=[],hideHour=false){
+    const dm=JIAZI_60[pObj.day].gan;
+    const cols=[{l:'ยาม',p:JIAZI_60[pObj.time],d:false,hide:hideHour},{l:'วัน(เจ้าตัว)',p:JIAZI_60[pObj.day],d:true,hide:false},{l:'เดือน',p:JIAZI_60[pObj.month],d:false,hide:false},{l:'ปี',p:JIAZI_60[pObj.year],d:false,hide:false}];
+    document.getElementById(cId).innerHTML=cols.map(x=>{
+        if(x.hide)return`<div class="glass-card" style="padding:5px 2px;opacity:.55"><div class="pillar-label">${x.l}</div><div class="pair-box" style="height:auto;min-height:112px;justify-content:center;font-size:11px;font-weight:700;color:#94a3b8">ไม่ทราบ<br>เวลาเกิด</div></div>`;
+        const g=TIANGAN_DATA[x.p.gan],z=DIZHI_DATA[x.p.zhi];
+        const gHit=highlightElems.includes(baseElem(g.elem)),zHit=highlightElems.includes(baseElem(z.elem));
+        return`<div class="glass-card" style="padding:5px 2px"><div class="pillar-label" style="${x.d?'color:#db2777':''}">${x.l}</div><div class="pair-box" style="height:auto;padding:5px 2px"><div class="pillar-half-block ${gHit?'emp-highlight-ys':''}" style="padding:2px 0"><div class="pillar-cn-char ${g.txtCls}" style="font-size:30px">${x.p.gan}</div><div class="pillar-sub-elem ${g.txtCls}">${g.elem}</div><div class="pillar-sub-tengod">${getEmpFriendlyRoleTag(dm,x.p.gan,x.d)}</div></div><div class="pillar-divider-line"></div><div class="pillar-half-block ${zHit?'emp-highlight-ys':''}" style="padding:2px 0"><div class="pillar-cn-char ${z.txtCls}" style="font-size:30px">${x.p.zhi}</div><div class="pillar-sub-zodiac">${z.name}</div><div class="pillar-sub-elem ${z.txtCls}">${z.elemDisplay}</div><div class="pillar-sub-tengod">${getEmpFriendlyRoleTag(dm,x.p.zhi,false)}</div></div></div></div>`;
+    }).join('');
+}
+
+function getYongShenBossRoleInfo(bossDmElem,el){
+    if(PRODUCED_BY_MAP[bossDmElem]===el)return{
+        roleLabel:'ธาตุอุปถัมภ์หล่อเลี้ยงดวง (สายช่วยเหลือและสนับสนุน)',
+        desc:`มีธาตุ${el}เข้ามาหล่อเลี้ยงและเติมพลังให้ธาตุ${bossDmElem}ของเจ้านาย ช่วยแบ่งเบาภาระ สนับสนุนงานเบื้องหลัง ดูแลระบบงาน เอกสาร และสร้างความมั่นคงให้เจ้านายได้ดีมาก`,
+        useRole:`งานสนับสนุนผู้บริหาร (งานหลังบ้าน / ดูแลระบบงาน / เอกสารและวิชาการ / วางรากฐานองค์กร)`
+    };
+    if(bossDmElem===el)return{
+        roleLabel:'ธาตุเสริมกำลังและมิตรคู่คิด (สายช่วยลุยงานเคียงข้าง)',
+        desc:`มีธาตุ${el}เข้ามาช่วยเสริมกำลังให้ธาตุ${bossDmElem}ของเจ้านายแข็งแกร่งขึ้น เป็นกำลังเสริมที่พร้อมลงแรงลุยงานเคียงบ่าเคียงไหล่และช่วยประสานทีมได้ดี`,
+        useRole:`งานทีมปฏิบัติการ (ประสานงานโครงการ / ลุยงานหน้างานร่วมทีม / ขยายเครือข่ายและพันธมิตร)`
+    };
+    if(PRODUCES_MAP[bossDmElem]===el)return{
+        roleLabel:'ธาตุปัญญาและการสร้างผลงาน (สายไอเดียและการตลาด)',
+        desc:`มีธาตุ${el}ช่วยต่อยอดความคิดและพลังของเจ้านายให้เกิดเป็นไอเดียใหม่ๆ การตลาด ผลงาน และการนำเสนอที่โดดเด่น`,
+        useRole:`งานการตลาด ครีเอทีฟ ประชาสัมพันธ์ พัฒนาสินค้า/บริการ และงานนำเสนอขาย`
+    };
+    if(CONTROLS_MAP[bossDmElem]===el)return{
+        roleLabel:'ธาตุโชคลาภและสร้างรายได้ (สายดึงดูดเงินและยอดขาย)',
+        desc:`มีธาตุ${el}เป็นธาตุโชคลาภของเจ้านาย ถือเป็นลูกน้องเสริมทรัพย์ พารายได้ ช่วยต่อยอดยอดขายและผลกำไรให้บริษัทได้ดี`,
+        useRole:`งานฝ่ายขาย ปิดการขาย หาลูกค้าใหม่ จัดซื้อ-ต่อรองราคา และงานบริหารรายได้`
+    };
+    return{
+        roleLabel:'ธาตุบริหารจัดการและระเบียบระบบ (สายคุมงานและเสริมบารมี)',
+        desc:`มีธาตุ${el}ช่วยเสริมบารมี ความเป็นระเบียบ การคุมระบบงาน และการบริหารจัดการองค์กรให้เจ้านายได้อย่างมีประสิทธิภาพ`,
+        useRole:`งานบริหารจัดการ คุมกฎระเบียบ หัวหน้างาน/ผู้จัดการโครงการ และงานวางมาตรฐานองค์กร`
+    };
+}
+
+
+function analyzeEmployeeJobFit(staff, rawCounts){
+    const dm=staff.dmElem;
+    const ec=staff.ec||{'ไม้':0,'ไฟ':0,'ดิน':0,'ทอง':0,'น้ำ':0};
+    const staffYong=staff.yongShen||[];
+    const stType=staff.st?.type||'normal_balanced';
+    const stLabel=formatFriendlyStructureLabel(staff.st?.badgeText||'');
+    const isFollow=(stType==='follow');
+
+    const elOutput=PRODUCES_MAP[dm];      // ธาตุถ่ายเท (การสื่อสารและไอเดีย)
+    const elPower=CONTROLLED_BY_MAP[dm];  // ธาตุอำนาจ (การบริหารจัดการ)
+    const elResource=PRODUCED_BY_MAP[dm]; // ธาตุแม่ (ความรู้ วิชาการ เอกสาร)
+    const elComp=dm;                      // ธาตุเพื่อน/พวกพ้อง (ประสานงาน ทีม)
+    const elWealth=CONTROLS_MAP[dm];      // ธาตุโชคลาภ (จัดซื้อ การค้า ความคุ้มค่า)
+
+    const roles=[
+        {
+            key:'output', elem:elOutput,
+            shortName:'ถ่ายเท/ไอเดีย',
+            thaiGroup:'ธาตุถ่ายเท (พลังการสื่อสารและไอเดีย)',
+            jobs:['พนักงานขาย (Sales)','ฝ่ายครีเอทีฟ / การตลาด'],
+            cnt:rawCounts[elOutput]||0, wt:ec[elOutput]||0,
+            isFav:staffYong.includes(elOutput),
+            isFollowPrimary:isFollow && (stLabel.includes('ปัญญา') || stLabel.includes('ผลงาน') || stLabel.includes('ไอเดีย')),
+            strongDesc:(el,cnt,isFlw)=>`${isFlw?'ดวงเด่นตามกระแสธาตุถ่ายเทเต็มที่ และ':''}มี<b>ธาตุถ่ายเท (ธาตุ${el})</b> มาก (${cnt} ตัว) แถมเป็นธาตุส่งเสริมดวงตัวเอง ทำให้เป็นคน<b>พูดเก่ง สื่อสารโน้มน้าวใจดี มีความคิดสร้างสรรค์</b> เหมาะมากสำหรับเป็น <b>พนักงานขาย (Sales)</b> และ <b>ฝ่ายครีเอทีฟ / การตลาด</b>`,
+            normalDesc:(el,cnt)=>`มี<b>ธาตุถ่ายเท (ธาตุ${el})</b> เด่น (${cnt} ตัว) ช่างพูด ช่างคิด ถ่ายทอดไอเดียได้ดี เหมาะกับงาน <b>พนักงานขาย, ประชาสัมพันธ์ หรือฝ่ายครีเอทีฟ</b>`
+        },
+        {
+            key:'power', elem:elPower,
+            shortName:'อำนาจ/บริหาร',
+            thaiGroup:'ธาตุอำนาจ (พลังการบริหารจัดการและระบบ)',
+            jobs:['ฝ่ายบริหารจัดการ','หัวหน้างาน / ผู้จัดการ'],
+            cnt:rawCounts[elPower]||0, wt:ec[elPower]||0,
+            isFav:staffYong.includes(elPower),
+            isFollowPrimary:isFollow && (stLabel.includes('อำนาจ') || stLabel.includes('บริหาร')),
+            strongDesc:(el,cnt,isFlw)=>`${isFlw?'ดวงเด่นตามกระแสธาตุอำนาจ และ':''}มี<b>ธาตุอำนาจ (ธาตุ${el})</b> เป็นธาตุส่งเสริมดวงตัวเอง${cnt>0?` (มีในดวง ${cnt} ตัว)`:''} มีภาวะผู้นำ รักระบบระเบียบ รับผิดชอบสูงและคุมงานได้ดี เหมาะให้เป็น <b>ฝ่ายบริหารจัดการ / หัวหน้างาน / ผู้จัดการโครงการ</b>`,
+            normalDesc:(el,cnt)=>`มี<b>ธาตุอำนาจ (ธาตุ${el})</b> โดดเด่น (${cnt} ตัว) ทำงานเป็นระบบ มีวินัยและคุมมาตรฐานได้ดี เหมาะกับงาน <b>ฝ่ายบริหารจัดการ หรือดูแลกฎระเบียบองค์กร</b>`
+        },
+        {
+            key:'resource', elem:elResource,
+            shortName:'ธาตุแม่/วิชาการ',
+            thaiGroup:'ธาตุแม่ / อุปถัมภ์ (พลังความรู้และเอกสาร)',
+            jobs:['ฝ่ายวิชาการ','ฝ่ายบัญชี / เอกสาร'],
+            cnt:rawCounts[elResource]||0, wt:ec[elResource]||0,
+            isFav:staffYong.includes(elResource),
+            isFollowPrimary:false,
+            strongDesc:(el,cnt)=>`มี<b>ธาตุแม่ / อุปถัมภ์ (ธาตุ${el})</b> เยอะ (${cnt} ตัว) และช่วยหนุนดวงตัวเอง เก่งเรื่องวิชาการ คิดวิเคราะห์เป็นระบบ ละเอียดรอบคอบกับข้อมูลและตัวเลข เหมาะมากสำหรับ <b>ฝ่ายวิชาการ หรือฝ่ายบัญชี / การเงิน / เอกสารสำคัญ</b>`,
+            normalDesc:(el,cnt)=>`มี<b>ธาตุแม่ / อุปถัมภ์ (ธาตุ${el})</b> เยอะ (${cnt} ตัว) ถนัดงานวิชาการ การเรียนรู้ และความละเอียดรอบคอบ เหมาะให้ทำ <b>ฝ่ายวิชาการ หรือฝ่ายบัญชี / งานข้อมูลหลังบ้าน</b>`
+        },
+        {
+            key:'comp', elem:elComp,
+            shortName:'เพื่อน/ประสานงาน',
+            thaiGroup:'ธาตุเพื่อนและพวกพ้อง (พลังทีมและมนุษยสัมพันธ์)',
+            jobs:['ฝ่ายประสานงาน','ดูแลลูกค้าสัมพันธ์ / ทีมงาน'],
+            cnt:rawCounts[elComp]||0, wt:ec[elComp]||0,
+            isFav:staffYong.includes(elComp),
+            isFollowPrimary:(stType==='dominant_new'),
+            strongDesc:(el,cnt)=>`มี<b>ธาตุเพื่อนและพวกพ้อง (ธาตุ${el})</b> เยอะ (${cnt} ตัว) และเป็นพลังเสริมดวง มนุษยสัมพันธ์ดี เข้ากับคนง่าย เชื่อมโยงคนและทำงานเป็นทีมเก่ง เหมาะมากสำหรับ <b>ฝ่ายประสานงาน / แอดมินประสานทีม / ลูกค้าสัมพันธ์</b>`,
+            normalDesc:(el,cnt)=>`มี<b>ธาตุเพื่อนและพวกพ้อง (ธาตุ${el})</b> เยอะ (${cnt} ตัว) มีทักษะการเข้าสังคมและทำงานร่วมกับผู้อื่นได้ดี เหมาะเป็น <b>ฝ่ายประสานงาน หรือประสานงานโครงการ</b>`
+        },
+        {
+            key:'wealth', elem:elWealth,
+            shortName:'โชคลาภ/จัดซื้อ',
+            thaiGroup:'ธาตุโชคลาภ (พลังการค้าและความคุ้มค่า)',
+            jobs:['ฝ่ายจัดซื้อ','ต่อรองราคา / พัฒนาธุรกิจ'],
+            cnt:rawCounts[elWealth]||0, wt:ec[elWealth]||0,
+            isFav:staffYong.includes(elWealth),
+            isFollowPrimary:isFollow && stLabel.includes('โชคลาภ'),
+            strongDesc:(el,cnt,isFlw)=>`${isFlw?'ดวงเด่นตามกระแสโชคลาภเต็มที่ และ':''}มี<b>ธาตุโชคลาภ (ธาตุ${el})</b> เยอะ (${cnt} ตัว) และเป็นธาตุส่งเสริมดวงตัวเอง มองเรื่องความคุ้มค่า ต้นทุน และกำไรได้เฉียบขาด หัวการค้าเก่ง เหมาะมากสำหรับ <b>ฝ่ายจัดซื้อ / ต่อรองราคา / บริหารรายได้</b>`,
+            normalDesc:(el,cnt)=>`มี<b>ธาตุโชคลาภ (ธาตุ${el})</b> เด่น (${cnt} ตัว) รู้จักบริหารจัดการทรัพยากรและมองความคุ้มค่าได้ดี เหมาะกับงาน <b>ฝ่ายจัดซื้อ หรือฝ่ายสนับสนุนการขาย</b>`
+        }
+    ];
+
+    roles.forEach(r=>{
+        // คะแนนความเหมาะสมของตำแหน่งงานแต่ละสาย
+        // หมายเหตุ: ธาตุเพื่อน (comp) นับรวมตัวเจ้าชะตาเอง 1 ตัวอยู่แล้ว จึงหักฐานออก 1 ตัวก่อนคำนวณความเยอะ
+        const effCnt=(r.key==='comp')?Math.max(0,r.cnt-1):r.cnt;
+        const effWt=(r.key==='comp')?Math.max(0,r.wt-1):r.wt;
+        let sc=effWt*2.4 + effCnt*2.2;
+        if(r.isFav) sc+=5.5;
+        if(r.isFav && (effCnt>=2 || effWt>=2.5)) sc+=6.0;
+        if(r.key==='power' && r.isFav) sc+=4.5; // ดวงที่ธาตุอำนาจส่งเสริมดวง -> บริหารจัดการเด่นแม้ตัวเลขไม่เยอะมาก
+        if(r.key==='resource' && (r.cnt>=2 || r.wt>=2.5)) sc+=4.5; // ธาตุแม่เยอะ -> วิชาการ/บัญชี
+        if(r.key==='comp' && (r.cnt>=3 || r.wt>=3.5)) sc+=4.5; // ธาตุเพื่อนเยอะ -> ประสานงาน
+        if(r.isFollowPrimary) sc+=10.0; // ดวงเด่นตามกระแส (สละดิถีตามถ่ายเท/โชคลาภ/อำนาจ)
+        r.score=sc;
+        r.isStrongFit=(r.isFollowPrimary) || (r.isFav && (effCnt>=2 || effWt>=2.5)) || (r.key==='power' && r.isFav) || (r.key==='resource' && r.cnt>=2) || (r.key==='comp' && r.cnt>=3);
+    });
+
+    const ranked=[...roles].sort((a,b)=>b.score-a.score);
+    const primary=ranked[0];
+    const secondary=(ranked[1] && (ranked[1].isStrongFit || ranked[1].score>=primary.score*0.72))?ranked[1]:null;
+
+    const primaryDesc=primary.isFav?primary.strongDesc(primary.elem,primary.cnt,primary.isFollowPrimary):primary.normalDesc(primary.elem,primary.cnt);
+    const secDesc=secondary?(secondary.isFav?secondary.strongDesc(secondary.elem,secondary.cnt,secondary.isFollowPrimary):secondary.normalDesc(secondary.elem,secondary.cnt)):'';
+
+    const topPills=primary.jobs.map(j=>`<span class="emp-job-pill emp-job-pill-top">&#11088; ${j}</span>`).join('');
+    const subPills=secondary?secondary.jobs.map(j=>`<span class="emp-job-pill emp-job-pill-sub">+ ${j}</span>`).join(''):'';
+
+    const aptGrid=roles.map(r=>{
+        const isTop=(r.key===primary.key);
+        const cls=isTop?'is-top':(r.isFav?'is-fav':'');
+        return`<div class="emp-aptitude-cell ${cls}"><div>${r.shortName}</div><div style="font-size:13.5px;margin:2px 0">${r.cnt} ตัว</div><div style="font-size:8.5px;opacity:.85">${isTop?'เด่นสุด!':(r.isFav?'หนุนดวง':'ธาตุ'+r.elem)}</div></div>`;
+    }).join('');
+
+    const html=`<div class="emp-job-box">
+        <div style="font-size:13px;font-weight:800;color:#0369a1;margin-bottom:4px">&#127919; วิเคราะห์ความถนัด &amp; ตำแหน่งงานที่เหมาะกับดวงของ ${staff.name}</div>
+        <div style="font-size:11.3px;color:#475569;margin-bottom:6px">ลักษณะดวงพนักงาน: <b>${stLabel}</b> • ธาตุส่งเสริมดวงตัวเอง: ${renderYongElemBadges(staffYong)}</div>
+        <div style="font-size:11.5px;font-weight:800;color:#334155">ตำแหน่งงานที่แนะนำจากพื้นดวงพนักงาน:</div>
+        <div class="emp-job-tags-row">${topPills}${subPills}</div>
+        <div style="font-size:12.3px;line-height:1.6;color:#1e293b">
+            <div><b>• จุดเด่นหลัก (${primary.thaiGroup}):</b> ${primaryDesc}</div>
+            ${secondary?`<div style="margin-top:5px"><b>• จุดเด่นรอง (${secondary.thaiGroup}):</b> ${secDesc}</div>`:''}
+        </div>
+        <div class="emp-aptitude-grid">${aptGrid}</div>
+    </div>`;
+
+    const summaryLine=`แนะนำหลัก: ${primary.jobs.join(' / ')}${secondary?' | รอง: '+secondary.jobs.join(' / '):''}`;
+    return{html,summaryLine,primary,secondary};
+}
+
+function updateEmpAnalysis(){
+    const boss=getEmpChartData('boss'),staff=getEmpChartData('emp');
+    if(!boss||!staff)return;
+    const unknownHour=!!document.getElementById('empUnknownHourChk')?.checked;
+    const staffRoleTxt=(document.getElementById('empStaffRole')?.value||'').trim();
+    const staffDisplayName=staffRoleTxt?`${staff.name} (${staffRoleTxt})`:staff.name;
+    const friendlyBossSt=formatFriendlyStructureLabel(boss.st.badgeText);
+
+    syncEmpBossYongChips(boss.yongShen);
+    document.getElementById('empBossSummaryBar').innerHTML=`<b>${boss.name}</b> <span style="font-size:11px;color:#9d174d">(${boss.sourceLabel})</span><br>ธาตุประจำตัว <b>ธาตุ${TIANGAN_DATA[boss.dm].elem}</b> • ${friendlyBossSt}<br>ธาตุส่งเสริมดวงเจ้านาย: ${renderYongElemBadges(boss.yongShen)}`;
+    document.getElementById('empStaffSummaryBar').innerHTML=`<b>${staffDisplayName}</b> <span style="font-size:11px;color:#0284c7">(${staff.sourceLabel})</span><br>ธาตุประจำตัว <b>ธาตุ${TIANGAN_DATA[staff.dm].elem}</b>${staff.birthDate?' • เกิด '+formatBirthDateWithBE(staff.birthDate):''}${unknownHour?' • <i>(ไม่เทียบเสายาม)</i>':''}`;
+
+    document.getElementById('empGridLabelBoss').innerText=`👑 ดวงเจ้านาย: ${boss.name} [ธาตุประจำตัว: ธาตุ${TIANGAN_DATA[boss.dm].elem}]`;
+    document.getElementById('empGridLabelStaff').innerText=`👤 ดวงพนักงาน: ${staffDisplayName} [ธาตุประจำตัว: ธาตุ${TIANGAN_DATA[staff.dm].elem}]`;
+    renderEmpPillarsGrid('empGridBoss',boss.pillars,[],false);
+    renderEmpPillarsGrid('empGridStaff',staff.pillars,boss.yongShen,unknownHour);
+
+    // 1) นับจำนวนธาตุในดวงพนักงานทุกหลักรวมกัน (เกณฑ์ 3 ตัวขึ้นไป)
+    const rawCounts={'ไม้':0,'ไฟ':0,'ดิน':0,'ทอง':0,'น้ำ':0};
+    const staffKeys=unknownHour?['year','month','day']:['year','month','day','time'];
+    staffKeys.forEach(k=>{
+        const p=JIAZI_60[staff.pillars[k]];
+        rawCounts[baseElem(TIANGAN_DATA[p.gan].elem)]++;
+        rawCounts[baseElem(DIZHI_DATA[p.zhi].elem)]++;
+    });
+    const ysColors={'ไม้':'#15803d','ไฟ':'#dc2626','ดิน':'#b45309','ทอง':'#4f46e5','น้ำ':'#0284c7'};
+    const ysBgs={'ไม้':'#ecfdf5','ไฟ':'#fff1f2','ดิน':'#fffbeb','ทอง':'#eef2ff','น้ำ':'#f0f9ff'};
+    document.getElementById('empElemCountRow').innerHTML=['ไม้','ไฟ','ดิน','ทอง','น้ำ'].map(el=>{
+        const cnt=rawCounts[el],isYS=boss.yongShen.includes(el),isHit=isYS&&cnt>=3;
+        return`<div class="emp-elem-pill ${isYS?'is-yongshen':''} ${isHit?'is-strong-hit':''}" style="border-color:${isYS?ysColors[el]:'#e2e8f0'};background:${isYS?ysBgs[el]:'#fff'};color:${ysColors[el]}"><div style="font-size:10.5px">${el}${isYS?' ★':''}</div><div style="font-size:18px;line-height:1.15">${cnt}</div><div style="font-size:9px;color:#64748b">${isHit?'หนุนดวงมาก!':(isYS?'ธาตุหนุนดวง':'ตัว')}</div></div>`;
+    }).join('');
+
+    const totalYongCount=boss.yongShen.reduce((s,el)=>s+(rawCounts[el]||0),0);
+    const strongYongElems=boss.yongShen.filter(el=>(rawCounts[el]||0)>=3);
+    const hasStrongYong=totalYongCount>=3;
+
+    let yongHtml='';
+    const doList=[],avoidList=[];
+    if(strongYongElems.length>0){
+        const details=strongYongElems.map(el=>{
+            const info=getYongShenBossRoleInfo(boss.dmElem,el);
+            doList.push(`<b>เด่นด้านธาตุ${el} (${rawCounts[el]} ตัว — ${info.roleLabel}):</b> ${info.useRole}`);
+            return`<div style="margin-top:6px;padding-top:6px;border-top:1px dashed #ddd6fe"><b>• พนักงานคนนี้มีธาตุ${el} จำนวนมาก (${rawCounts[el]} ตัว)</b> ถือว่าเป็นธาตุส่งเสริมดวงเจ้านาย ในด้าน <b>${info.roleLabel}</b> (เจ้านายธาตุประจำตัวคือธาตุ${boss.dmElem} • ${friendlyBossSt}) — ${info.desc}</div>`;
+        }).join('');
+        yongHtml=`<div class="emp-detail-card is-yongshen"><b>&#10024; ผลวิเคราะห์ธาตุส่งเสริมดวงเจ้านาย (ผ่านเกณฑ์ 3 ตัวขึ้นไป):</b><br>ในดวงของ <b>${staff.name}</b> มีธาตุส่งเสริมดวงเจ้านายรวมทุกหลัก <b>${totalYongCount} ตัว</b> โดยเฉพาะ <b>${strongYongElems.map(e=>`ธาตุ${e} (${rawCounts[e]} ตัว)`).join(' และ ')}</b> ถือว่าเป็นธาตุส่งเสริมดวงเจ้านายโดยตรง${details}</div>`;
+    }else if(hasStrongYong){
+        const activeYS=boss.yongShen.filter(el=>rawCounts[el]>0).sort((a,b)=>rawCounts[b]-rawCounts[a]);
+        const topEl=activeYS[0]||boss.yongShen[0];
+        const info=getYongShenBossRoleInfo(boss.dmElem,topEl);
+        doList.push(`<b>มีธาตุส่งเสริมดวงรวม ${totalYongCount} ตัว (เด่นธาตุ${topEl}):</b> ${info.useRole}`);
+        yongHtml=`<div class="emp-detail-card is-yongshen"><b>&#10024; ผลวิเคราะห์ธาตุส่งเสริมดวงเจ้านาย (ผ่านเกณฑ์รวม 3 ตัวขึ้นไป):</b><br>ในดวงของ <b>${staff.name}</b> มีธาตุส่งเสริมดวงเจ้านายรวมกันทุกหลัก <b>${totalYongCount} ตัว</b> (${activeYS.map(e=>`ธาตุ${e} ${rawCounts[e]} ตัว`).join(', ')}) ถือว่าช่วยเติมพลังและเป็นประโยชน์กับเจ้านายได้ดี โดยเฉพาะด้าน <b>${info.roleLabel}</b> — ${info.desc}</div>`;
+    }else{
+        yongHtml=`<div class="emp-detail-card"><b>• ผลวิเคราะห์ธาตุส่งเสริมดวงเจ้านาย:</b><br>ในดวงของ <b>${staff.name}</b> มีธาตุส่งเสริมดวงของเจ้านาย (${boss.yongShen.map(e=>'ธาตุ'+e).join(', ')}) รวมทั้งหมด <b>${totalYongCount} ตัว</b> (ยังไม่ถึงเกณฑ์ 3 ตัวขึ้นไป) จึงไม่ได้เด่นด้านการหนุนธาตุให้เจ้านายโดยตรง แนะนำให้พิจารณาจากผลเทียบดวงเสาต่อเสาและความสามารถในการทำงานเป็นหลักครับ</div>`;
+    }
+    document.getElementById('empYongShenInsightBox').innerHTML=yongHtml;
+    const empJobFit=analyzeEmployeeJobFit(staff, rawCounts);
+    document.getElementById('empJobFitBox').innerHTML=empJobFit.html;
+
+    // 2) เทียบเสาต่อเสาเท่านั้น (ไม่เทียบข้ามเสา!)
+    const PILLAR_RULES={
+        year:{
+            title:'เสาปี (นโยบาย • วิสัยทัศน์ • ลูกค้ารายใหญ่)',short:'เสาปี',
+            harmony:'มีวิสัยทัศน์และมุมมองภาพรวมไปในทางเดียวกับเจ้านาย เข้าใจนโยบายบริษัทได้ดี สามารถสั่งงานแล้วนำไปปฏิบัติต่อได้เป็นอย่างดี เหมาะเป็นตัวแทนประสานงานผู้ใหญ่หรือดูแลลูกค้ารายใหญ่',
+            clash:'พนักงานคนนี้ไม่เหมาะที่จะสนองนโยบายของเจ้านายได้ดีนัก เพราะเสาปีขัดแย้งกัน (ชงกัน) มักจะมีความเห็นไม่ลงรอยกัน ไม่ค่อยทำตามคำสั่งเท่าไหร่ <b>ไม่ควรนำมาช่วยคิด ไม่ควรให้ช่วยวางนโยบาย และไม่ควรให้ไปติดต่อลูกค้ารายใหญ่</b> เพราะจะคุยกันไม่ลงรอย หากหาคนอื่นไม่ได้แล้ว ให้ลูกน้องคนนี้ไปช่วยงานด้านอื่นแทน',
+            neutral:'รับนโยบายและคำสั่งในภาพรวมได้ตามปกติ ไม่มีแรงปะทะหรือขัดแย้งทางความคิด',
+            doText:'<b>เสาปีเข้าคู่ส่งเสริมกัน:</b> มอบหมายงานต่อยอดนโยบาย ประสานงานผู้ใหญ่ หรือดูแลลูกค้ารายใหญ่ได้ดีเยี่ยม',
+            avoidText:'<b>เสาปีขัดแย้งกัน (ชง):</b> ไม่ควรนำมาช่วยคิด/วางนโยบาย และไม่ควรให้ไปติดต่อลูกค้ารายใหญ่ (หากจำเป็นให้ไปช่วยงานด้านอื่นแทน)'
+        },
+        month:{
+            title:'เสาเดือน (การทำงานร่วมกัน • หน้าที่หลักใกล้ชิด)',short:'เสาเดือน',
+            harmony:'จะเข้ามาช่วยงานเจ้านายได้ดีเป็นพิเศษ จังหวะการทำงานเข้าขากันมาก สามารถทำงานใกล้ชิด รับช่วงต่อภารกิจหลัก และช่วยผลักดันงานประจำวันของบริษัทได้อย่างคล่องตัว',
+            clash:'<b>ไม่ควรนำมาใช้งานใกล้ตัว</b> เพราะทำงานร่วมกันแล้วจะเกิดปัญหาวุ่นวาย ขัดแย้งในวิธีการทำงาน หรือสื่อสารคลาดเคลื่อนได้ง่าย ควรจัดให้อยู่คนละแผนก มีหัวหน้างานคั่นกลาง หรือมอบหมายงานที่ทำแยกเป็นอิสระ',
+            neutral:'ทำงานร่วมกันและประสานงานในหน้าที่หลักได้ราบรื่นตามปกติ',
+            doText:'<b>เสาเดือนเข้าคู่ส่งเสริมกัน:</b> เหมาะให้เข้ามาช่วยงานเจ้านายได้ดีเป็นพิเศษและดูแลภารกิจหลักขององค์กร',
+            avoidText:'<b>เสาเดือนขัดแย้งกัน (ชง):</b> ไม่ควรนำมาใช้งานใกล้ตัว เพราะทำงานร่วมกันแล้วจะเกิดปัญหาวุ่นวาย'
+        },
+        day:{
+            title:'เสาวัน (ความใกล้ชิดส่วนตัว • เลขาติดตัว)',short:'เสาวัน',
+            harmony:'มีความเข้าอกเข้าใจและรู้ใจเจ้านายดีมาก คุยกันถูกคอ ไว้วางใจได้ เหมาะแก่การเป็นมือขวา ผู้ช่วยส่วนตัว หรือเลขาคู่ใจที่คอยดูแลจัดการเรื่องสำคัญให้เจ้านาย',
+            clash:'<b>ไม่ควรให้เป็นเลขาติดตัว</b> เพราะจะสร้างปัญหาในเรื่องส่วนตัว ทัศนคติการใช้ชีวิตไม่ตรงกัน ใกล้ชิดเกินไปจะเกิดเรื่องจุกจิกกวนใจ ควรรักษาระยะห่างแบบมืออาชีพ',
+            neutral:'ความสัมพันธ์ส่วนตัวอยู่ในเกณฑ์สุภาพและมืออาชีพ ไม่มีปัญหาส่วนตัวมากวนใจ',
+            doText:'<b>เสาวันเข้าคู่ส่งเสริมกัน:</b> เหมาะเป็นเลขาคู่ใจ ผู้ช่วยส่วนตัว หรือมือขวาที่ไว้วางใจได้',
+            avoidText:'<b>เสาวันขัดแย้งกัน (ชง):</b> ไม่ควรเป็นเลขาติดตัว เพราะจะสร้างปัญหาในเรื่องส่วนตัว'
+        },
+        time:{
+            title:'เสายาม (การดูแลพนักงาน • ยานพาหนะ • การเดินทาง)',short:'เสายาม',
+            harmony:'เหมาะมากที่จะให้ช่วยดูแลพนักงานและลูกน้องในทีม รวมถึงดูแลเรื่องยานพาหนะ การเดินทาง งานบริการหลังบ้าน และโครงการระยะยาวของบริษัท',
+            clash:'<b>ไม่ควรมาช่วยดูแลพนักงาน ไม่ควรเป็นพนักงานขับรถของเจ้านาย และไม่ควรดูแลยานพาหนะของเจ้านาย</b> เพราะจะเกิดปัญหาเรื่องการคุมลูกน้องหรือเหตุจุกจิกเกี่ยวกับรถและการเดินทาง ควรจัดให้ทำงานเฉพาะทางที่ไม่ต้องคุมทีมหรือยุ่งกับรถของเจ้านาย',
+            neutral:'สามารถช่วยงานสนับสนุนทั่วไป งานบริการ หรือประสานงานทีมงานได้ตามปกติ',
+            doText:'<b>เสายามเข้าคู่ส่งเสริมกัน:</b> เหมาะให้ช่วยดูแลพนักงานในทีม คุมบริวาร หรือดูแลงานเดินทางและยานพาหนะ',
+            avoidText:'<b>เสายามขัดแย้งกัน (ชง):</b> ไม่ควรมาช่วยดูแลพนักงาน ไม่ควรเป็นพนักงานขับรถ และไม่ควรดูแลยานพาหนะของเจ้านาย'
+        }
+    };
+
+    const orderRTL=['time','day','month','year'];
+    const orderRead=['year','month','day','time'];
+    const pillarResults={};
+    let clashCount=0,harmonyCount=0;
+
+    orderRead.forEach(k=>{
+        if(k==='time'&&unknownHour){pillarResults[k]={skipped:true};return}
+        const bP=JIAZI_60[boss.pillars[k]],eP=JIAZI_60[staff.pillars[k]];
+        const branchClash=CLASH_MAP[bP.zhi]===eP.zhi;
+        const branchHarmony=LIUHE_TRANSFORM_MAP[bP.zhi]?.partner===eP.zhi;
+        const stemClash=empCompareRuleMode==='both'&&(EMP_STEM_CLASH_MAP[bP.gan]===eP.gan);
+        const stemHarmony=empCompareRuleMode==='both'&&(STEM_COMBINE_MAP[bP.gan]?.p===eP.gan);
+        const isClash=branchClash||stemClash;
+        const isHarmony=branchHarmony||stemHarmony;
+        if(isClash)clashCount++;
+        if(isHarmony)harmonyCount++;
+        const tags=[];
+        if(branchClash)tags.push(`ปีนักษัตรปะทะกัน (${DIZHI_DATA[bP.zhi].name} ชง ${DIZHI_DATA[eP.zhi].name})`);
+        if(stemClash)tags.push(`ธาตุแถวบนขัดแย้งกัน (${TIANGAN_DATA[bP.gan].elem} ปะทะ ${TIANGAN_DATA[eP.gan].elem})`);
+        if(branchHarmony)tags.push(`ปีนักษัตรเข้าคู่ส่งเสริมกัน (${DIZHI_DATA[bP.zhi].name}–${DIZHI_DATA[eP.zhi].name})`);
+        if(stemHarmony)tags.push(`ธาตุแถวบนเข้าคู่ส่งเสริมกัน (${TIANGAN_DATA[bP.gan].elem} เข้าคู่ ${TIANGAN_DATA[eP.gan].elem} เสริมพลังธาตุ${STEM_COMBINE_MAP[bP.gan].e})`);
+        pillarResults[k]={skipped:false,bP,eP,isClash,isHarmony,tags};
+        if(isHarmony&&!isClash)doList.push(PILLAR_RULES[k].doText);
+        if(isClash)avoidList.push(PILLAR_RULES[k].avoidText);
+    });
+
+    document.getElementById('empPillarConnectorRow').innerHTML=orderRTL.map(k=>{
+        const r=pillarResults[k],lbl=PILLAR_RULES[k].short;
+        if(r.skipped)return`<div class="emp-conn-pill emp-conn-neutral"><span>${lbl}</span><span>ไม่เทียบ</span></div>`;
+        if(r.isClash&&r.isHarmony)return`<div class="emp-conn-pill emp-conn-both"><span>&#9889; มีทั้งหนุน+ชง</span><span>${lbl}</span></div>`;
+        if(r.isClash)return`<div class="emp-conn-pill emp-conn-clash"><span>&#9889; ขัดแย้ง (ชง)</span><span>${lbl}</span></div>`;
+        if(r.isHarmony)return`<div class="emp-conn-pill emp-conn-harmony"><span>&#129309; เข้าคู่ส่งเสริม</span><span>${lbl}</span></div>`;
+        return`<div class="emp-conn-pill emp-conn-neutral"><span>&#10024; ราบรื่น</span><span>${lbl}</span></div>`;
+    }).join('');
+
+    document.getElementById('empPillarCardsBox').innerHTML=orderRead.map((k,idx)=>{
+        const r=pillarResults[k],rule=PILLAR_RULES[k];
+        if(r.skipped)return`<div class="emp-detail-card"><b>${idx+1}. ${rule.title}:</b> <i>ไม่ได้กรอกเวลาเกิดพนักงาน จึงข้ามการเทียบเสายาม</i></div>`;
+        const cls=r.isClash?'is-clash':(r.isHarmony?'is-harmony':'');
+        const badge=r.isClash&&r.isHarmony?'<span style="color:#b45309;font-weight:800">[มีทั้งจุดส่งเสริมและจุดขัดแย้ง]</span>':r.isClash?'<span style="color:#be123c;font-weight:800">[⚡ ขัดแย้ง/ชงกัน]</span>':r.isHarmony?'<span style="color:#047857;font-weight:800">[🤝 เข้าคู่ส่งเสริมกัน]</span>':'<span style="color:#0284c7;font-weight:800">[✨ ราบรื่น ไม่ชงกัน]</span>';
+        let body='';
+        if(r.isClash&&r.isHarmony)body=`${rule.clash}<div style="margin-top:4px;color:#047857"><i>(หมายเหตุ: มีจุดที่เข้าคู่ส่งเสริมกันร่วมด้วย ทำให้พอคุยหรือปรับตัวกันได้บ้าง แต่ยังต้องระวังเรื่องที่ขัดแย้งข้างต้น)</i></div>`;
+        else if(r.isClash)body=rule.clash;
+        else if(r.isHarmony)body=rule.harmony;
+        else body=rule.neutral;
+        const pairInfo=`เจ้านาย: ธาตุ${TIANGAN_DATA[r.bP.gan].elem} / ปี${DIZHI_DATA[r.bP.zhi].name}  vs  พนักงาน: ธาตุ${TIANGAN_DATA[r.eP.gan].elem} / ปี${DIZHI_DATA[r.eP.zhi].name}`;
+        return`<div class="emp-detail-card ${cls}"><div><b>${idx+1}. ${rule.title}</b> ${badge}</div><div style="font-size:11.2px;color:#64748b;margin:2px 0 4px">${pairInfo}${r.tags.length?'<br>• '+r.tags.join(' | '):''}</div><div>${body}</div></div>`;
+    }).join('');
+
+    // 3) สรุปภาพรวม (Verdict Banner)
+    let vCls='emp-verdict-good',vTitle='',vSub='';
+    if(clashCount===0 && hasStrongYong && harmonyCount>0){
+        vCls='emp-verdict-great';
+        vTitle='🌟 สุดยอดพนักงานส่งเสริมดวงเจ้านาย (ไม่มีเสาชง + เข้าคู่ส่งเสริม + มีธาตุหนุนดวงมาก)';
+        vSub=`${staff.name} ไม่มีเสาใดขัดแย้งหรือชงเจ้านายเลย แถมมีจุดเข้าคู่ส่งเสริมกัน ${harmonyCount} เสา และมีธาตุส่งเสริมดวงเจ้านายถึง ${totalYongCount} ตัว ถือเป็นกำลังสำคัญที่ช่วยหนุนดวงและพาธุรกิจเติบโตได้ดีมากครับ`;
+    }else if(clashCount===0 && (hasStrongYong || harmonyCount>0)){
+        vCls='emp-verdict-great';
+        vTitle='💚 พนักงานส่งเสริมดวงเจ้านาย (ไม่มีเสาชงเลย + มีพลังหนุนดวง)';
+        vSub=`${staff.name} ไม่มีเสาที่ชงเจ้านายเลย${harmonyCount>0?` มีจุดเข้าคู่ส่งเสริมกัน ${harmonyCount} เสา`:''}${hasStrongYong?` และมีธาตุส่งเสริมดวงเจ้านายรวม ${totalYongCount} ตัว`:''} ถือว่าส่งเสริมเจ้านาย ทำงานร่วมกันราบรื่นและช่วยงานได้ดีครับ`;
+    }else if(clashCount===0){
+        vCls='emp-verdict-good';
+        vTitle='🩵 ส่งเสริมเจ้านาย (ไม่มีเสาไหนชงเจ้านายเลย)';
+        vSub=`${staff.name} ไม่มีเสาใดชงกับดวงเจ้านายเลย ถือว่าส่งเสริมเจ้านาย ทำงานร่วมกันได้สงบราบรื่น ไม่มีแรงต้านหรือปัญหาขัดแย้ง สามารถใช้งานได้ตามความถนัด`;
+    }else if(hasStrongYong){
+        vCls='emp-verdict-caution';
+        vTitle=`💛 มีธาตุส่งเสริมดวงเจ้านาย (${totalYongCount} ตัว) แต่มีจุดขัดแย้ง (ชง) ${clashCount} เสา`;
+        vSub=`${staff.name} มีธาตุส่งเสริมดวงที่เป็นประโยชน์ช่วยหนุนเจ้านายได้ แต่ควรจัดตำแหน่งงานให้เลี่ยงจุดที่ชงตามคำแนะนำด้านล่าง เพื่อให้ได้ประโยชน์สูงสุดโดยไม่เกิดความขัดแย้ง`;
+    }else if(clashCount===1){
+        vCls='emp-verdict-caution';
+        vTitle='🧡 พบจุดขัดแย้ง (ชง) 1 เสา (ควรจัดวางตำแหน่งให้เลี่ยงจุดที่ชง)';
+        vSub=`สามารถร่วมงานกันได้หากจัดขอบเขตหน้าที่ให้เหมาะสมและหลีกเลี่ยงงานที่เกี่ยวข้องกับเสาที่ชงเจ้านายครับ`;
+    }else{
+        vCls='emp-verdict-warn';
+        vTitle=`🔴 พบจุดขัดแย้ง (ชง) หลายเสา (${clashCount} เสา) — ควรระวังการจัดตำแหน่งเป็นพิเศษ`;
+        vSub=`มีความเห็นหรือจังหวะการทำงานต่างขั้วกับเจ้านายหลายจุด หากจำเป็นต้องรับเข้าทำงานควรให้อยู่แผนกแยกอิสระและมีหัวหน้างานคั่นกลาง ไม่ควรใช้งานใกล้ตัวเจ้านายครับ`;
+    }
+    document.getElementById('empVerdictBanner').className='emp-verdict-banner '+vCls;
+    document.getElementById('empVerdictBanner').innerHTML=`<div style="font-size:13.8px;font-weight:800;margin-bottom:4px">${vTitle}</div><div style="font-size:12.2px;line-height:1.55">${vSub}</div>`;
+
+    const doHtml=doList.length?doList.map(x=>`• ${x}`).join('<br>'):'• สามารถใช้งานตามทักษะและความถนัดในสายงานหลักได้ตามปกติ';
+    const avoidHtml=avoidList.length?avoidList.map(x=>`• ${x}`).join('<br>'):'• ไม่มีเสาชงเจ้านายเลย สามารถวางใจมอบหมายงานได้ทุกด้านโดยไม่ต้องกังวลแรงปะทะ';
+    document.getElementById('empActionGuideBox').innerHTML=`
+        <div class="emp-guide-box emp-guide-do"><b>&#9989; ด้านที่ควรใช้พนักงานคนนี้ (จุดส่งเสริมเจ้านาย):</b><br>${doHtml}</div>
+        <div class="emp-guide-box emp-guide-avoid"><b>&#9888;&#65039; ด้านที่ควรหลีกเลี่ยง (ข้อควรระวังจากเสาที่ชง):</b><br>${avoidHtml}</div>
+    `;
+
+    const strip=s=>s.replace(/<[^>]+>/g,'');
+    lastEmpReportText=`• ผลเทียบดวงพนักงาน (เจ้านาย vs ลูกน้อง) โดย อ.ป๊อบ •\n- เจ้านาย: ${boss.name} [ธาตุประจำตัว: ธาตุ${TIANGAN_DATA[boss.dm].elem} | ธาตุส่งเสริมดวง: ${boss.yongShen.map(e=>'ธาตุ'+e).join(', ')}]\n- พนักงาน: ${staffDisplayName} [ธาตุประจำตัว: ธาตุ${TIANGAN_DATA[staff.dm].elem}]\n- สรุปภาพรวม: ${strip(vTitle)}\n- ธาตุส่งเสริมดวงเจ้านายในดวงพนักงาน: รวม ${totalYongCount} ตัว (ไม้:${rawCounts['ไม้']} ไฟ:${rawCounts['ไฟ']} ดิน:${rawCounts['ดิน']} ทอง:${rawCounts['ทอง']} น้ำ:${rawCounts['น้ำ']})\n- ตำแหน่งงานที่เหมาะกับดวงพนักงาน: ${empJobFit.summaryLine}\n\n[ด้านที่ควรใช้]\n${strip(doHtml.replace(/<br>/g,'\n'))}\n\n[ด้านที่ควรหลีกเลี่ยง]\n${strip(avoidHtml.replace(/<br>/g,'\n'))}`;
+}
+
+function copyEmpSummary(){
+    if(!lastEmpReportText)updateEmpAnalysis();
+    if(navigator.clipboard?.writeText){
+        navigator.clipboard.writeText(lastEmpReportText).then(()=>showEmpToast('คัดลอกผลเทียบดวงพนักงานส่ง LINE เรียบร้อยแล้ว!')).catch(()=>{empFallbackCopy(lastEmpReportText)});
+    }else{empFallbackCopy(lastEmpReportText)}
+}
+function empFallbackCopy(txt){
+    const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
+    showEmpToast('คัดลอกผลเทียบดวงพนักงานส่ง LINE เรียบร้อยแล้ว!');
+}
+
 // ==================== Zone 2: Flying Stars 9 Ki + Bad Directions + Satellite Map ====================
 const STAR_INFO={
     1:{name:'1 ขาว',el:'น้ำ',color:'#0284c7',mean:'ปัญญา/ผู้ใหญ่/เดินทาง',cls:'star-good'},
@@ -1781,33 +2615,243 @@ function getAnnualCenterStar(y){const v=(2027-y)%9;return v<=0?v+9:v}
 function getMonthlyCenterStar(yZhi,mNum){const st=('子午卯酉'.includes(yZhi)?8:('辰戌丑未'.includes(yZhi)?5:2)),v=(st-mNum)%9;return v<=0?v+9:v}
 function flyStarsMap(c){const o={};for(let k in LO_SHU_OFFSETS)o[k]=((c+LO_SHU_OFFSETS[k]-1)%9)+1;return o}
 
-let badDirMap=null,badDirMarker=null,badDirOverlayGroup=null,badMapScope='ym',badMapLat=13.6772,badMapLon=100.4846,latestBadData=null;
+let badDirMap=null,badDirMarker=null,badDirOverlayGroup=null,badTileHybrid=null,badTileSat=null,badTileRoad=null;
+let badMapScope='ym',badMapLat=13.6772,badMapLon=100.4846,latestBadData=null;
+let badDirViewMode='map',badPhotoLoaded=false,badPhotoCenter={x:0.5,y:0.5},badPhotoDragging=false;
+
 function initBadDirLiveMap(){
     if(badDirMap||typeof L==='undefined')return;
-    badDirMap=L.map('badDirLiveMap',{zoomControl:true,maxZoom:21}).setView([badMapLat,badMapLon],18);
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:18,maxZoom:21,attribution:'Esri'}).addTo(badDirMap);
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:18,maxZoom:21}).addTo(badDirMap);
+    badDirMap=L.map('badDirLiveMap',{zoomControl:true,maxZoom:22}).setView([badMapLat,badMapLon],18);
+    badTileHybrid=L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&hl=th&x={x}&y={y}&z={z}',{subdomains:['0','1','2','3'],maxNativeZoom:20,maxZoom:22,attribution:'Google'});
+    badTileSat=L.tileLayer('https://mt{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}',{subdomains:['0','1','2','3'],maxNativeZoom:20,maxZoom:22,attribution:'Google'});
+    badTileRoad=L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=th&x={x}&y={y}&z={z}',{subdomains:['0','1','2','3'],maxNativeZoom:20,maxZoom:22,attribution:'Google'});
+    badTileHybrid.addTo(badDirMap);
     badDirOverlayGroup=L.layerGroup().addTo(badDirMap);
     badDirMarker=L.marker([badMapLat,badMapLon],{draggable:true}).addTo(badDirMap);
     const onMove=(la,lo,src)=>{badMapLat=la;badMapLon=lo;document.getElementById('badMapStatus').innerText=`${src}: ${la.toFixed(5)}, ${lo.toFixed(5)}`;updateBadDirMapOverlay()};
     badDirMarker.on('dragend',e=>{const p=e.target.getLatLng();onMove(p.lat,p.lng,'ลากหมุดจุดกลางบ้าน')});
     badDirMap.on('click',e=>{badDirMarker.setLatLng(e.latlng);onMove(e.latlng.lat,e.latlng.lng,'วางจุดกลางบ้าน')});
 }
-function toggleBadMapScope(){badMapScope=badMapScope==='ym'?'all':'ym';document.getElementById('btnBadMapScope').innerText=badMapScope==='ym'?'โหมด: ปี+เดือน':'โหมด: ครบ 4 เสา';updateBadDirMapOverlay()}
-function toggleBadMapFullscreen(){document.getElementById('badMapShell').classList.toggle('is-fullscreen');if(badDirMap)setTimeout(()=>badDirMap.invalidateSize(),150)}
+function setBadMapLayer(mode){
+    if(!badDirMap)return;
+    [badTileHybrid,badTileSat,badTileRoad].forEach(ly=>{if(ly&&badDirMap.hasLayer(ly))badDirMap.removeLayer(ly)});
+    if(mode==='hybrid')badTileHybrid.addTo(badDirMap);
+    else if(mode==='sat')badTileSat.addTo(badDirMap);
+    else badTileRoad.addTo(badDirMap);
+    document.getElementById('btnBadLayerHybrid').className=mode==='hybrid'?'mini-toggle-btn mini-toggle-btn-blue active':'mini-toggle-btn mini-toggle-btn-blue';
+    document.getElementById('btnBadLayerSat').className=mode==='sat'?'mini-toggle-btn mini-toggle-btn-blue active':'mini-toggle-btn mini-toggle-btn-blue';
+    document.getElementById('btnBadLayerRoad').className=mode==='road'?'mini-toggle-btn mini-toggle-btn-blue active':'mini-toggle-btn mini-toggle-btn-blue';
+}
+function setBadDirViewMode(mode){
+    badDirViewMode=mode;
+    const isPhoto=(mode==='photo');
+    document.getElementById('btnBadModeMap').className=!isPhoto?'map-mode-btn active-blue':'map-mode-btn';
+    document.getElementById('btnBadModePhoto').className=isPhoto?'map-mode-btn active-blue':'map-mode-btn';
+    document.getElementById('badMapModeControls').style.display=isPhoto?'none':'block';
+    document.getElementById('badPhotoModeControls').style.display=isPhoto?'block':'none';
+    document.getElementById('badDirLiveMap').style.display=isPhoto?'none':'block';
+    document.getElementById('badPhotoStage').style.display=isPhoto?'flex':'none';
+    document.getElementById('badMapRadiusRow').style.display=isPhoto?'none':'flex';
+    document.getElementById('badPhotoScaleRow').style.display=isPhoto?'flex':'none';
+    document.getElementById('badPhotoNorthRow').style.display=isPhoto?'flex':'none';
+    if(isPhoto){
+        document.getElementById('badMapStatus').innerText=badPhotoLoaded?'แตะหรือลากบนรูปภาพเพื่อวางจุดกลางบ้าน (ซ้อนผังทิศร้ายอัตโนมัติ)':'กรุณาอัปโหลดรูปแคป Google Maps หรือแปลนบ้านเพื่อวางซ้อนผังทิศร้าย';
+        setTimeout(renderBadPhotoOverlay,60);
+    }else{
+        initBadDirLiveMap();
+        if(badDirMap)setTimeout(()=>{badDirMap.invalidateSize();updateBadDirMapOverlay()},100);
+    }
+}
+function onBadPhotoFileSelected(ev){
+    const f=ev.target.files[0];if(!f)return;
+    const rd=new FileReader();
+    rd.onload=e=>{
+        const img=document.getElementById('badPhotoImg');
+        img.onload=()=>{
+            badPhotoLoaded=true;badPhotoCenter={x:0.5,y:0.5};
+            document.getElementById('badPhotoEmpty').style.display='none';
+            document.getElementById('badPhotoInner').style.display='block';
+            document.getElementById('badMapStatus').innerText='อัปโหลดรูปสำเร็จ! แตะหรือลากบนรูปภาพเพื่อวางจุดกลางบ้านได้เลย';
+            setTimeout(renderBadPhotoOverlay,50);
+        };
+        img.src=e.target.result;
+    };
+    rd.readAsDataURL(f);
+    ev.target.value='';
+}
+function resetBadPhotoCenter(){badPhotoCenter={x:0.5,y:0.5};renderBadPhotoOverlay()}
+function setupBadPhotoPointerEvents(){
+    const box=document.getElementById('badPhotoInner');if(!box||box._bound)return;box._bound=true;
+    const updateFromEvt=e=>{
+        const rect=box.getBoundingClientRect();if(rect.width<=0||rect.height<=0)return;
+        const x=Math.max(0.02,Math.min(0.98,(e.clientX-rect.left)/rect.width));
+        const y=Math.max(0.02,Math.min(0.98,(e.clientY-rect.top)/rect.height));
+        badPhotoCenter={x,y};renderBadPhotoOverlay();
+    };
+    box.addEventListener('pointerdown',e=>{badPhotoDragging=true;try{box.setPointerCapture(e.pointerId)}catch(ex){}updateFromEvt(e)});
+    box.addEventListener('pointermove',e=>{if(badPhotoDragging)updateFromEvt(e)});
+    box.addEventListener('pointerup',()=>{badPhotoDragging=false});
+    box.addEventListener('pointercancel',()=>{badPhotoDragging=false});
+}
+function renderBadPhotoOverlay(){
+    if(!badPhotoLoaded||!latestBadData)return;
+    const box=document.getElementById('badPhotoInner'),svg=document.getElementById('badPhotoSvg');
+    if(!box||!svg)return;
+    const w=box.clientWidth||360,h=box.clientHeight||300;
+    svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+    const cx=badPhotoCenter.x*w,cy=badPhotoCenter.y*h;
+    const scalePct=parseInt(document.getElementById('badPhotoScaleSlider')?.value)||80;
+    const op=(parseInt(document.getElementById('badMapOpacitySlider')?.value)||38)/100;
+    const northRot=parseInt(document.getElementById('badPhotoNorthSlider')?.value)||0;
+    document.getElementById('badPhotoScaleVal').innerText=scalePct+'%';
+    document.getElementById('badMapOpacityVal').innerText=Math.round(op*100)+'%';
+    document.getElementById('badPhotoNorthVal').innerText=northRot+'°';
+    const rMax=Math.min(w,h)*0.45*(scalePct/100);
+    const pt=(deg,r)=>{const a=toRad(deg+northRot-90);return{x:cx+r*Math.cos(a),y:cy+r*Math.sin(a)}};
+    const wedge=(s,e,r)=>{let s0=s,e0=e;if(e0<s0)e0+=360;const p1=pt(s0,r),p2=pt(e0,r),la=(e0-s0)>180?1:0;return`M ${cx.toFixed(1)} ${cy.toFixed(1)} L ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} A ${r.toFixed(1)} ${r.toFixed(1)} 0 ${la} 1 ${p2.x.toFixed(1)} ${p2.y.toFixed(1)} Z`};
+
+    let s=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rMax.toFixed(1)}" fill="rgba(255,255,255,0.12)" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="5 3"/>`;
+    const zSet=badMapScope==='ym'?latestBadData.ymBadSet:latestBadData.allBadSet;
+    zSet.forEach(z=>{const o=ZODIAC_DEGREES[z];if(o)s+=`<path d="${wedge(o.start,o.end,rMax)}" fill="rgba(244,63,94,${op.toFixed(2)})" stroke="#e11d48" stroke-width="1.3"/>`});
+    const tsObj=ZODIAC_DEGREES[latestBadData.taiSuiZhi];
+    if(tsObj)s+=`<path d="${wedge(tsObj.start,tsObj.end,rMax*0.74)}" fill="rgba(147,51,234,${(op*0.8).toFixed(2)})" stroke="#7e22ce" stroke-width="1.8" stroke-dasharray="4 3"/>`;
+    const f5=LO_SHU_GRID_ORDER.find(g=>g.k===latestBadData.fiveYellowDir);
+    if(f5&&f5.deg)s+=`<path d="${wedge(f5.deg[0],f5.deg[1],rMax*1.06)}" fill="rgba(245,158,11,${(op*0.85).toFixed(2)})" stroke="#d97706" stroke-width="2"/>`;
+
+    // 12 zodiac lines & Thai labels
+    for(let z in ZODIAC_DEGREES){
+        const o=ZODIAC_DEGREES[z];let st=o.start,en=o.end;if(en<st)en+=360;const mid=norm360((st+en)/2);
+        const lp=pt(o.start,rMax);s+=`<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${lp.x.toFixed(1)}" y2="${lp.y.toFixed(1)}" stroke="rgba(255,255,255,0.7)" stroke-width="1"/>`;
+        const tp=pt(mid,rMax*0.86);
+        s+=`<text x="${tp.x.toFixed(1)}" y="${tp.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#1e293b" stroke="#fff" stroke-width="3" paint-order="stroke">${o.name}</text>`;
+    }
+    const np=pt(0,rMax+12);
+    s+=`<text x="${np.x.toFixed(1)}" y="${np.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="900" fill="#e11d48" stroke="#fff" stroke-width="3" paint-order="stroke">N 0°</text>`;
+    s+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6" fill="#e11d48" stroke="#fff" stroke-width="2.5"/>`;
+    svg.innerHTML=s;
+}
+function toggleBadMapScope(){badMapScope=badMapScope==='ym'?'all':'ym';document.getElementById('btnBadMapScope').innerText=badMapScope==='ym'?'โหมด: ปี+เดือน':'โหมด: ครบ 4 เสา';updateBadDirMapOverlay();renderBadPhotoOverlay()}
+function toggleBadMapFullscreen(){document.getElementById('badMapShell').classList.toggle('is-fullscreen');if(badDirViewMode==='photo')setTimeout(renderBadPhotoOverlay,150);else if(badDirMap)setTimeout(()=>badDirMap.invalidateSize(),150)}
 let badDirAccCircle=null,solarAccCircle=null,activeGpsWatchId=null,activeGpsTimer=null;
 function stopActiveGpsWatch(){
     if(activeGpsWatchId!==null){try{navigator.geolocation.clearWatch(activeGpsWatchId)}catch(e){}activeGpsWatchId=null}
     if(activeGpsTimer!==null){clearTimeout(activeGpsTimer);activeGpsTimer=null}
 }
+function formatGpsAccuracy(accMeters){
+    return accMeters>=1000?(accMeters/1000).toFixed(2)+' กม.':Math.round(accMeters)+' ม.';
+}
+function buildGpsDiagnosisHtml(lat,lon,acc,isFinal){
+    const accTxt=formatGpsAccuracy(acc);
+    if(!isFinal) return `กำลังจับสัญญาณดาวเทียม GPS... (ความแม่นยำตอนนี้ ±${accTxt})`;
+    if(acc<=30) return `<span style="color:#047857">&#9989; พิกัด GPS ดาวเทียมแม่นยำสูง: ${lat.toFixed(5)}, ${lon.toFixed(5)} (±${accTxt})</span>`;
+    if(acc<=150) return `พิกัดจาก Wi-Fi/เสาสัญญาณ: ${lat.toFixed(5)}, ${lon.toFixed(5)} (±${accTxt}) • แนะนำแตะหรือลากหมุดวางกลางหลังคาบ้าน`;
+    const isFile=(location.protocol==='file:');
+    const tip=isFile
+        ? 'เปิดจากไฟล์ในเครื่อง (file://) หรือคอมพิวเตอร์ที่ไม่มีชิป GPS ทำให้เบราว์เซอร์เดาจาก IP เน็ต — แนะนำพิมพ์ค้นหาชื่อสถานที่ด้านบน หรือวางพิกัดจาก Google Maps แทนครับ'
+        : 'อุปกรณ์นี้ไม่ได้รับสัญญาณดาวเทียม GPS (ได้เฉพาะตำแหน่งหยาบจากอินเทอร์เน็ต/ไม่ได้เปิด Precise Location) — แนะนำพิมพ์ค้นหาชื่อสถานที่ด้านบน หรือวางพิกัดจาก Google Maps ครับ';
+    return `<span style="color:#be123c">&#9888;&#65039; พิกัดคลาดเคลื่อน ±${accTxt} (${lat.toFixed(4)}, ${lon.toFixed(4)})</span><br><span style="font-size:11px;color:#9f1239">${tip}</span>`;
+}
+function extractLatLonFromText(raw){
+    // รองรับพิกัดแบบองศา DMS เช่น 13°40'37.9"N 100°29'04.6"E
+    const dms=raw.match(/(\d{1,2})°(\d{1,2})'([\d.]+)"\s*([NS])\s*,?\s*(\d{1,3})°(\d{1,2})'([\d.]+)"\s*([EW])/i);
+    if(dms){
+        let la=parseFloat(dms[1])+parseFloat(dms[2])/60+parseFloat(dms[3])/3600;
+        let lo=parseFloat(dms[5])+parseFloat(dms[6])/60+parseFloat(dms[7])/3600;
+        if(dms[4].toUpperCase()==='S')la=-la;
+        if(dms[8].toUpperCase()==='W')lo=-lo;
+        if(la>=-90&&la<=90&&lo>=-180&&lo<=180)return{lat:la,lon:lo};
+    }
+    const m=raw.match(/@(-?\d+\.\d+),\s*(-?\d+\.\d+)/)||raw.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||raw.match(/[?&](?:q|ll|destination)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/)||raw.match(/(-?\d+\.\d+)[,\s]+(-?\d+\.\d+)/);
+    if(m){
+        const la=parseFloat(m[1]),lo=parseFloat(m[2]);
+        if(la>=-90&&la<=90&&lo>=-180&&lo<=180)return{lat:la,lon:lo};
+    }
+    return null;
+}
+async function searchPlaceOrCoordsHelper(inputId,resultsId,statusId,onPick){
+    const raw=(document.getElementById(inputId)?.value||'').trim();
+    const resBox=document.getElementById(resultsId);
+    const st=document.getElementById(statusId);
+    if(!raw)return;
+    const direct=extractLatLonFromText(raw);
+    if(direct){
+        if(resBox){resBox.style.display='none';resBox.innerHTML=''}
+        onPick(direct.lat,direct.lon,`นำเข้าพิกัด: ${direct.lat.toFixed(5)}, ${direct.lon.toFixed(5)}`,19);
+        return;
+    }
+    if(st)st.innerText=`กำลังค้นหาสถานที่ "${raw}"...`;
+    let items=[];
+    // 1. ค้นหาผ่าน ArcGIS World Geocoder (รองรับชื่อหมู่บ้าน/ซอยไทยแม่น และไม่ติดบล็อก file://)
+    try{
+        const arcUrl=`https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=${encodeURIComponent(raw)}&f=pjson&maxLocations=6&outFields=Match_addr,Place_addr&location=100.5018,13.7563&langCode=TH`;
+        const resp=await fetch(arcUrl);
+        const data=await resp.json();
+        if(data && Array.isArray(data.candidates) && data.candidates.length){
+            items=data.candidates.map(c=>({
+                lat:c.location.y,
+                lon:c.location.x,
+                name:c.attributes?.Place_addr?`${c.address} — ${c.attributes.Place_addr}`:c.address
+            }));
+        }
+    }catch(e){}
+    // 2. สำรองด้วย OpenStreetMap Nominatim
+    if(!items.length){
+        try{
+            const nomUrl=`https://nominatim.openstreetmap.org/search?format=json&limit=5&accept-language=th&q=${encodeURIComponent(raw)}`;
+            const resp=await fetch(nomUrl,{headers:{'Accept':'application/json'}});
+            const data=await resp.json();
+            if(Array.isArray(data)&&data.length){
+                items=data.map(it=>({lat:parseFloat(it.lat),lon:parseFloat(it.lon),name:it.display_name}));
+            }
+        }catch(e){}
+    }
+    if(!items.length){
+        if(resBox){resBox.style.display='none';resBox.innerHTML=''}
+        if(st)st.innerText=`ไม่พบสถานที่ "${raw}" ลองพิมพ์ชื่อถนน/แขวง/จังหวัด หรือเปลี่ยนไปใช้โหมด "อัปโหลดรูปแผนที่ / แปลนบ้าน" แทนครับ`;
+        return;
+    }
+    if(resBox){
+        resBox.innerHTML=items.map(it=>{
+            const label=(it.name||'').replace(/'/g,'').replace(/"/g,'');
+            return`<button type="button" class="map-search-item" data-lat="${it.lat}" data-lon="${it.lon}" data-lbl="${label}" onclick="selectMapSearchItem('${resultsId}',this,'${inputId==='badMapSearchInput'?'bad':'solar'}')">&#128205; ${it.name}</button>`;
+        }).join('');
+        resBox.style.display='flex';
+    }
+    if(st)st.innerText=`พบ ${items.length} สถานที่ กรุณาแตะเลือกสถานที่ที่ต้องการด้านบน`;
+}
+function selectMapSearchItem(resultsId,btnEl,targetMap){
+    const la=parseFloat(btnEl.getAttribute('data-lat')),lo=parseFloat(btnEl.getAttribute('data-lon')),lbl=btnEl.getAttribute('data-lbl')||'';
+    const resBox=document.getElementById(resultsId);if(resBox){resBox.style.display='none';resBox.innerHTML=''}
+    if(targetMap==='bad'){
+        initBadDirLiveMap();
+        badMapLat=la;badMapLon=lo;
+        if(badDirMap&&badDirMarker){badDirMarker.setLatLng([la,lo]);badDirMap.setView([la,lo],19)}
+        document.getElementById('badMapStatus').innerText=`ตำแหน่งที่เลือก: ${lbl.slice(0,70)} (${la.toFixed(5)}, ${lo.toFixed(5)})`;
+        updateBadDirMapOverlay();
+    }else{
+        initSolarLiveMap();
+        document.getElementById('solarInpLat').value=la.toFixed(6);document.getElementById('solarInpLon').value=lo.toFixed(6);
+        document.getElementById('solarLocationStatus').innerText=`ตำแหน่งที่เลือก: ${lbl.slice(0,70)} (${la.toFixed(5)}, ${lo.toFixed(5)})`;
+        syncMapFromCoords(19);recalculateSolar();
+    }
+}
+function searchBadDirMapLocation(){
+    searchPlaceOrCoordsHelper('badMapSearchInput','badMapSearchResults','badMapStatus',(la,lo,msg,zm)=>{
+        initBadDirLiveMap();
+        badMapLat=la;badMapLon=lo;
+        if(badDirMap&&badDirMarker){badDirMarker.setLatLng([la,lo]);badDirMap.setView([la,lo],zm||19)}
+        document.getElementById('badMapStatus').innerText=msg;
+        updateBadDirMapOverlay();
+    });
+}
 function acquireHighAccuracyGPS(onProgress,onFinal,onError){
     stopActiveGpsWatch();
-    if(!navigator.geolocation){onError('อุปกรณ์นี้ไม่รองรับ GPS กรุณาแตะปักหมุดบนแผนที่โดยตรง');return}
+    if(!navigator.geolocation){onError('อุปกรณ์นี้ไม่รองรับ GPS กรุณาพิมพ์ค้นหาชื่อสถานที่ หรือแตะปักหมุดบนแผนที่โดยตรง');return}
     let bestPos=null,sampleCount=0;
     const finish=()=>{
         stopActiveGpsWatch();
         if(bestPos)onFinal(bestPos);
-        else onError('ไม่สามารถจับสัญญาณ GPS ได้ กรุณาเปิดสิทธิ์ตำแหน่ง (Precise Location) หรือแตะปักหมุดบนแผนที่โดยตรง');
+        else onError('ไม่สามารถจับสัญญาณ GPS ได้ กรุณาเปิดสิทธิ์ตำแหน่งแบบแม่นยำ (Precise Location) หรือพิมพ์ค้นหาชื่อสถานที่แทน');
     };
     activeGpsWatchId=navigator.geolocation.watchPosition(pos=>{
         sampleCount++;
@@ -1815,39 +2859,42 @@ function acquireHighAccuracyGPS(onProgress,onFinal,onError){
             bestPos=pos;
             onProgress(bestPos,sampleCount);
         }
-        if(bestPos.coords.accuracy <= 15){
+        if(bestPos.coords.accuracy <= 12){
             finish();
         }
     },err=>{
         if(!bestPos){
             stopActiveGpsWatch();
-            onError('ไม่สามารถดึง GPS ได้ กรุณาเปิดสิทธิ์ตำแหน่ง (Precise Location) หรือแตะปักหมุดบนแผนที่โดยตรง');
+            const reason=err&&err.code===1?'เบราว์เซอร์ถูกปฏิเสธสิทธิ์เข้าถึงตำแหน่ง (กรุณาอนุญาต Location)':(location.protocol==='file:'?'การเปิดไฟล์จากเครื่อง (file://) อาจถูกจำกัดสิทธิ์ GPS แนะนำเปิดผ่านเว็บ https:// บนมือถือ หรือใช้ช่องค้นหาชื่อสถานที่ด้านบน':'ไม่สามารถจับสัญญาณดาวเทียม GPS ได้ กรุณาเปิด Precise Location หรือใช้ช่องค้นหาชื่อสถานที่');
+            onError(reason);
         }
-    },{enableHighAccuracy:true,timeout:12000,maximumAge:0});
-    activeGpsTimer=setTimeout(finish,6000);
+    },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+    activeGpsTimer=setTimeout(finish,10000);
 }
 function detectBadDirGPS(){
-    const st=document.getElementById('badMapStatus');
-    st.innerText='กำลังจับสัญญาณดาวเทียม GPS (รอ 3–6 วินาทีให้แม่นยำขึ้น)...';
+    const st=document.getElementById('badMapStatus'),btn=document.getElementById('btnBadDirGps');
+    const orig='&#9737; พิกัดปัจจุบัน (ดึง GPS อัตโนมัติ)';
+    if(btn){btn.innerHTML='กำลังจับสัญญาณ GPS (รอสักครู่)...';btn.disabled=true}
+    st.innerText='กำลังจับสัญญาณดาวเทียม GPS ความแม่นยำสูง (รอสูงสุด 10 วินาที)...';
     initBadDirLiveMap();
     const applyPos=(pos,isFinal)=>{
         badMapLat=pos.coords.latitude;badMapLon=pos.coords.longitude;
         const acc=Math.round(pos.coords.accuracy);
+        const zm=acc<=30?19:(acc<=150?18:(acc<=1000?16:14));
         if(badDirMap&&badDirMarker){
             badDirMarker.setLatLng([badMapLat,badMapLon]);
-            badDirMap.setView([badMapLat,badMapLon],acc<=30?19:18);
+            badDirMap.setView([badMapLat,badMapLon],zm);
             if(badDirAccCircle)badDirMap.removeLayer(badDirAccCircle);
-            badDirAccCircle=L.circle([badMapLat,badMapLon],{radius:pos.coords.accuracy,color:'#0284c7',weight:1.5,fillColor:'#38bdf8',fillOpacity:0.18,interactive:false}).addTo(badDirMap);
+            badDirAccCircle=L.circle([badMapLat,badMapLon],{radius:pos.coords.accuracy,color:acc>150?'#e11d48':'#0284c7',weight:1.5,fillColor:acc>150?'#fda4af':'#38bdf8',fillOpacity:0.18,interactive:false}).addTo(badDirMap);
         }
-        if(isFinal){
-            const warn=acc>50?' • แนะนำลากหมุดวางกลางหลังคาบ้าน':'';
-            st.innerText=`พิกัดปัจจุบัน: ${badMapLat.toFixed(5)}, ${badMapLon.toFixed(5)} (±${acc} ม.)${warn}`;
-        }else{
-            st.innerText=`กำลังปรับความแม่นยำ GPS... (±${acc} ม.)`;
-        }
+        st.innerHTML=buildGpsDiagnosisHtml(badMapLat,badMapLon,acc,isFinal);
+        if(isFinal&&btn){btn.innerHTML=orig;btn.disabled=false}
         updateBadDirMapOverlay();
     };
-    acquireHighAccuracyGPS(p=>applyPos(p,false),p=>applyPos(p,true),msg=>{st.innerText=msg});
+    acquireHighAccuracyGPS(p=>applyPos(p,false),p=>applyPos(p,true),msg=>{
+        st.innerText=msg;
+        if(btn){btn.innerHTML=orig;btn.disabled=false}
+    });
 }
 function makeMapWedgePoints(lat,lon,sDeg,eDeg,meters){
     let s=sDeg,e=eDeg;if(e<s)e+=360;const pts=[[lat,lon]];
@@ -1894,20 +2941,10 @@ function updateTimeEnergyAnalysis(){
     updateFourPillarsTenGodBadges('now',nowPillars);
     const nb=document.getElementById('nowDmBadge');nb.className='badge-dm '+TIANGAN_DATA[dP.gan].cls;nb.innerText=`ดิถี: ${dP.gan} (${TIANGAN_DATA[dP.gan].name})`;
 
-    // ดาวเหิน 9 ยุค (ประจำปี & ประจำเดือน)
-    const yrCenter=getAnnualCenterStar(nowCalcMeta.baziYear),moCenter=getMonthlyCenterStar(yP.zhi,nowCalcMeta.monthNum);
-    const yrStars=flyStarsMap(yrCenter),moStars=flyStarsMap(moCenter);
+    // คำนวณทิศเบญจภูต (5 เหลืองประจำปี) เพื่อไฮไลต์บนผังทิศร้ายและแผนที่ดาวเทียม
+    const yrCenter=getAnnualCenterStar(nowCalcMeta.baziYear);
+    const yrStars=flyStarsMap(yrCenter);
     const fiveYellowDir=Object.keys(yrStars).find(k=>yrStars[k]===5)||'Center';
-    const fiveYellowMoDir=Object.keys(moStars).find(k=>moStars[k]===5)||'Center';
-    document.getElementById('flyingStarSubtitle').innerText=`ปี ${nowCalcMeta.baziYear} (${yP.gan}${yP.zhi}) ดาว ${yrCenter} กลางบ้าน • เดือน${DIZHI_DATA[mP.zhi].name} ดาว ${moCenter} กลางบ้าน`;
-    document.getElementById('flyingStarGrid').innerHTML=LO_SHU_GRID_ORDER.map(cell=>{
-        const ys=yrStars[cell.k],ms=moStars[cell.k],yi=STAR_INFO[ys],mi=STAR_INFO[ms];
-        let tags='';
-        if(ys===5)tags+='<span class="loshu-tag" style="background:#e11d48">5 ปี</span>';
-        if(ms===5)tags+='<span class="loshu-tag" style="background:#f97316">5 เดือน</span>';
-        if(ys===9)tags+='<span class="loshu-tag" style="background:#9333ea">รุ่งยุค 9</span>';
-        return`<div class="loshu-cell ${yi.cls}"><div class="loshu-dir-lbl">${cell.th}</div><div class="loshu-star-row"><span class="loshu-yr-star" style="color:${yi.color}">${ys}</span><span class="loshu-mo-star" style="color:${mi.color}">${ms}</span></div><div class="loshu-meaning">${yi.mean}</div><div class="loshu-tag-row">${tags}</div></div>`;
-    }).join('');
 
     const yb=getBadDirectionsForBranch(yP.zhi),mb=getBadDirectionsForBranch(mP.zhi),db=getBadDirectionsForBranch(dP.zhi),tb=getBadDirectionsForBranch(tP.zhi);
     const ymBadSet=new Set([...yb.sanSha,yb.suiPo,...mb.sanSha,mb.suiPo]);
@@ -1917,17 +2954,16 @@ function updateTimeEnergyAnalysis(){
     const f5=LO_SHU_GRID_ORDER.find(g=>g.k===fiveYellowDir);
     if(f5&&f5.deg)hl.innerHTML+=`<path d="${createSectorPath(f5.deg[0],f5.deg[1],22,118)}" fill="rgba(245,158,11,.28)" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4 3"/>`;
 
-    const fmt=a=>a.map(x=>DIZHI_DATA[x]?.name||x).join(', ');
-    document.getElementById('badDirSummaryBox').innerHTML=`<b>• สรุปทิศร้าย &amp; ดาวเหินสำคัญ:</b><br>• <b>เบญจภูต (5 เหลือง):</b> ประจำปีทิศ <b>${fiveYellowDir}</b> • ประจำเดือนทิศ <b>${fiveYellowMoDir}</b><br>• <b>ไท้ส่วย (ปี):</b> ทิศ${DIZHI_DATA[yP.zhi].name} • <b>ซาสัวะปี:</b> [${fmt(yb.sanSha)}] • <b>แตกหักปี:</b> [${DIZHI_DATA[yb.suiPo].name}]<br>• <b>เดือน (${DIZHI_DATA[mP.zhi].name}):</b> ซาสัวะ [${fmt(mb.sanSha)}] • แตกหัก [${DIZHI_DATA[mb.suiPo].name}]<br>• <b>วัน (${DIZHI_DATA[dP.zhi].name}):</b> ซาสัวะ [${fmt(db.sanSha)}] • แตกหัก [${DIZHI_DATA[db.suiPo].name}]<br>• <b>ยาม (${DIZHI_DATA[tP.zhi].name}):</b> ซาสัวะ [${fmt(tb.sanSha)}] • แตกหัก [${DIZHI_DATA[tb.suiPo].name}]`;
     latestBadData={ymBadSet,allBadSet,taiSuiZhi:yP.zhi,fiveYellowDir};
     updateBadDirMapOverlay();
+    renderBadPhotoOverlay();
 }
 
 // ==================== Copy LINE & Upgraded A4 Report ====================
 function copyTextSummary(){
     const yP=JIAZI_60[mainPillars.year],mP=JIAZI_60[mainPillars.month],dP=JIAZI_60[mainPillars.day],tP=JIAZI_60[mainPillars.time];
     const pn=document.getElementById('personName').value.trim()||'ไม่ระบุชื่อ',pm=(document.getElementById('personMemo')?.value||'').trim(),yb=document.getElementById('yongShenDisplayBox');
-    const txt=`• ผูกดวงจีน กับ อ.ป๊อบ - บทวิเคราะห์ชะตาชีวิต •\n- ชื่อเจ้าของดวง: ${pn}\n${pm?'- โน้ตจำเตือน: '+pm+'\n':''}- ${cleanText(document.getElementById('dateConfirm').innerText)}\n- เพศ: ${document.getElementById('gender').value==='male'?'ชาย':'หญิง'}\n- ดิถี: ${dP.gan} (${TIANGAN_DATA[dP.gan].name} - ธาตุ${TIANGAN_DATA[dP.gan].elem})\n\n- 4 เสาหลัก (ยาม ⬅ วัน ⬅ เดือน ⬅ ปี):\n- ยาม: ${tP.gan}${tP.zhi} (${DIZHI_DATA[tP.zhi].name})\n- วัน: ${dP.gan}${dP.zhi} (${DIZHI_DATA[dP.zhi].name})\n- เดือน: ${mP.gan}${mP.zhi} (${DIZHI_DATA[mP.zhi].name})\n- ปี: ${yP.gan}${yP.zhi} (${DIZHI_DATA[yP.zhi].name})\n\n- โครงสร้างดวงชะตา: ${cleanText(document.getElementById('strengthBadge').innerText)}\n- ธาตุเสริมดวง: ธาตุ${yb?.getAttribute('data-yongshen')||''}\n- โทนสีมงคล: ${yb?.getAttribute('data-yongcolors')||''}\n\n${cleanText(document.getElementById('dayunTitle').innerText)} [${cleanText(document.getElementById('dayunBadge').innerText)}]\n${cleanText(document.getElementById('dayunSummary').innerText)}\n\n${cleanText(document.getElementById('liunianTitle').innerText)}\n${cleanText(document.getElementById('liunianSummary').innerText)}\n\n${cleanText(document.getElementById('liuyueTitle').innerText)} [${cleanText(document.getElementById('liuyueBadge').innerText)}]\n${cleanText(document.getElementById('liuyueSummary').innerText)}\n\n${cleanText(document.getElementById('liuriTitle').innerText)} [${cleanText(document.getElementById('liuriBadge').innerText)}]\n${cleanText(document.getElementById('liuriSummary').innerText)}`;
+    const txt=`• ผูกดวงจีน กับ อ.ป๊อบ - บทวิเคราะห์ชะตาชีวิต •\n- ชื่อเจ้าของดวง: ${pn}\n${pm?'- โน้ตจำเตือน: '+pm+'\n':''}- ${cleanText(document.getElementById('dateConfirm').innerText)}\n- เพศ: ${document.getElementById('gender').value==='male'?'ชาย':'หญิง'}\n- ดิถี: ${dP.gan} (${TIANGAN_DATA[dP.gan].name} - ธาตุ${TIANGAN_DATA[dP.gan].elem})\n\n- 4 เสาหลัก (ยาม ⬅ วัน ⬅ เดือน ⬅ ปี):\n- ยาม: ${tP.gan}${tP.zhi} (${DIZHI_DATA[tP.zhi].name})\n- วัน: ${dP.gan}${dP.zhi} (${DIZHI_DATA[dP.zhi].name})\n- เดือน: ${mP.gan}${mP.zhi} (${DIZHI_DATA[mP.zhi].name})\n- ปี: ${yP.gan}${yP.zhi} (${DIZHI_DATA[yP.zhi].name})\n\n- โครงสร้างดวงชะตา: ${cleanText(document.getElementById('strengthBadge').innerText)}\n- ธาตุเสริมดวง: ธาตุ${yb?.getAttribute('data-yongshen')||''}\n- โทนสีมงคล: ${yb?.getAttribute('data-yongcolors')||''}\n\n${cleanText(document.getElementById('dayunTitle').innerText)} [${cleanText(document.getElementById('dayunBadge').innerText)}]\n${cleanText(document.getElementById('dayunSummary').innerText)}\n\n${cleanText(document.getElementById('liunianTitle').innerText)}\n${cleanText(document.getElementById('liunianSummary').innerText)}`;
     if(navigator.clipboard?.writeText)navigator.clipboard.writeText(txt);else{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta)}
     const a=document.getElementById('copyAlert');a.style.display='block';setTimeout(()=>a.style.display='none',3000);
 }
@@ -2046,8 +3082,9 @@ const SOLAR_LOC_DB={
 };
 
 let solarDayCutoff='2301',solarUseCustomTime=false,solarCustomDateObj=new Date();
-let solarMap=null,solarMarker=null,solarTileSat=null,solarTileLabels=null,solarTileOsm=null,solarRayGroup=null,solarLuopanMarker=null;
+let solarMap=null,solarMarker=null,solarTileHybrid=null,solarTileSat=null,solarTileRoad=null,solarRayGroup=null,solarLuopanMarker=null;
 let showSolarMapRays=true,showSolar24Mtn=true;
+let solarViewMode='map',solarPhotoLoaded=false,solarPhotoCenter={x:0.5,y:0.5},solarPhotoPt1=null,solarPhotoPt2=null,solarPhotoDragging=false;
 
 // Solar Field Cases LocalStorage
 function getSolarCases(){try{const r=localStorage.getItem(SOLAR_CASES_KEY),p=r?JSON.parse(r):[];return Array.isArray(p)?p:[]}catch(e){return[]}}
@@ -2127,6 +3164,7 @@ function onLuopanStyleChange(){
     document.getElementById('luopanOpacityVal').innerText=document.getElementById('luopanOpacitySlider').value+'%';
     const la=parseFloat(document.getElementById('solarInpLat').value)||13.6772,lo=parseFloat(document.getElementById('solarInpLon').value)||100.4846;
     updateSolarLuopanOverlay(la,lo);
+    recalculateSolar();
 }
 function toggleSolar24MtnOverlay(){
     showSolar24Mtn=!showSolar24Mtn;
@@ -2135,16 +3173,17 @@ function toggleSolar24MtnOverlay(){
     b.classList.toggle('active',showSolar24Mtn);
     const la=parseFloat(document.getElementById('solarInpLat').value)||13.6772,lo=parseFloat(document.getElementById('solarInpLon').value)||100.4846;
     updateSolarLuopanOverlay(la,lo);
+    recalculateSolar();
 }
 
 function initSolarLiveMap(){
     if(solarMap||typeof L==='undefined')return;
     const lat=parseFloat(document.getElementById('solarInpLat').value)||13.6772,lon=parseFloat(document.getElementById('solarInpLon').value)||100.4846;
-    solarMap=L.map('solarLiveMap',{zoomControl:true,maxZoom:21}).setView([lat,lon],19);
-    solarTileSat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:18,maxZoom:21,attribution:'Esri Satellite'});
-    solarTileLabels=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:18,maxZoom:21});
-    solarTileOsm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxNativeZoom:19,maxZoom:21,attribution:'OSM'});
-    solarTileSat.addTo(solarMap);solarTileLabels.addTo(solarMap);
+    solarMap=L.map('solarLiveMap',{zoomControl:true,maxZoom:22}).setView([lat,lon],19);
+    solarTileHybrid=L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&hl=th&x={x}&y={y}&z={z}',{subdomains:['0','1','2','3'],maxNativeZoom:20,maxZoom:22,attribution:'Google'});
+    solarTileSat=L.tileLayer('https://mt{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}',{subdomains:['0','1','2','3'],maxNativeZoom:20,maxZoom:22,attribution:'Google'});
+    solarTileRoad=L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=th&x={x}&y={y}&z={z}',{subdomains:['0','1','2','3'],maxNativeZoom:20,maxZoom:22,attribution:'Google'});
+    solarTileHybrid.addTo(solarMap);
     solarRayGroup=L.layerGroup().addTo(solarMap);
     solarMarker=L.marker([lat,lon],{draggable:true}).addTo(solarMap);
 
@@ -2162,14 +3201,147 @@ function initSolarLiveMap(){
 }
 function setSolarMapLayer(mode){
     if(!solarMap)return;
-    [solarTileSat,solarTileLabels].forEach(ly=>{if(ly&&solarMap.hasLayer(ly))solarMap.removeLayer(ly)});
-    if(mode==='hybrid'){solarTileSat.addTo(solarMap);solarTileLabels.addTo(solarMap)}
-    else solarTileSat.addTo(solarMap);
+    [solarTileHybrid,solarTileSat,solarTileRoad].forEach(ly=>{if(ly&&solarMap.hasLayer(ly))solarMap.removeLayer(ly)});
+    if(mode==='hybrid')solarTileHybrid.addTo(solarMap);
+    else if(mode==='sat')solarTileSat.addTo(solarMap);
+    else solarTileRoad.addTo(solarMap);
     document.getElementById('btnLayerHybrid').className=mode==='hybrid'?'mini-toggle-btn active':'mini-toggle-btn';
     document.getElementById('btnLayerSat').className=mode==='sat'?'mini-toggle-btn active':'mini-toggle-btn';
+    document.getElementById('btnLayerRoad').className=mode==='road'?'mini-toggle-btn active':'mini-toggle-btn';
+}
+function setSolarViewMode(mode){
+    solarViewMode=mode;
+    const isPhoto=(mode==='photo');
+    document.getElementById('btnSolarModeMap').className=!isPhoto?'map-mode-btn active-pink':'map-mode-btn';
+    document.getElementById('btnSolarModePhoto').className=isPhoto?'map-mode-btn active-pink':'map-mode-btn';
+    document.getElementById('solarMapModeTop').style.display=isPhoto?'none':'block';
+    document.getElementById('solarPhotoModeTop').style.display=isPhoto?'block':'none';
+    document.getElementById('solarMapLayerBtns').style.display=isPhoto?'none':'flex';
+    document.getElementById('solarLiveMap').style.display=isPhoto?'none':'block';
+    document.getElementById('solarPhotoStage').style.display=isPhoto?'flex':'none';
+    document.getElementById('solarPhotoNorthRow').style.display=isPhoto?'flex':'none';
+    if(isPhoto){
+        document.getElementById('solarLocationStatus').innerText=solarPhotoLoaded?'โหมดรูปภาพ: แตะวางจุดกลางบ้าน หรือเปิด "วัดแนว 2 จุด" เพื่อจิ้มวัดองศาหน้าบ้าน-หลังพิง':'กรุณาอัปโหลดรูปแคป Google Maps หรือแปลนบ้าน';
+        setTimeout(recalculateSolar,60);
+    }else{
+        initSolarLiveMap();
+        if(solarMap)setTimeout(()=>{solarMap.invalidateSize();recalculateSolar()},100);
+    }
+}
+function onSolarPhotoFileSelected(ev){
+    const f=ev.target.files[0];if(!f)return;
+    const rd=new FileReader();
+    rd.onload=e=>{
+        const img=document.getElementById('solarPhotoImg');
+        img.onload=()=>{
+            solarPhotoLoaded=true;solarPhotoCenter={x:0.5,y:0.5};solarPhotoPt1=null;solarPhotoPt2=null;
+            document.getElementById('solarPhotoEmpty').style.display='none';
+            document.getElementById('solarPhotoInner').style.display='block';
+            document.getElementById('solarLocationStatus').innerText='อัปโหลดรูปสำเร็จ! แตะ/ลากวางผัง 24 ภูเขา หรือเปิด "วัดแนว 2 จุด" เพื่อจิ้มวัดองศาบนรูปได้เลย';
+            setTimeout(recalculateSolar,50);
+        };
+        img.src=e.target.result;
+    };
+    rd.readAsDataURL(f);
+    ev.target.value='';
+}
+function resetSolarPhotoCenter(){solarPhotoCenter={x:0.5,y:0.5};recalculateSolar()}
+function setupSolarPhotoPointerEvents(){
+    const box=document.getElementById('solarPhotoInner');if(!box||box._bound)return;box._bound=true;
+    const getRel=e=>{
+        const rect=box.getBoundingClientRect();if(rect.width<=0||rect.height<=0)return null;
+        return{x:Math.max(0.01,Math.min(0.99,(e.clientX-rect.left)/rect.width)),y:Math.max(0.01,Math.min(0.99,(e.clientY-rect.top)/rect.height))};
+    };
+    box.addEventListener('pointerdown',e=>{
+        const p=getRel(e);if(!p)return;
+        if(solar2PtMode){
+            if(!solarPhotoPt1){solarPhotoPt1=p;setActiveSightPoint(2)}
+            else if(!solarPhotoPt2){solarPhotoPt2=p;setActiveSightPoint(2)}
+            else if(activeSightPoint===1){solarPhotoPt1=p}
+            else{solarPhotoPt2=p}
+            if(solarPhotoPt1&&solarPhotoPt2)solarPhotoCenter={x:(solarPhotoPt1.x+solarPhotoPt2.x)/2,y:(solarPhotoPt1.y+solarPhotoPt2.y)/2};
+            recalculateSolar();
+        }else{
+            solarPhotoDragging=true;try{box.setPointerCapture(e.pointerId)}catch(ex){}
+            solarPhotoCenter=p;recalculateSolar();
+        }
+    });
+    box.addEventListener('pointermove',e=>{
+        if(!solarPhotoDragging||solar2PtMode)return;
+        const p=getRel(e);if(!p)return;
+        solarPhotoCenter=p;recalculateSolar();
+    });
+    box.addEventListener('pointerup',()=>{solarPhotoDragging=false});
+    box.addEventListener('pointercancel',()=>{solarPhotoDragging=false});
+}
+function calcSolarPhotoBearing(){
+    if(!solarPhotoPt1||!solarPhotoPt2)return null;
+    const box=document.getElementById('solarPhotoInner');
+    const w=box?.clientWidth||360,h=box?.clientHeight||300;
+    const dx=(solarPhotoPt1.x-solarPhotoPt2.x)*w;
+    const dy=(solarPhotoPt1.y-solarPhotoPt2.y)*h;
+    if(Math.hypot(dx,dy)<2)return null;
+    const northRot=parseInt(document.getElementById('solarPhotoNorthSlider')?.value)||0;
+    // มุมบนจอ: 0° = ขึ้นบน (dy < 0), 90° = ขวา (dx > 0)
+    const screenAz=norm360(toDeg(Math.atan2(dx,-dy)));
+    return norm360(screenAz-northRot);
+}
+function renderSolarPhotoOverlay(sunAz,shAz,fDeg,sDeg){
+    if(!solarPhotoLoaded)return;
+    const box=document.getElementById('solarPhotoInner'),svg=document.getElementById('solarPhotoSvg');
+    if(!box||!svg)return;
+    const w=box.clientWidth||360,h=box.clientHeight||300;
+    svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+    const northRot=parseInt(document.getElementById('solarPhotoNorthSlider')?.value)||0;
+    document.getElementById('solarPhotoNorthVal').innerText=northRot+'°';
+    const cx=solarPhotoCenter.x*w,cy=solarPhotoCenter.y*h;
+    const sz=parseInt(document.getElementById('luopanSizeSlider')?.value)||250;
+    const op=(parseInt(document.getElementById('luopanOpacitySlider')?.value)||72)/100;
+    const rO=Math.min(w,h)*(sz/520),rI=rO*0.77;
+    const pt=(deg,r)=>{const a=toRad(deg+northRot-90);return{x:cx+r*Math.cos(a),y:cy+r*Math.sin(a)}};
+
+    let s='';
+    if(showSolar24Mtn){
+        s+=`<g opacity="${op.toFixed(2)}"><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rO.toFixed(1)}" fill="rgba(255,255,255,0.22)" stroke="#f59e0b" stroke-width="2.2"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rI.toFixed(1)}" fill="rgba(255,255,255,0.06)" stroke="#f59e0b" stroke-width="1.5"/>`;
+        const nTop=pt(0,rO),sBot=pt(180,rO),eR=pt(90,rO),wL=pt(270,rO);
+        s+=`<line x1="${nTop.x.toFixed(1)}" y1="${nTop.y.toFixed(1)}" x2="${sBot.x.toFixed(1)}" y2="${sBot.y.toFixed(1)}" stroke="rgba(225,29,72,0.55)" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+        s+=`<line x1="${wL.x.toFixed(1)}" y1="${wL.y.toFixed(1)}" x2="${eR.x.toFixed(1)}" y2="${eR.y.toFixed(1)}" stroke="rgba(225,29,72,0.55)" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+        const fSz=Math.max(9,Math.min(17,rO*0.11));
+        SOLAR_MOUNTAINS_24.forEach(m=>{
+            const l1=pt(m.center-7.5,rI),l2=pt(m.center-7.5,rO);
+            s+=`<line x1="${l1.x.toFixed(1)}" y1="${l1.y.toFixed(1)}" x2="${l2.x.toFixed(1)}" y2="${l2.y.toFixed(1)}" stroke="rgba(255,255,255,0.85)" stroke-width="1"/>`;
+            const tp=pt(m.center,(rO+rI)/2);
+            s+=`<text x="${tp.x.toFixed(1)}" y="${tp.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="LXGW WenKai TC, Noto Serif TC, serif" font-size="${fSz.toFixed(1)}" font-weight="900" fill="${m.hex}" stroke="#fff" stroke-width="2.6" paint-order="stroke" transform="rotate(${norm360(m.center+northRot)},${tp.x.toFixed(1)},${tp.y.toFixed(1)})">${m.cn}</text>`;
+        });
+        const np=pt(0,rO+11);
+        s+=`<text x="${np.x.toFixed(1)}" y="${np.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="900" fill="#e11d48" stroke="#fff" stroke-width="3" paint-order="stroke">N 0°</text></g>`;
+    }
+    if(showSolarMapRays){
+        const rLine=rO*1.05;
+        if(sunAz!==null){const sp=pt(sunAz,rLine);s+=`<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${sp.x.toFixed(1)}" y2="${sp.y.toFixed(1)}" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 5"/>`}
+        if(shAz!==null){const hp=pt(shAz,rLine);s+=`<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${hp.x.toFixed(1)}" y2="${hp.y.toFixed(1)}" stroke="#64748b" stroke-width="2.2" stroke-dasharray="4 4"/>`}
+        if(fDeg!==null&&sDeg!==null&&!(solar2PtMode&&solarPhotoPt1&&solarPhotoPt2)){
+            const fp=pt(fDeg,rLine),bp=pt(sDeg,rLine);
+            s+=`<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${bp.x.toFixed(1)}" y2="${bp.y.toFixed(1)}" stroke="#2563eb" stroke-width="3.5"/>`;
+            s+=`<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${fp.x.toFixed(1)}" y2="${fp.y.toFixed(1)}" stroke="#e11d48" stroke-width="4"/>`;
+        }
+    }
+    if(solar2PtMode){
+        if(solarPhotoPt1&&solarPhotoPt2){
+            const x1=solarPhotoPt1.x*w,y1=solarPhotoPt1.y*h,x2=solarPhotoPt2.x*w,y2=solarPhotoPt2.y*h;
+            const ang=toDeg(Math.atan2(y1-y2,x1-x2));
+            s+=`<line x1="${x2.toFixed(1)}" y1="${y2.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>`;
+            s+=`<polygon points="0,-10 7,6 -7,6" fill="#e11d48" stroke="#fff" stroke-width="1.5" transform="translate(${x1.toFixed(1)},${y1.toFixed(1)}) rotate(${(ang+90).toFixed(1)})"/>`;
+        }
+        if(solarPhotoPt1){const x1=solarPhotoPt1.x*w,y1=solarPhotoPt1.y*h;s+=`<circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="10" fill="#e11d48" stroke="#fff" stroke-width="2.2"/><text x="${x1.toFixed(1)}" y="${y1.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="900" fill="#fff">1</text>`}
+        if(solarPhotoPt2){const x2=solarPhotoPt2.x*w,y2=solarPhotoPt2.y*h;s+=`<circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="10" fill="#2563eb" stroke="#fff" stroke-width="2.2"/><text x="${x2.toFixed(1)}" y="${y2.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="900" fill="#fff">2</text>`}
+    }else{
+        s+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.5" fill="#e11d48" stroke="#fff" stroke-width="2"/>`;
+    }
+    svg.innerHTML=s;
 }
 function toggleSolarMapRays(){showSolarMapRays=!showSolarMapRays;const b=document.getElementById('btnToggleMapLines');b.innerText=showSolarMapRays?'เส้น: เปิด':'เส้น: ปิด';b.classList.toggle('active',!showSolarMapRays);recalculateSolar()}
-function toggleSolarMapFullscreen(){document.getElementById('solarMapShell').classList.toggle('is-fullscreen');if(solarMap)setTimeout(()=>solarMap.invalidateSize(),150)}
+function toggleSolarMapFullscreen(){document.getElementById('solarMapShell').classList.toggle('is-fullscreen');if(solarViewMode==='photo')setTimeout(recalculateSolar,150);else if(solarMap)setTimeout(()=>solarMap.invalidateSize(),150)}
 function syncMapFromCoords(zoomLv){
     const la=parseFloat(document.getElementById('solarInpLat').value),lo=parseFloat(document.getElementById('solarInpLon').value);
     if(solarMap&&solarMarker&&!isNaN(la)&&!isNaN(lo)){solarMarker.setLatLng([la,lo]);solarMap.setView([la,lo],zoomLv||solarMap.getZoom())}
@@ -2189,17 +3361,12 @@ function updateSolarMapOverlays(lat,lon,sunAz,shAz,fDeg,sDeg){
     }
 }
 function parseGoogleMapsInput(){
-    const raw=(document.getElementById('solarGmapsPaste').value||'').trim();if(!raw)return;
-    let m=raw.match(/@(-?\d+\.\d+),\s*(-?\d+\.\d+)/)||raw.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||raw.match(/[?&](?:q|ll|destination)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/)||raw.match(/(-?\d+\.\d+)[,\s]+(-?\d+\.\d+)/);
-    if(m){
-        const la=parseFloat(m[1]),lo=parseFloat(m[2]);
-        if(la>=-90&&la<=90&&lo>=-180&&lo<=180){
-            document.getElementById('solarInpLat').value=la.toFixed(5);document.getElementById('solarInpLon').value=lo.toFixed(5);
-            document.getElementById('solarLocationStatus').innerText=`นำเข้าพิกัดจาก Google Maps: ${la.toFixed(5)}, ${lo.toFixed(5)}`;
-            syncMapFromCoords(19);recalculateSolar();return;
-        }
-    }
-    alert('ไม่พบตัวเลขพิกัด กรุณาวางพิกัดจาก Google Maps เช่น 13.6772, 100.4846 ครับ');
+    searchPlaceOrCoordsHelper('solarGmapsPaste','solarSearchResults','solarLocationStatus',(la,lo,msg,zm)=>{
+        initSolarLiveMap();
+        document.getElementById('solarInpLat').value=la.toFixed(6);document.getElementById('solarInpLon').value=lo.toFixed(6);
+        document.getElementById('solarLocationStatus').innerText=msg;
+        syncMapFromCoords(zm||19);recalculateSolar();
+    });
 }
 function openExternalGoogleMaps(){const la=parseFloat(document.getElementById('solarInpLat').value)||13.6772,lo=parseFloat(document.getElementById('solarInpLon').value)||100.4846;window.open(`https://www.google.com/maps/@${la},${lo},19z/data=!3m1!1e3`,'_blank')}
 
@@ -2214,24 +3381,20 @@ function detectSolarGPS(){
     const st=document.getElementById('solarLocationStatus'),btn=document.getElementById('btnCurrentLocationHero');
     const orig='&#9737; พิกัดปัจจุบัน (ซูมหลังคาบ้านที่ยืนอยู่ + ดึง GPS อัตโนมัติ)';
     btn.innerHTML='กำลังจับสัญญาณดาวเทียม GPS (รอสักครู่)...';btn.disabled=true;
-    st.innerText='กำลังจับสัญญาณดาวเทียม GPS ความแม่นยำสูง (รอ 3–6 วินาที)...';
+    st.innerText='กำลังจับสัญญาณดาวเทียม GPS ความแม่นยำสูง (รอสูงสุด 10 วินาที)...';
     initSolarLiveMap();
     setSolarMapLayer('hybrid');
     const applyPos=(pos,isFinal)=>{
         const la=pos.coords.latitude,lo=pos.coords.longitude,acc=Math.round(pos.coords.accuracy);
+        const zm=acc<=30?19:(acc<=150?18:(acc<=1000?16:14));
         document.getElementById('solarInpLat').value=la.toFixed(6);document.getElementById('solarInpLon').value=lo.toFixed(6);
-        syncMapFromCoords(acc<=30?19:18);
+        syncMapFromCoords(zm);
         if(solarMap){
             if(solarAccCircle)solarMap.removeLayer(solarAccCircle);
-            solarAccCircle=L.circle([la,lo],{radius:pos.coords.accuracy,color:'#0284c7',weight:1.5,fillColor:'#38bdf8',fillOpacity:0.18,interactive:false}).addTo(solarMap);
+            solarAccCircle=L.circle([la,lo],{radius:pos.coords.accuracy,color:acc>150?'#e11d48':'#0284c7',weight:1.5,fillColor:acc>150?'#fda4af':'#38bdf8',fillOpacity:0.18,interactive:false}).addTo(solarMap);
         }
-        if(isFinal){
-            const warn=acc>50?' • สัญญาณไม่ชัด แนะนำแตะ/ลากหมุดวางกลางหลังคาบ้าน':'';
-            st.innerText=`พิกัดปัจจุบันสำเร็จ: ${la.toFixed(5)}, ${lo.toFixed(5)} (แม่นยำ ±${acc} ม.)${warn}`;
-            btn.innerHTML=orig;btn.disabled=false;
-        }else{
-            st.innerText=`กำลังล็อกดาวเทียม GPS... (แม่นยำ ±${acc} ม.)`;
-        }
+        st.innerHTML=buildGpsDiagnosisHtml(la,lo,acc,isFinal);
+        if(isFinal){btn.innerHTML=orig;btn.disabled=false}
         recalculateSolar();
     };
     acquireHighAccuracyGPS(p=>applyPos(p,false),p=>applyPos(p,true),msg=>{
@@ -2316,24 +3479,34 @@ function recalculateSolar(){
     let fDeg=null,sDeg=null;
     const vals=['solarDeg1','solarDeg2','solarDeg3'].map(id=>parseFloat(document.getElementById(id).value)).filter(v=>!isNaN(v)&&isFinite(v)).map(norm360);
     const avg=circularMean(vals),mode=document.getElementById('solarSelPlateMode').value;
-    if(solar2PtMode && solarPt1 && solarPt2){
+    if(solarViewMode==='photo' && solar2PtMode && solarPhotoPt1 && solarPhotoPt2){
+        const pb=calcSolarPhotoBearing();
+        if(pb!==null){
+            fDeg=pb;sDeg=norm360(fDeg+180);
+            document.getElementById('solarAvgDisplay').innerText=fDeg.toFixed(1)+'° (รูปภาพ)';
+            document.getElementById('solarAvgNote').innerText='ใช้ค่าองศาที่วัดจากแนวอาคาร 2 จุดบนรูปภาพ/แปลนบ้าน';
+            document.getElementById('solar2PtResultHint').innerText=`หน้าบ้าน (จุด 1): ${fDeg.toFixed(1)}° • หลังพิง (จุด 2): ${sDeg.toFixed(1)}°`;
+        }
+    }else if(solarViewMode==='map' && solar2PtMode && solarPt1 && solarPt2){
         // จุด 2 (หลังพิง) -> จุด 1 (หน้าบ้านมีหัวลูกศร)
         fDeg=calcGeoBearing(solarPt2.lat,solarPt2.lng,solarPt1.lat,solarPt1.lng);
         sDeg=norm360(fDeg+180);
         document.getElementById('solarAvgDisplay').innerText=fDeg.toFixed(1)+'° (แผนที่)';
         document.getElementById('solarAvgNote').innerText='ใช้ค่าองศาที่วัดจากแนวอาคาร 2 จุดบนแผนที่';
-    }else if(avg!==null){
+    }
+    if(fDeg===null && avg!==null){
         document.getElementById('solarAvgDisplay').innerText=avg.toFixed(1)+'°';
         document.getElementById('solarAvgNote').innerText=`คำนวณเฉลี่ยจาก ${vals.length} ค่าที่กรอก`;
         fDeg=mode==='facing_zero'?norm360(shAz-avg):(mode==='sitting_zero'?norm360(shAz-avg+180):avg);
         sDeg=norm360(fDeg+180);
-    }else{
-        document.getElementById('solarAvgDisplay').innerText='- °';document.getElementById('solarAvgNote').innerText='กรุณากรอกค่าองศาเงาแดด หรือใช้โหมดวัดจากแผนที่ 2 จุด';
+    }else if(fDeg===null){
+        document.getElementById('solarAvgDisplay').innerText='- °';document.getElementById('solarAvgNote').innerText='กรุณากรอกค่าองศาเงาแดด หรือใช้โหมดวัดแนว 2 จุด';
         ['solarResFacingDeg','solarResFacingDir','solarResSittingDeg','solarResSittingDir'].forEach(id=>document.getElementById(id).innerText='-');
         document.getElementById('solarResFacingMtn').innerText='รอค่าองศา';document.getElementById('solarResSittingMtn').innerText='รอค่าองศา';
         document.getElementById('solarWarningBox').style.display='none';
         drawSolarCompassSVG(null,null,sun.azimuth);
         updateSolarMapOverlays(lat,lon,sun.azimuth,shAz,null,null);
+        renderSolarPhotoOverlay(sun.azimuth,shAz,null,null);
         return;
     }
     lastCalculatedSittingDeg=sDeg;lastCalculatedFacingDeg=fDeg;
@@ -2348,6 +3521,7 @@ function recalculateSolar(){
     if(fM.distToEdge<=1.5){wb.style.display='block';wb.innerText=`ข้อควรระวังทางฮวงจุ้ย: องศา (${fDeg.toFixed(1)}°) อยู่ใกล้เส้นแบ่งภูเขา (ห่างขอบเพียง ${fM.distToEdge.toFixed(1)}°) ควรตรวจสอบอย่างละเอียด`}else wb.style.display='none';
     drawSolarCompassSVG(fDeg,sDeg,sun.azimuth);
     updateSolarMapOverlays(lat,lon,sun.azimuth,shAz,fDeg,sDeg);
+    renderSolarPhotoOverlay(sun.azimuth,shAz,fDeg,sDeg);
 }
 
 
@@ -2363,13 +3537,17 @@ function calcGeoBearing(lat1,lon1,lat2,lon2){
 function toggleSolar2PtMode(){
     solar2PtMode=!solar2PtMode;
     const b=document.getElementById('btnSolar2PtMode'),p=document.getElementById('solar2PtPanel');
-    b.innerText=solar2PtMode?'วัดจากแผนที่ 2 จุด: เปิด':'วัดจากแผนที่ 2 จุด: ปิด';
+    b.innerText=solar2PtMode?'วัดแนว 2 จุด: เปิด':'วัดแนว 2 จุด: ปิด';
     b.classList.toggle('active',solar2PtMode);
     p.style.display=solar2PtMode?'flex':'none';
     if(solar2PtMode){
-        if(!solarMap)initSolarLiveMap();
-        if(!solar2PtLayer && solarMap)solar2PtLayer=L.layerGroup().addTo(solarMap);
-        setActiveSightPoint(solarPt1?2:1);
+        if(solarViewMode==='map'){
+            if(!solarMap)initSolarLiveMap();
+            if(!solar2PtLayer && solarMap)solar2PtLayer=L.layerGroup().addTo(solarMap);
+            setActiveSightPoint(solarPt1?2:1);
+        }else{
+            setActiveSightPoint(solarPhotoPt1?2:1);
+        }
         document.getElementById('solarLocationStatus').innerText='โหมดวัด 2 จุด: แตะวางจุด 1 (หน้าบ้าน) แล้วแตะวางจุด 2 (หลังพิง)';
     }
     renderSolar2PtGraphics();recalculateSolar();
@@ -2394,6 +3572,16 @@ function handleSolar2PtMapClick(latlng){
     syncSolar2PtMarkers();
 }
 function nudgeActiveSightPoint(dNorth,dEast){
+    if(solarViewMode==='photo'){
+        const target=activeSightPoint===1?solarPhotoPt1:solarPhotoPt2;
+        if(!target){alert(`กรุณาแตะวางจุดที่ ${activeSightPoint} บนรูปภาพก่อนครับ`);return}
+        const pxStep=nudgeStepMeters===0.3?0.004:(nudgeStepMeters===1.0?0.012:0.03);
+        target.x=Math.max(0.01,Math.min(0.99,target.x+dEast*pxStep));
+        target.y=Math.max(0.01,Math.min(0.99,target.y-dNorth*pxStep));
+        if(solarPhotoPt1&&solarPhotoPt2)solarPhotoCenter={x:(solarPhotoPt1.x+solarPhotoPt2.x)/2,y:(solarPhotoPt1.y+solarPhotoPt2.y)/2};
+        recalculateSolar();
+        return;
+    }
     const target=activeSightPoint===1?solarPt1:solarPt2;
     if(!target){alert(`กรุณาแตะวางจุดที่ ${activeSightPoint} บนแผนที่ก่อนครับ`);return}
     const dLat=(dNorth*nudgeStepMeters)/111320;
@@ -2402,12 +3590,12 @@ function nudgeActiveSightPoint(dNorth,dEast){
     syncSolar2PtMarkers();
 }
 function clearSolar2Pt(){
-    solarPt1=null;solarPt2=null;
+    solarPt1=null;solarPt2=null;solarPhotoPt1=null;solarPhotoPt2=null;
     if(solarPt1Marker&&solarMap){solarMap.removeLayer(solarPt1Marker);solarPt1Marker=null}
     if(solarPt2Marker&&solarMap){solarMap.removeLayer(solarPt2Marker);solarPt2Marker=null}
     if(solar2PtLayer)solar2PtLayer.clearLayers();
     setActiveSightPoint(1);
-    document.getElementById('solar2PtResultHint').innerText='แตะบนแผนที่เพื่อวางจุด 1 (หน้าบ้าน) แล้วแตะอีกครั้งเพื่อวางจุด 2 (หลังพิง)';
+    document.getElementById('solar2PtResultHint').innerText='แตะวางจุด 1 (หน้าบ้าน) แล้วแตะวางจุด 2 (หลังพิง)';
     recalculateSolar();
 }
 function syncSolar2PtMarkers(){
@@ -2606,8 +3794,11 @@ function drawXkCircularFloorPlanSVG(sDeg,fDeg,sM,fM,base,mStars,wStars,period){
 
 // ==================== Supabase Membership & Admin Panel ====================
 // ใส่ URL และ Anon Key จากโปรเจกต์ Supabase ของ อ.ป๊อบ ตรงนี้ครับ
-const SUPABASE_URL = 'https://wbuurjtcgzdchrvilpxf.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_T8hLxkpJ_EUKrFmAr5-pcg_BN0vwQhy';
+// โหมดทดสอบไฟล์เดี่ยว: ตั้งเป็น true เพื่อเปิดใช้งานได้ครบทั้ง 5 หน้าโดยไม่ติดล็อก
+// เมื่อจะแพ็กขึ้นเว็บใช้งานระบบสมาชิกจริง ให้เปลี่ยนเป็น false แล้วใส่ค่า Supabase ด้านล่าง
+const DEV_UNLOCK_ALL_PAGES = true;
+const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
 const ADMIN_EMAIL = 'masterpop168@gmail.com';
 const LINE_CONTACT_URL = 'https://lin.ee/nKqMUsO';
 
@@ -2665,6 +3856,7 @@ function getMemberRemainingDays(profile){
 }
 
 function hasDeepFeatureAccess(){
+    if(DEV_UNLOCK_ALL_PAGES) return true;
     if(isAdminUser()) return true;
     if(!currentAuthUser || !currentMemberProfile) return false;
     return getMemberRemainingDays(currentMemberProfile).active;
@@ -2696,12 +3888,17 @@ function updateMemberUI(){
     const infoEl = document.getElementById('memberStatusInfo');
     const btnEl = document.getElementById('memberBtnGroup');
     const unlocked = hasDeepFeatureAccess();
-    const l1 = document.getElementById('lockIconSolar'), l2 = document.getElementById('lockIconXK');
+    const l0 = document.getElementById('lockIconEmp'), l1 = document.getElementById('lockIconSolar'), l2 = document.getElementById('lockIconXK');
+    if(l0) l0.style.display = unlocked ? 'none' : 'inline';
     if(l1) l1.style.display = unlocked ? 'none' : 'inline';
     if(l2) l2.style.display = unlocked ? 'none' : 'inline';
 
     if(!currentAuthUser){
-        infoEl.innerHTML = '<span>&#128100; ผู้ใช้งานทั่วไป (หน้า 1–2 ฟรี • หน้า 3–4 เฉพาะสมาชิก)</span>';
+        if(DEV_UNLOCK_ALL_PAGES){
+            infoEl.innerHTML = '<span>&#128736; <b>โหมดไฟล์เดี่ยวพัฒนา</b></span><span class="member-days-pill member-days-active">(เปิดใช้ครบ 5 หน้า)</span>';
+        }else{
+            infoEl.innerHTML = '<span>&#128100; ผู้ใช้งานทั่วไป (หน้า 1–2 ฟรี • หน้า 3–5 เฉพาะสมาชิก)</span>';
+        }
         btnEl.innerHTML = '<button type="button" class="btn-auth-pill" onclick="openAuthModal(\'login\')">เข้าสู่ระบบ / สมัครสมาชิก</button>';
         return;
     }
@@ -2772,7 +3969,7 @@ async function handleMemberSignup(){
             plan_type: email.toLowerCase()===ADMIN_EMAIL.toLowerCase() ? 'permanent' : 'none'
         });
     }
-    showAuthMsg('สมัครสมาชิกเรียบร้อยแล้ว! กรุณาติดต่อ อ.ป๊อบ เพื่อกดอนุมัติเข้าใช้งานหน้า 3–4 ครับ', false);
+    showAuthMsg('สมัครสมาชิกเรียบร้อยแล้ว! กรุณาติดต่อ อ.ป๊อบ เพื่อกดอนุมัติเข้าใช้งานหน้า 3–5 ครับ', false);
     if(data.session){currentAuthUser = data.user; await fetchCurrentMemberProfile()}
 }
 
@@ -2810,7 +4007,7 @@ async function handleMemberLogout(){
     if(sbClient) await sbClient.auth.signOut();
     currentAuthUser = null; currentMemberProfile = null;
     updateMemberUI();
-    if(activeZonePage==='solar' || activeZonePage==='xk') switchZonePage('bazi');
+    if(!DEV_UNLOCK_ALL_PAGES && (activeZonePage==='emp' || activeZonePage==='solar' || activeZonePage==='xk')) switchZonePage('bazi');
 }
 
 function openAccessDeniedModal(){
@@ -2902,14 +4099,17 @@ window.addEventListener('DOMContentLoaded',()=>{
     buildCompassSVGStructure();
     createWheelGrid('main','pillarsGrid',mainPillars,updateMainAnalysis);
     createWheelGrid('now','nowPillarsGrid',nowPillars,updateTimeEnergyAnalysis);
-    resetLiuriToToday();
     setBirthToNow();
     setToCurrentRealTime();
+    renderCategoryDropdown();
     renderSavedProfilesList();
     populateCompatSavedDropdown();
     document.getElementById('compatDateB').value='1990-06-15';
     document.getElementById('compatTimeB').value='10:30';
+    initEmpCompareDefaults();
     initSolarLocations();
+    setupBadPhotoPointerEvents();
+    setupSolarPhotoPointerEvents();
     renderSolarCasesList();
     recalculateSolar();
     setInterval(()=>{if(!solarUseCustomTime&&activeZonePage==='solar')recalculateSolar()},1000);
